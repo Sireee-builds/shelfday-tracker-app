@@ -19,6 +19,7 @@ This report covers the work done in this preparation. The earlier 1.4.1 matrix (
 | · Service worker controls the page. **Offline reload** opens the app with the data | ✅ | |
 | · Manifest and all icons resolve. Install guidance visible. Web OCR licenses listed | ✅ | |
 | Vercel production build | ✅ READY. Byte-identical output to the local build (build id `bf87cfabbf`) | Vercel deployment `dpl_6pZSQjq9muvmsfebNVrQMtK451KU` |
+| **Live production test** (https://shelfday.vercel.app) | ✅ Same end-to-end test passed against production. Live headers confirmed: HSTS, CSP on `/ocr/`, Permissions-Policy, nosniff, frame denial. OCR in 1.2 s | [web-test-production.txt](web-test-production.txt) |
 | Store screenshots | ✅ Rendered at exact sizes: 1080×1920, 1320×2868, 2064×2752, 1920×1080 | `../Store-Assets/screenshots-draft/` |
 | Dependency audit | ✅ `npm audit --omit=dev`: 0 vulnerabilities | |
 
@@ -37,7 +38,7 @@ This report covers the work done in this preparation. The earlier 1.4.1 matrix (
 ## Not verified in this preparation (needs hardware, accounts or network access)
 
 - **Real browsers on devices:** Safari on iPhone/iPad (Home Screen install, storage separation, camera in standalone mode, OCR speed on a phone), Chrome on Android (install prompt), Firefox. Only Chromium was available here, and WebKit/Firefox engines were not installed.
-- **The live site over the internet:** this workspace's network blocks the Vercel URLs, so headers and the OCR worker CSP were verified locally with the same `vercel.json` rules, not against production. One manual check after DNS is set: open the site, run a scan, and turn on airplane mode.
+- **The custom domain** shelfday.sirebuilds.com, until its Cloudflare CNAME is added. The same deployment passed on shelfday.vercel.app.
 - **OCR quality** on varied real labels (curved, glossy, small print). Only the supplied test label was used. Tesseract's English model on the web is expected to be weaker than ML Kit or Apple Vision. Users can always type the date.
 - **Android:** not compiled (SDK hosts blocked). No APK or AAB.
 - **iOS:** not compiled (needs macOS and Xcode).

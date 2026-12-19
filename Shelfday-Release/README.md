@@ -6,7 +6,7 @@ This folder collects the release documentation, installer configuration and stor
 
 | Platform | Status | Where |
 | --- | --- | --- |
-| **Website / installable web app** | ✅ **Built and deployed** to Vercel production. Tested in Chromium (desktop and mobile emulation) | https://shelfday.sirebuilds.com (needs one DNS record, see [DEPLOYMENT.md](Documentation/DEPLOYMENT.md#website)) · https://shelfday.vercel.app |
+| **Website / installable web app** | ✅ **Built, deployed and tested live** on Vercel production. Chromium with mobile emulation. Safari, Firefox and real phones are not yet tested | https://shelfday.sirebuilds.com (needs one DNS record, see [DEPLOYMENT.md](Documentation/DEPLOYMENT.md#website)) · https://shelfday.vercel.app |
 | Windows executable | ⚠️ **Built, unsigned.** `Shelfday-1.4.1.exe` from the 1.4.1 handoff. Not rebuilt here: needs Windows and .NET Framework 4.8 | Owner's copy of the handoff folder |
 | Windows installer | 🛠 **Prepared, not compiled.** Inno Setup script ready | [Windows/Shelfday.iss](Windows/Shelfday.iss) |
 | Android debug APK | ⛔ **Not built.** This environment cannot reach Google's Android SDK and Maven servers | [ANDROID-DEPLOYMENT.md](Documentation/ANDROID-DEPLOYMENT.md) |

@@ -1,6 +1,7 @@
 // End-to-end check of the website build in dist/, served on localhost with the
 // same response headers as vercel.json. Uses synthetic data only.
 // Run: npm run test:web   (needs Playwright with Chromium; WEB_ENGINES=chromium,webkit to add engines)
+// Live: WEB_BASE=https://shelfday.sirebuilds.com node web-test.js
 const http=require('http'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const pw=require('playwright');
 const root=path.resolve('dist'),rules=JSON.parse(fs.readFileSync('vercel.json','utf8')).headers;
@@ -15,8 +16,9 @@ const server=http.createServer((req,res)=>{
  res.writeHead(200,headers);fs.createReadStream(file).pipe(res)
 });
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const base='http://localhost:'+server.address().port;
+ // WEB_BASE=https://shelfday.sirebuilds.com checks a live deployment instead of dist/.
+ if(!process.env.WEB_BASE)await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base=process.env.WEB_BASE?process.env.WEB_BASE.replace(/\/$/,''):'http://localhost:'+server.address().port;
  const engines=(process.env.WEB_ENGINES||'chromium').split(',');
  const results=[];
  try{
@@ -33,8 +35,8 @@ const server=http.createServer((req,res)=>{
    await page.waitForSelector('#sample');
    assert.match(await page.innerText('#local'),/Saved in this browser/);
    // Manifest and icons resolve.
-   const manifest=await (await page.request.get(base+'/manifest.webmanifest')).json();
-   for(const i of manifest.icons)assert.equal((await page.request.get(base+i.src)).status(),200,i.src);
+   const icons=await page.evaluate(async()=>{const m=await (await fetch('/manifest.webmanifest')).json();return Promise.all(m.icons.map(async i=>[i.src,(await fetch(i.src)).status]))});
+   for(const [src,status] of icons)assert.equal(status,200,src);
    // Scan the supplied label with the on-device reader, then save the product.
    await page.click('#scan');
    const picker=page.waitForEvent('filechooser');await page.click('#upload');await (await picker).setFiles('label.png');
@@ -68,5 +70,5 @@ const server=http.createServer((req,res)=>{
    await browser.close()
   }
   console.log(JSON.stringify(results,null,1));console.log('Website checks passed.')
- }finally{server.close()}
+ }finally{if(server.listening)server.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
