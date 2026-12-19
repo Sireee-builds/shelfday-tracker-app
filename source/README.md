@@ -32,7 +32,7 @@ See [QA results](../QA.md) for the checks performed on this version and [the rel
 ## Other controls
 
 - In **Settings → Appearance → Language**, choose English, Filipino, Bahasa Indonesia, Español, Français or Português (Brasil). English is the default. The selection persists locally, including after resetting appearance. Your own text, theme names, legal documents, platform dialogs and the scanner language are separate. Before release, have native speakers review the interface and reports.
-- Translation strings are in `languages.txt` in that order, one line per English key. The build checks for missing translations and duplicate keys. Use `language.js` for date formatting, dynamic text and the list of supported locales.
+- Translation strings are in `languages.txt` in that order, one line per English key. The build checks for missing translations and duplicate keys. Use `language.ts` for date formatting, dynamic text and the list of supported locales.
 - Switch categories, tabs, calendar months and settings with short, interruptible transitions. Change **Settings → Appearance → Smooth transitions** to disable them. The device’s reduced-motion preference takes priority.
 - Add a **Storage location** such as "Bathroom cabinet" to a product. The search box can find it again. Additional batches start with that same location.
 - In **Calendar**, select the month heading, then enter a year, choose a month or go straight to **Next expiry**. The counts include active products.
@@ -74,13 +74,15 @@ Copy the whole source folder or its ZIP to your other workspace. No login or acc
 
 ### Shared interface
 
-Use Node.js 22 or newer with npm. From the project folder run
+Use Node.js 22.18 or newer with npm. From the project folder run
 
 ```sh
 npm ci
 npm test
 npm run build
 ```
+
+The app code is strict TypeScript (`*.ts`), with shared types in `types.d.ts`. `npm test` runs the type check (`npm run typecheck`), the date rules and the version and app ID checks. The build erases the type annotations with amaro, the type stripper Node.js uses, and inlines the resulting JavaScript. Build scripts and tests are plain JavaScript.
 
 Open `www/index.html` to inspect the shared interface. This browser-only preview has separate browser storage. Native OCR is available in the installed apps. The HTML, CSS, artwork, date logic, scanner and interaction source live at the top level. Edit these files, then rebuild. The generated copies inside each platform are replaced on sync.
 
@@ -91,7 +93,7 @@ The optional development test `npm run test:ui` requires Playwright and a local 
 `npm run build:web` writes the website to `dist/`. It is the same interface as the native apps, with:
 
 - **Label scanning in the browser.** A self-hosted copy of Tesseract.js (English model) reads the photo on the device. The reader's files are downloaded from the same site on the first scan, then kept for offline use. No image is uploaded.
-- **Offline start.** `sw.js` caches Shelfday's own files. Inventory data stays in the browser's local storage (`shelfday.v1`) and never passes through the service worker.
+- **Offline start.** The service worker (`sw.ts`, built to `sw.js`) caches Shelfday's own files. Inventory data stays in the browser's local storage (`shelfday.v1`) and never passes through the service worker.
 - **Install guidance and app metadata.** There is a web manifest, icons, an iOS Home Screen title and a status-bar colour that follows the theme. Settings → My shelf explains how to install.
 - **A strict content security policy.** The inline app script is locked to its SHA-256 hash, and only same-origin files can load.
 

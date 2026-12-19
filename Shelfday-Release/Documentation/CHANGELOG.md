@@ -18,6 +18,7 @@
 - Release documentation, store listing drafts, store icons and draft screenshots in `Shelfday-Release/`.
 
 ### Changed
+- **The app code is now TypeScript.** The 17 runtime files (`*.js` → `*.ts`) are type-checked in strict mode by `tsc` as part of `npm test`, with shared data types (`Product`, `Shelf`, `Category`, …) in `types.d.ts`. The build erases the types with amaro, Node.js's own type stripper, so the shipped code is the same. Build scripts and tests stay JavaScript. Requires Node.js 22.18 or newer.
 - Privacy Policy and Terms now cover the public website and native apps instead of a "local preview". They add hosting, browser storage and web OCR disclosures.
 - `build.ps1 -Versioned` names the output from `package.json` instead of a hard-coded version.
 - iOS `Info.plist` declares `ITSAppUsesNonExemptEncryption = NO`.

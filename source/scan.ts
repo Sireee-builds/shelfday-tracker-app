@@ -1,4 +1,4 @@
-let cameraStream=null,token=0;
+let cameraStream:MediaStream|null=null,token=0;
 function stop(){
  token++;
  if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
@@ -29,13 +29,13 @@ $('camera').onclick=async()=>{
 };
 $('snap').onclick=()=>{if($('video').videoWidth)readPicture($('video'),$('video').videoWidth,$('video').videoHeight)};
 $('upload').onclick=()=>$('file').click();
-$('file').onchange=()=>photo($('file').files[0]);
+$('file').onchange=()=>photo($('file').files![0]!);
 $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
 $('drop').ondragleave=()=>$('drop').classList.remove('over');
-$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');photo(e.dataTransfer.files[0])};
-document.addEventListener('paste',e=>{if($('scanner').open&&e.clipboardData.files.length){e.preventDefault();photo(e.clipboardData.files[0])}});
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');photo(e.dataTransfer!.files[0]!)};
+document.addEventListener('paste',e=>{if($('scanner').open&&e.clipboardData!.files.length){e.preventDefault();photo(e.clipboardData!.files[0]!)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cameraStream)resetScan()});
-async function photo(file){
+async function photo(file:File){
  if(!file)return;
  resetScan();const n=token;
  if(file.size>32000000||!file.type.startsWith('image/')){$('status').textContent=tr('Choose a JPG, PNG or WebP photo under 32 MB.');return}
@@ -44,10 +44,10 @@ async function photo(file){
  catch(e){if(n===token)$('status').textContent=tr('Could not open that image. Try a JPG or PNG.')}
  finally{URL.revokeObjectURL(url)}
 }
-async function readPicture(image,w,h){
+async function readPicture(image:CanvasImageSource,w:number,h:number){
  const c=$('picture'),scale=Math.min(2200/Math.max(w,h),2);
  c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
- const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);
+ const ctx=c.getContext('2d')!;ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);
  stop();const n=token;$('drop').hidden=true;$('imageView').hidden=false;
  $('results').replaceChildren();$('status').textContent=tr('Reading the label…');
  try{
@@ -56,7 +56,7 @@ async function readPicture(image,w,h){
   let candidates=scanDates(text);
   if(!candidates.length){
    const contrast=document.createElement('canvas');contrast.width=c.width;contrast.height=c.height;
-   const g=contrast.getContext('2d');g.filter='grayscale(1) contrast(175%)';g.drawImage(c,0,0);
+   const g=contrast.getContext('2d')!;g.filter='grayscale(1) contrast(175%)';g.drawImage(c,0,0);
    const retry=await request('ocr',contrast.toDataURL('image/jpeg',.95).split(',')[1]);
    if(token!==n)return;
    candidates=scanDates(retry);if(retry)text=retry
@@ -67,7 +67,7 @@ async function readPicture(image,w,h){
    const b=document.createElement('button');
    b.classList.toggle('warn',!!x.warn);
    const description=x.warn?tr('Likely a manufacture date'):tr(x.kind);
-   b.innerHTML=`<span>${x.months?tr('{0} months',x.months):pretty(x.iso)}${description?' · '+description:''}<small>${esc(x.source)}</small></span>${icon('chevron-right')}`;
+   b.innerHTML=`<span>${x.months?tr('{0} months',x.months):pretty(x.iso!)}${description?' · '+description:''}<small>${esc(x.source)}</small></span>${icon('chevron-right')}`;
    b.onclick=()=>{
     $('scanner').close();if(!$('editor').open)editor();
     if(x.months){$('months').value=x.months;setMode($('expiry').value?'both':'opened')}

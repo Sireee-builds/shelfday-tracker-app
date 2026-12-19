@@ -48,7 +48,7 @@ module.exports=function({output,stamp,png,version}){
  if(!html.includes('rel="manifest"'))throw Error('Web head was not applied');
  fs.writeFileSync(out+'/index.html',html);
  const build=crypto.createHash('sha256').update(html).digest('hex').slice(0,10);
- fs.writeFileSync(out+'/sw.js',fs.readFileSync('sw.js','utf8').replace('__VERSION__',version+'-'+build).replace('__OCR__',ocrVersion));
+ fs.writeFileSync(out+'/sw.js',require('./strip-types')(fs.readFileSync('sw.ts','utf8')).replace('__VERSION__',version+'-'+build).replace('__OCR__',ocrVersion));
  fs.writeFileSync(out+'/manifest.webmanifest',JSON.stringify({
   id:'/',name:'Shelfday',short_name:'Shelfday',
   description:'Private, offline expiry tracker for food, cosmetics, medicine and household products.',

@@ -8,6 +8,8 @@ This report covers the work done in this preparation. The earlier 1.4.1 matrix (
 
 | Check | Result | Evidence |
 | --- | --- | --- |
+| TypeScript type check (strict, `tsc` 7) | ✅ 0 errors in the app code and the service worker | `npm run typecheck`, part of `npm test` |
+| TypeScript conversion leaves behaviour unchanged | ✅ Built `www/index.html`, `app.html`, `dist/index.html` and `dist/sw.js` compared against the pre-conversion builds after whitespace normalisation. The only differences are erased types, added grouping parentheses and explicit `String()`/`+` conversions where the value was already converted | Manual diff review |
 | Date rules (`test-dates.js`) | ✅ Passed | `npm test` |
 | Version consistency (new) | ✅ 1.4.1 everywhere · Android versionCode 6 · iOS build 6 | `npm test` |
 | UI regression: `ui-test`, `qa`, `update-test`, `language-test`, `features-test`, `insights-test` | ✅ All passed after the shared-code changes. Covers migration, backup merge and restore, privacy, 48 buttons, six locales, sharing, reminders and insights | `npm run test:ui`, exit 0, issue lists empty |
@@ -20,6 +22,7 @@ This report covers the work done in this preparation. The earlier 1.4.1 matrix (
 | · Manifest and all icons resolve. Install guidance visible. Web OCR licenses listed | ✅ | |
 | Vercel production build | ✅ READY. Byte-identical output to the local build (build id `bf87cfabbf`) | Vercel deployment `dpl_6pZSQjq9muvmsfebNVrQMtK451KU` |
 | **Live production test** (https://shelfday.vercel.app) | ✅ Same end-to-end test passed against production. Live headers confirmed: HSTS, CSP on `/ocr/`, Permissions-Policy, nosniff, frame denial. OCR in 1.2 s | [web-test-production.txt](web-test-production.txt) |
+| **Custom domain** (https://shelfday.sirebuilds.com) | ✅ Cloudflare CNAME (DNS only) verified by Vercel. HTTPS 200. The same end-to-end test passed on the domain, OCR in 1.4 s | [web-test-production-domain.txt](web-test-production-domain.txt) |
 | Store screenshots | ✅ Rendered at exact sizes: 1080×1920, 1320×2868, 2064×2752, 1920×1080 | `../Store-Assets/screenshots-draft/` |
 | Dependency audit | ✅ `npm audit --omit=dev`: 0 vulnerabilities | |
 
@@ -38,7 +41,6 @@ This report covers the work done in this preparation. The earlier 1.4.1 matrix (
 ## Not verified in this preparation (needs hardware, accounts or network access)
 
 - **Real browsers on devices:** Safari on iPhone/iPad (Home Screen install, storage separation, camera in standalone mode, OCR speed on a phone), Chrome on Android (install prompt), Firefox. Only Chromium was available here, and WebKit/Firefox engines were not installed.
-- **The custom domain** shelfday.sirebuilds.com, until its Cloudflare CNAME is added. The same deployment passed on shelfday.vercel.app.
 - **OCR quality** on varied real labels (curved, glossy, small print). Only the supplied test label was used. Tesseract's English model on the web is expected to be weaker than ML Kit or Apple Vision. Users can always type the date.
 - **Android:** not compiled (SDK hosts blocked). No APK or AAB.
 - **iOS:** not compiled (needs macOS and Xcode).

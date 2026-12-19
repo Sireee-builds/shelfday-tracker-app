@@ -1,5 +1,7 @@
 const fs=require('fs'),{Resvg}=require('@resvg/resvg-js'),ico=require('png-to-ico');
 const text=name=>fs.readFileSync(name,'utf8');
+// App code is TypeScript. Types are erased with Node's built-in stripper; `npm run typecheck` checks them.
+const code=name=>require('./strip-types')(text(name));
 const catalog={};
 for(const line of text('languages.txt').trim().split(/\r?\n/)){
  const [key,...values]=line.split('|');
@@ -12,9 +14,9 @@ const font=fs.readFileSync('node_modules/@fontsource-variable/plus-jakarta-sans/
 const notices=require('./notices');
 const brandBitmap=new Resvg(stamp,{fitTo:{mode:'width',value:150}}).render().asPng().toString('base64');
 const web=process.argv[2]==='web';
-let js=text('node_modules/pdf-lib/dist/pdf-lib.min.js').split('//# sourceMappingURL=')[0]+'\n;'+(web?'const webBuild=1;':'')+'const catalog='+JSON.stringify(catalog)+',brandBitmap='+JSON.stringify(brandBitmap)+',iconSets='+JSON.stringify(iconSets)+',licenses='+JSON.stringify(web?[...notices,...notices.web]:notices)+';\n'+['language.js','art.js','drawings.js','dates.js','data.js','app.js','controls.js','motion.js','report.js','restore.js','restock.js','alerts.js','insights.js','categories.js','scan.js'].map(text).join('\n;\n');
+let js=text('node_modules/pdf-lib/dist/pdf-lib.min.js').split('//# sourceMappingURL=')[0]+'\n;'+(web?'const webBuild=1;':'')+'const catalog='+JSON.stringify(catalog)+',brandBitmap='+JSON.stringify(brandBitmap)+',iconSets='+JSON.stringify(iconSets)+',licenses='+JSON.stringify(web?[...notices,...notices.web]:notices)+';\n'+['language.ts','art.ts','drawings.ts','dates.ts','data.ts','app.ts','controls.ts','motion.ts','report.ts','restore.ts','restock.ts','alerts.ts','insights.ts','categories.ts','scan.ts'].map(code).join('\n;\n');
 const check=process.argv[2]==='check';
-if(web)js+='\n;\n'+text('web.js');
+if(web)js+='\n;\n'+code('web.ts');
 if(check)js+='\n;const testImage="'+fs.readFileSync('label.png').toString('base64')+'";\n'+text('host-test.js');
 const output=text('index.html').replaceAll('MARK_SVG',()=>stamp).replace('/*CSS*/',()=>text('style.css').replace('FONT_DATA',font)+text('polish.css')+text('refine.css')+text('shelf.css')+text('insights.css')+text('categories.css')+text('responsive.css')).replace('/*SCRIPT*/',()=>js.replace(/<\/script/gi,'<\\/script'));
 const png=(source,width)=>new Resvg(source,{fitTo:{mode:'width',value:width}}).render().asPng();

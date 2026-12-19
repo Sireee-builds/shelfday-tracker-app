@@ -1,43 +1,50 @@
 'use strict';
-const pad=n=>String(n).padStart(2,'0');
-function today(){
+/** A date or opening period read from label text, for the user to confirm. */
+interface ScanCandidate{iso?:string;months?:number;kind:string;source:string;label?:string;warn?:boolean}
+type DatePart=number|string;
+const pad=(n:number|string)=>String(n).padStart(2,'0');
+function today():string{
  const dt=new Date();
  return [dt.getFullYear(),pad(dt.getMonth()+1),pad(dt.getDate())].join('-')
 }
-function daysIn(y,m){return new Date(Date.UTC(+y,+m,0)).getUTCDate()}
-function ymd(y,m,d){
- if(!Number.isInteger(+y)||y<1000||y>9999||!Number.isInteger(+m)||m<1||m>12||!Number.isInteger(+d)||d<1||d>daysIn(y,m))return '';
+function daysIn(y:DatePart,m:DatePart):number{return new Date(Date.UTC(+y,+m,0)).getUTCDate()}
+/** Builds YYYY-MM-DD from parts, or '' if the date does not exist. */
+function ymd(y:DatePart,m:DatePart,d:DatePart):string{
+ if(!Number.isInteger(+y)||+y<1000||+y>9999||!Number.isInteger(+m)||+m<1||+m>12||!Number.isInteger(+d)||+d<1||+d>daysIn(y,m))return '';
  return [+y,pad(+m),pad(+d)].join('-')
 }
-function validDate(date){return typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&ymd(...date.split('-'))===date}
-function after(date,months){
+function validDate(date:unknown):date is string{return typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&ymd(...(date.split('-') as [string,string,string]))===date}
+/** Adds calendar months, clamping to the last day of the target month. */
+function after(date:unknown,months:number):string{
  if(!validDate(date)||!Number.isInteger(months)||months<1||months>600)return '';
  const [y,m,d]=date.split('-').map(Number),i=m+months-1,yy=y+Math.floor(i/12),mm=i%12+1;
  return ymd(yy,mm,Math.min(d,daysIn(yy,mm)))
 }
-function dates(p){
+/** The opening limit and the earlier of the printed and opening dates. */
+function dates(p:Pick<Product,'opened'|'months'|'printed'>):{opened:string,due:string}{
  const opened=after(p.opened,p.months);
  return {opened,due:[p.printed,opened].filter(Boolean).sort()[0]||''}
 }
-function delta(iso,now=today()){return (Date.parse(iso)-Date.parse(now))/86400000}
-const pretty=(iso,opts={day:'numeric',month:'short',year:'numeric'})=>new Date(iso+'T00:00:00Z').toLocaleDateString(typeof locale==='function'?locale():'en-GB',{...opts,timeZone:'UTC'});
-function scanDates(text){
+function delta(iso:string,now=today()):number{return (Date.parse(iso)-Date.parse(now))/86400000}
+const pretty=(iso:string,opts:Intl.DateTimeFormatOptions={day:'numeric',month:'short',year:'numeric'}):string=>new Date(iso+'T00:00:00Z').toLocaleDateString(typeof locale==='function'?locale():'en-GB',{...opts,timeZone:'UTC'});
+/** Finds printed dates and opening periods in OCR text. */
+function scanDates(text:string):ScanCandidate[]{
  const names=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
- const year=v=>v.length===2?2000+Number(v):Number(v);
+ const year=(v:string)=>v.length===2?2000+Number(v):Number(v);
  const numeric=/(?:\d{4}[-./\s]\d{1,2}[-./\s]\d{1,2}|\d{1,2}[-./\s]\d{1,2}[-./\s](?:\d{4}|\d{2})|\d{4}[-./]\d{1,2}|\d{1,2}[-./](?:\d{4}|\d{2})|\d{8})/.source;
  const word='(?:'+names.join('|')+')[A-Z]*';
  const named=/(?:\d{1,2}[- ./]?WORD[- ./]?(?:\d{4}|\d{2})|WORD[- ./]?\d{1,2}[- ./](?:\d{4}|\d{2})|WORD[- ./]?(?:\d{4}|\d{2}))/.source.replaceAll('WORD',word);
  const matchDate=new RegExp('('+named+'|'+numeric+')(?![0-9])','g');
- const results=[];
+ const results:ScanCandidate[]=[];
  for(const raw of text.split(/\r?\n/).slice(0,100)){
   const line=raw.toUpperCase().replace(/[,，]/g,' ').replace(/[‐‑‒–—]/g,'-').replace(/\s*([.\/-])\s*/g,'$1').replace(/\s+/g,' ').trim();
   for(const found of line.matchAll(matchDate)){
    if(found.index && /\d/.test(line[found.index-1]))continue;
-   const token=found[0], parts=token.match(/[A-Z]+|\d+/g);
-   const candidates=[];
-   function add(iso,kind=''){if(iso&&!candidates.some(x=>x.iso===iso)) candidates.push({iso,kind})}
-   function month(y,m){add(ymd(y,m,daysIn(y,m)),'Last day of month')}
-   function both(a,b,y){
+   const token=found[0], parts=token.match(/[A-Z]+|\d+/g)!;
+   const candidates:{iso:string,kind:string}[]=[];
+   function add(iso:string,kind=''){if(iso&&!candidates.some(x=>x.iso===iso)) candidates.push({iso,kind})}
+   function month(y:DatePart,m:DatePart){add(ymd(y,m,daysIn(y,m)),'Last day of month')}
+   function both(a:string,b:string,y:string){
     add(ymd(year(y),b,a),'Day first');
     add(ymd(year(y),a,b),'Month first')
    }

@@ -1,5 +1,6 @@
 // The public document receives an explicit allowlist, never the inventory JSON.
-function reportRows(scope){
+type ReportRow={name:string;category:string;quantity:number;date:string;basis:string;status:string;left:string};
+function reportRows(scope:string):ReportRow[]{
  return state.products.filter(p=>!p.archived&&(
    scope==='all'||(scope==='attention'&&level(p)!=='later')||scope===String(p.category)
  )).map(p=>({name:p.name,category:categoryName(p.category),quantity:p.quantity,
@@ -7,24 +8,24 @@ function reportRows(scope){
   status:level(p),left:countdown(delta(dates(p).due,now))
  })).sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name))
 }
-async function makePDF(rows,scope,sample=false){
- const {PDFDocument,StandardFonts,rgb}=window.PDFLib;
+async function makePDF(rows:ReportRow[],scope:string,sample=false):Promise<string>{
+ const {PDFDocument,StandardFonts,rgb}=window.PDFLib!;
  const doc=await PDFDocument.create(),font=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);
  const mark=await doc.embedPng(brandBitmap);
  doc.setTitle((sample?tr('Sample shelf'):tr('Expiry report'))+' · Shelfday');doc.setCreator('Shelfday');doc.setAuthor('Shelfday');
- const color=h=>rgb(...h.match(/../g).map(v=>parseInt(v,16)/255));
+ const color=(h:string)=>rgb(...h.match(/../g)!.map(v=>parseInt(v,16)/255));
  const ink=color('192f2a'),jade=color('106353'),muted=color('49625c'),line=color('dfe9e5');
- const tone={soon:color('945510'),expired:color('ae354c'),later:jade};
- const sheet=[595,842],white=color('ffffff'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- const clean=t=>String(t).replace(/[\x00-\x1f\x7f]/g,' ').trim();
- const supports=s=>{try{font.encodeText(s);return true}catch{return false}};
- const canvasFont=(sz,f)=> (f===bold?'bold ':'')+sz+'px Arial, sans-serif';
- function measure(text,size,f){
+ const tone:Record<string,any>={soon:color('945510'),expired:color('ae354c'),later:jade};
+ const sheet=[595,842],white=color('ffffff'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')!;
+ const clean=(t:unknown)=>String(t).replace(/[\x00-\x1f\x7f]/g,' ').trim();
+ const supports=(s:string)=>{try{font.encodeText(s);return true}catch{return false}};
+ const canvasFont=(sz:number,f:any)=> (f===bold?'bold ':'')+sz+'px Arial, sans-serif';
+ function measure(text:string,size:number,f:any):number{
   if(supports(text))return f.widthOfTextAtSize(text,size);
   ctx.font=canvasFont(size,f);return ctx.measureText(text).width
  }
- function lines(str,width,size,f){
-  let s='',result=[];
+ function lines(str:string,width:number,size:number,f:any){
+  let s='',result:string[]=[];
   for(const c of Array.from(clean(str))){
    if(measure(s+c,size,f)>width-2){
     let i=s.lastIndexOf(' ');if(i<s.length/2)i=s.length;
@@ -34,8 +35,8 @@ async function makePDF(rows,scope,sample=false){
   }
   result.push(s);return result
  }
- let page,y,number=0;
- async function put(text,x,top,size=10,f=font,shade=ink){
+ let page:any,y!:number,number=0;
+ async function put(text:unknown,x:number,top:number,size=10,f=font,shade=ink){
   const s=clean(text);if(!s)return;
   if(supports(s)){page.drawText(s,{x,y:842-top,size,font:f,color:shade});return}
   // Device fonts preserve characters outside the PDF standard font's encoding.
@@ -46,7 +47,7 @@ async function makePDF(rows,scope,sample=false){
   const image=await doc.embedPng(canvas.toDataURL('image/png'));
   page.drawImage(image,{x:x-1,y:842-top-h+size+1,width:w,height:h})
  }
- function bar(top,h,c){page.drawRectangle({x:36,y:842-top-h,width:523,height:h,color:c})}
+ function bar(top:number,h:number,c:any){page.drawRectangle({x:36,y:842-top-h,width:523,height:h,color:c})}
  async function next(){
   page=doc.addPage(sheet);number++;
   page.drawImage(mark,{x:36,y:780,width:29,height:29});
@@ -60,7 +61,7 @@ async function makePDF(rows,scope,sample=false){
   const extra=(subtitle.length-1)*14;
   await put(n+' '+(n===1?tr('entry'):tr('entries'))+'     /     '+q+' '+(q===1?tr('unit'):tr('units'))+'     /     '+tr('{0} expired     /     {1} due within {2} days',exp,soon,state.days),36,145+extra,10,font,muted);
   bar(161+extra,28,jade);
-  for(const [t,x] of [[tr('Product'),45],[tr('Category'),231],[tr('Qty'),348],[tr('Expiry'),385],[tr('Time left'),475]])await put(t,x,179+extra,10,bold,white);
+  for(const [t,x] of [[tr('Product'),45],[tr('Category'),231],[tr('Qty'),348],[tr('Expiry'),385],[tr('Time left'),475]] as [string,number][])await put(t,x,179+extra,10,bold,white);
   y=189+extra;
   bar(784,1,line);await put(tr('Check the original label. Dates reflect the limits recorded on this shelf.'),36,805,9,font,muted);
   await put(tr('Page')+' '+number,506,805,9,bold,jade)
@@ -87,7 +88,7 @@ function openShare(){
  $('shareStatus').textContent='';$('sharePanel').showModal();setFormat('PDF')
 }
 let shareFormat='PDF',makingFile=false;
-function setFormat(fmt){
+function setFormat(fmt:string){
  shareFormat=fmt;const pdf=fmt==='PDF';
  $('shareStatus').textContent='';
  $('reportSettings').hidden=!pdf;$('backupDetails').hidden=pdf;
@@ -105,7 +106,7 @@ function refreshScope(){
  $('saveFile').disabled=$('sendFile').disabled=makingFile||(shareFormat==='PDF'&&!n);
  $('shareStatus').textContent=(!n&&shareFormat==='PDF')?tr('No products in this selection. Choose another group or add a product.'):''
 }
-async function createFile(share){
+async function createFile(share:boolean){
  if(makingFile)return;
  const pdf=shareFormat==='PDF',scope=$('scope').value;
  if(!pdf&&real)return;

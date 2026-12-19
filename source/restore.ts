@@ -1,5 +1,5 @@
-let restoreCandidate=null;
-function restoreView(candidate){
+let restoreCandidate:Shelf|null=null;
+function restoreView(candidate:Shelf|null){
  restoreCandidate=candidate;$('restorePlan').hidden=!candidate;
  for(const el of document.querySelectorAll('#sharePanel .dfoot,#shareHint,#sharePanel .shareFormats'))el.hidden=!!candidate;
  $('backupDetails').hidden=!!candidate||shareFormat!=='Backup';$('reportSettings').hidden=!!candidate||shareFormat!=='PDF';
@@ -8,7 +8,7 @@ function restoreView(candidate){
 $('sharePanel').onclose=()=>restoreView(null);
 $('cancelMerge').onclick=()=>restoreView(null);
 $('load').onchange=async()=>{
- const f=$('load').files[0];if(!f||real)return;
+ const f=$('load').files![0];if(!f||real)return;
  try{
   if(f.size>32000000)throw Error(tr('This backup is too large.'));
   const incoming=validate(JSON.parse(await f.text()));

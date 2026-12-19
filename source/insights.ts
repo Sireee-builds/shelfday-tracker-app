@@ -1,35 +1,35 @@
 // Derive the chart from the current archive, never from expiry dates.
 let reportMonth='',chartEnd='',metric='entries',reasonFilter='all',showUndated=false;
-const outcomeLabels={finished:'Finished',discarded:'Discarded',other:'Other'};
-function shiftPeriod(key,n){
- const [y,m]=key.split('-').map(Number),i=(y*12+m-1)+n;
+const outcomeLabels:Record<string,string>={finished:'Finished',discarded:'Discarded',other:'Other'};
+function shiftPeriod(key:string,n:number){
+ const [y,m]=key.split('-').map(Number) as [number,number],i=(y*12+m-1)+n;
  return Math.floor(i/12)+'-'+pad(i%12+1)
 }
-const periodLabel=key=>pretty(key+'-01',{month:'long',year:'numeric'});
-const reasonKey=p=>p.outcome||'other';
-function archiveTotals(rows,byUnit){
- const totals={finished:0,discarded:0,other:0,all:0};
+const periodLabel=(key:string)=>pretty(key+'-01',{month:'long',year:'numeric'});
+const reasonKey=(p:Product)=>p.outcome||'other';
+function archiveTotals(rows:Product[],byUnit:boolean){
+ const totals:Record<string,number>={finished:0,discarded:0,other:0,all:0};
  for(const p of rows){
   const size=byUnit?p.quantity:1;
-  totals[reasonKey(p)]+=size;totals.all+=size
+  totals[reasonKey(p)]+=size;totals.all!+=size
  }
  return totals
 }
 function addDemoArchive(){
  // Sample history belongs only to the disposable preview, just like its active products.
- const items=[['Oat milk',0],['Hand cream',2],['Greek yogurt',0],['Daily vitamins',3],['Dishwasher tablets',4],['Vitamin C serum',2],['Jasmine eau de parfum',1]];
+ const items=[['Oat milk',0],['Hand cream',2],['Greek yogurt',0],['Daily vitamins',3],['Dishwasher tablets',4],['Vitamin C serum',2],['Jasmine eau de parfum',1]] as [string,number][];
  const current=today();
  [5,3,6,4,7,5].forEach((count,index)=>{
   const key=shiftPeriod(current.slice(0,7),index-5);
   for(let i=0;i<count;i++){
-   const [name,category]=items[(index+i)%items.length],day=Math.min(2+4*i,index===5?+current.slice(-2):28);
+   const [name,category]=items[(index+i)%items.length]!,day=Math.min(2+4*i,index===5?+current.slice(-2):28);
    const archivedOn=key+'-'+pad(day);
    state.products.push({id:uid(),name,category,quantity:i===0?2:1,location:'',notes:'',printed:archivedOn,opened:'',months:0,remind:-1,archived:true,archivedOn,
     outcome:i===1||index===2&&i===2?'discarded':index===3&&i===3?'':'finished'})
   }
  })
 }
-function selectInsightMonth(key){
+function selectInsightMonth(key:string){
  const end=today().slice(0,7);
  reportMonth=key<'1000-01'?'1000-01':key>end?end:key;
  if(reportMonth>chartEnd)chartEnd=reportMonth;
@@ -38,11 +38,11 @@ function selectInsightMonth(key){
  drawInsights();tween($('trend'),0,5,210)
 }
 function drawInsights(){
- const all=state.products.filter(p=>p.archived),byMonth=new Map();
+ const all=state.products.filter(p=>p.archived),byMonth=new Map<string,Product[]>();
  for(const p of all){
   const key=p.archivedOn?.slice(0,7)||'';
   if(!byMonth.has(key))byMonth.set(key,[]);
-  byMonth.get(key).push(p)
+  byMonth.get(key)!.push(p)
  }
  const current=today().slice(0,7),byUnit=metric==='units';
  const missing=byMonth.get('')||[];
@@ -52,7 +52,7 @@ function drawInsights(){
  $('insightMonth').value=reportMonth;
  $('insightPrev').disabled=reportMonth==='1000-01';
  $('insightNext').disabled=reportMonth>=current;
- for(const el of $('metric').children){
+ for(const el of $('metric').children as HTMLCollectionOf<HTMLElement>){
   const selected=el.dataset.unit===metric;
   el.classList.toggle('active',selected);el.setAttribute('aria-pressed',selected)
  }
@@ -61,7 +61,7 @@ function drawInsights(){
  $('trend').hidden=showUndated;
  $('insights').querySelector('.monthControl').hidden=showUndated;
  $('trend').innerHTML=periods.map((key,i)=>{
-  const s=stats[i],desc=categories.map(kind=>tr(outcomeLabels[kind])+' '+s[kind]).join(', ');
+  const s=stats[i]!,desc=categories.map(kind=>tr(outcomeLabels[kind])+' '+s[kind]).join(', ');
   const stacks=categories.filter(kind=>s[kind]).map(kind=>`<span class="shade-${kind}" style="flex:${s[kind]}"></span>`).join('');
   const active=key===reportMonth;
   return `<button class="trendColumn" data-period="${key}" aria-label="${periodLabel(key)}, ${desc}" title="${periodLabel(key)} · ${desc}" aria-pressed="${active}">
@@ -87,12 +87,12 @@ $('showInsights').onclick=()=>{
 };
 $('insightPrev').onclick=()=>selectInsightMonth(shiftPeriod(reportMonth,-1));
 $('insightNext').onclick=()=>selectInsightMonth(shiftPeriod(reportMonth,1));
-$('insightMonth').onchange=e=>selectInsightMonth(e.target.value);
+$('insightMonth').onchange=e=>selectInsightMonth((e.target as Field).value);
 $('missingShortcut').onclick=()=>{
  showUndated=!showUndated;reasonFilter='all';drawInsights();$('insights').querySelector('.dbody').scrollTop=0;$('missingShortcut').focus({preventScroll:true})
 };
 $('insights').addEventListener('click',e=>{
- const button=e.target.closest('button');if(!button)return;
+ const button=(e.target as Element).closest<Field>('button');if(!button)return;
  const {inspect,unit,stat,period}=button.dataset;
  if(inspect){
   const record=state.products.find(p=>p.id===inspect&&p.archived);if(record)editor(record);

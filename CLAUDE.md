@@ -6,12 +6,12 @@ Shelfday is an offline product expiry tracker for the web, Windows, Android, iPh
 
 1. Read [QA.md](QA.md) for the exact test boundary and remaining device checks. Read [source/README.md](source/README.md) for product behavior, storage and development commands.
 2. The owner can try `Shelfday-1.4.1.exe` on Windows x64. Exit the old instance through its tray menu before starting this build. Versions use the same local inventory. Make a private JSON backup before testing an upgrade with real data.
-3. The website build is `npm run build:web` (output `dist/`). It adds in-browser OCR, an offline service worker and PWA metadata through `web.js`, `web-build.js` and `sw.js`. Do not deploy `www/index.html` directly: it lacks those parts. Run `npm run test:web` before each deploy.
+3. The website build is `npm run build:web` (output `dist/`). It adds in-browser OCR, an offline service worker and PWA metadata through `web.ts`, `web-build.js` and `sw.ts`. Do not deploy `www/index.html` directly: it lacks those parts. Run `npm run test:web` before each deploy.
 4. Open the handoff folder as the workspace so this file is visible. Run build commands from `source/`. The application source is there. The surrounding folder contains the binary and QA evidence for the owner.
 
 ## Build the shared app
 
-Use Node.js 22 or newer and npm. Dependency installation and native build tools may require a network connection. Preserve the lockfile. See the [Capacitor environment guide](https://capacitorjs.com/docs/getting-started/environment-setup) for platform tools.
+Use Node.js 22.18 or newer and npm. Dependency installation and native build tools may require a network connection. Preserve the lockfile. See the [Capacitor environment guide](https://capacitorjs.com/docs/getting-started/environment-setup) for platform tools.
 
 ```sh
 cd source
@@ -21,14 +21,14 @@ npm run build
 npm run mobile
 ```
 
-`bundle.js` assembles HTML, CSS, JavaScript, the local font, PDF support, icons, artwork, translations and license notices. Change the files in `source/`. Rebuilding replaces `www/index.html`, `app.html` and the public files copied into native targets. The mobile command also regenerates icons and runs Capacitor sync. Always resync after edits. Preserve the custom native bridges when updating Capacitor.
+The app code is TypeScript (`*.ts`, strict). `npm test` type-checks it with `tsc` (`tsconfig.json`, plus `tsconfig.sw.json` for the service worker). Shared types are in `types.d.ts`. Build tools and tests stay JavaScript. `bundle.js` erases the types with amaro (`strip-types.js`) and assembles HTML, CSS, the resulting JavaScript, the local font, PDF support, icons, artwork, translations and license notices. Change the files in `source/`. Rebuilding replaces `www/index.html`, `app.html` and the public files copied into native targets. The mobile command also regenerates icons and runs Capacitor sync. Always resync after edits. Preserve the custom native bridges when updating Capacitor.
 
 | Area | Files to start with |
 | --- | --- |
-| Storage, expiry logic and upgrades | `data.js`, `dates.js`, `app.js`, `restore.js` |
-| Layout, categories, gestures | `index.html`, `controls.js`, `categories.js`, `categories.css`, `responsive.css` |
-| Artwork, preferences and language | `art.js`, `drawings.js`, `packs.js`, `language.js`, `languages.txt` |
-| Scanner, reports, reminders and archive | `scan.js`, `report.js`, `alerts.js`, `restock.js`, `insights.js` |
+| Storage, expiry logic and upgrades | `data.ts`, `dates.ts`, `app.ts`, `restore.ts`, `types.d.ts` |
+| Layout, categories, gestures | `index.html`, `controls.ts`, `categories.ts`, `motion.ts`, `categories.css`, `responsive.css` |
+| Artwork, preferences and language | `art.ts`, `drawings.ts`, `packs.js` (icon generator), `language.ts`, `languages.txt` |
+| Scanner, reports, reminders and archive | `scan.ts`, `report.ts`, `alerts.ts`, `restock.ts`, `insights.ts` |
 | Windows host | `Shelfday.cs`, `Reader.cs`, `WindowsShare.cs`, `Reminders.cs` |
 | Android bridge | `android/app/src/main/java/app/shelfday/local/` |
 | iOS bridge | `ios/App/App/ShelfStore.swift`, `Base.lproj/Main.storyboard` under the same App folder |

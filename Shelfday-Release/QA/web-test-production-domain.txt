@@ -1,0 +1,15 @@
+[
+ {
+  "engine": "chromium",
+  "version": "158.0.8127.88",
+  "ocrSeconds": "1.4",
+  "dates": [
+   "24 Sept 2028",
+   "10 Mar 2026 · Likely a manufacture date",
+   "3 Oct 2026 · Likely a manufacture date"
+  ],
+  "serviceWorker": true,
+  "offline": "passed"
+ }
+]
+Website checks passed.

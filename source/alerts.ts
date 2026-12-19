@@ -1,13 +1,15 @@
 // A lead time of -1 follows the shelf. -2 opts out this product.
-function setProductAlert(p){
+function setProductAlert(p:Product|null){
  $('productAlerts').hidden=!!p?.archived;
  const days=[[-1,tr('Shelf default')+' · '+tr('{0} days before expiry',state.days)],[-2,tr('Off')],[0,tr('On expiry day')],[1,tr('One day before')],...[2,3,7,14,30,60,90].map(n=>[n,tr('{0} days before expiry',n)])];
  $('remind').innerHTML=days.map(([n,s])=>'<option value="'+n+'">'+s+'</option>').join('');
  $('remind').value=p?.remind??-1;
  $('productAlertHint').textContent=state.alerts.enabled?tr('Daily reminders')+' · '+state.alerts.time:tr('Enable daily reminders in Settings → My shelf.')
 }
-function alertPlan(s){
- const items=[];
+type AlertItem={start:string;end:string;name?:string};
+type AlertPlan=ReturnType<typeof alertPlan>;
+function alertPlan(s:Shelf){
+ const items:AlertItem[]=[];
  for(const p of s.products){
   if(p.archived||p.remind===-2)continue;
   const end=dates(p).due,days=p.remind>=0?p.remind:s.days;
@@ -16,16 +18,16 @@ function alertPlan(s){
  }
  return {enabled:s.alerts.enabled,time:s.alerts.time,hideNames:!!s.alerts.hideNames,one:tr('1 product to check'),many:tr('{0} products to check'),title:tr('Expiry reminder'),open:tr('Open Shelfday'),exit:tr('Quit Shelfday'),products:items.sort((a,b)=>a.end.localeCompare(b.end))}
 }
-function summaryText(plan,group){
- if(plan.hideNames)return group.length===1?plan.one:plan.many.replace('{0}',group.length);
+function summaryText(plan:AlertPlan,group:unknown[]){
+ if(plan.hideNames)return group.length===1?plan.one:plan.many.replace('{0}',String(group.length));
  return group.slice(0,3).join(', ')+(group.length>3?'  +'+(group.length-3):'')
 }
-function localDay(date){return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())}
+function localDay(date:Date){return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())}
 // Reserve space for a separate test notification. Refresh the rolling queue on resume.
-function mobileSchedule(plan,clock=new Date()){
+function mobileSchedule(plan:AlertPlan,clock=new Date()){
  if(!plan.enabled)return [];
- const map=new Map(),todayKey=localDay(clock);
- const [hour,minute]=plan.time.split(':').map(Number);
+ const map=new Map<string,{at:Date,names:unknown[]}>(),todayKey=localDay(clock);
+ const [hour,minute]=plan.time.split(':').map(Number) as [number,number];
  for(const p of plan.products){
   if(p.end<todayKey)continue;
   const from=p.start>todayKey?p.start:todayKey;
@@ -33,7 +35,7 @@ function mobileSchedule(plan,clock=new Date()){
    const day=new Date(t).toISOString().slice(0,10);
    let group=map.get(day);
    if(!group){
-    const [y,m,d]=day.split('-').map(Number),at=new Date(y,m-1,d,hour,minute);
+    const [y,m,d]=day.split('-').map(Number) as [number,number,number],at=new Date(y,m-1,d,hour,minute);
     if(at<=clock)continue;
     group={at,names:[]};map.set(day,group)
    }
@@ -41,18 +43,18 @@ function mobileSchedule(plan,clock=new Date()){
   }
  }
  return [...map.keys()].sort().slice(0,60).map((day,i)=>{
-  const {at,names}=map.get(day);
+  const {at,names}=map.get(day)!;
   return {id:21000+i,title:'Shelfday · '+plan.title,body:summaryText(plan,names),schedule:{at},isExactNotification:false,extra:{shelfday:true}}
  })
 }
-const notifications=(method,args={})=>cap.nativePromise('LocalNotifications',method,args);
-let alertQueue=Promise.resolve(),alertIssue='',alertStamp='',webDelivered='';
-async function synchronize(plan){
+const notifications=(method:string,args={})=>cap.nativePromise('LocalNotifications',method,args);
+let alertQueue:Promise<void>=Promise.resolve(),alertIssue='',alertStamp='',webDelivered='';
+async function synchronize(plan:AlertPlan){
  if(win){
   if(await request('alerts',JSON.stringify(plan))==='error')throw Error('notification');
  }else if(native){
   const pending=await notifications('getPending');
-  const old=pending.notifications.filter(n=>n.id>=21000&&n.id<=21060).map(n=>({id:n.id}));
+  const old=pending.notifications.filter((n:{id:number})=>n.id>=21000&&n.id<=21060).map((n:{id:number})=>({id:n.id}));
   if(old.length)await notifications('cancel',{notifications:old});
   if(!plan.enabled)return;
   if((await notifications('checkPermissions')).display!=='granted')throw Error('permission');
@@ -73,7 +75,7 @@ function queueAlerts(force=false){
  });
  return alertQueue
 }
-function checkWeb(plan){
+function checkWeb(plan:AlertPlan){
  const clock=new Date(),day=localDay(clock);
  if(!plan.enabled||webDelivered===day||clock.toTimeString().slice(0,5)<plan.time)return;
  const group=plan.products.filter(p=>p.start<=day&&day<=p.end);

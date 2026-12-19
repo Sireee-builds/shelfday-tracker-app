@@ -3,30 +3,31 @@ const languageOptions = [
  ['en','English','en-GB'],['fil','Filipino','fil-PH'],['id','Bahasa Indonesia','id-ID'],
  ['es','Español','es-ES'],['fr','Français','fr-FR'],['pt-BR','Português (Brasil)','pt-BR']
 ];
-const languageIndex = code=>Math.max(0,languageOptions.findIndex(o=>o[0]===code));
+const languageIndex = (code:string):number=>Math.max(0,languageOptions.findIndex(o=>o[0]===code));
 const langIndex = ()=>languageIndex(state.look.language);
 const locale = ()=>languageOptions[langIndex()][2];
-function tr(key,...args){
+/** Translates an English UI string; {0}, {1} are replaced with args. */
+function tr(key:string,...args:unknown[]):string{
  const line=catalog[key]?.[langIndex()-1]||key;
- return args.length?line.replace(/\{(\d+)\}/g,(_,i)=>args[i]):line
+ return args.length?line.replace(/\{(\d+)\}/g,(_,i:string)=>String(args[+i])):line
 }
-function formatUnits(n,units=false){
+function formatUnits(n:number,units=false){
  return n+' '+tr(units?(n===1?'unit':'units'):(n===1?'entry':'entries'))
 }
 // Capture the original static nodes once, before product data or sample entries render.
-const localized=[];
+const localized:(()=>void)[]=[];
 function setupLanguages(){
  const scan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;
  while((node=scan.nextNode())){
-  const key=node.nodeValue.trim();
-  if(!key||!Object.hasOwn(catalog,key)||node.parentElement.closest('svg,script,article,#license'))continue;
-  const original=node.nodeValue,el=node;
+  const key=node.nodeValue!.trim();
+  if(!key||!Object.hasOwn(catalog,key)||node.parentElement!.closest('svg,script,article,#license'))continue;
+  const original=node.nodeValue!,el=node;
   localized.push(()=>{el.nodeValue=original.replace(key,()=>tr(key))})
  }
  for(const attr of ['placeholder','aria-label','title']){
   for(const element of document.querySelectorAll('['+attr+']')){
-   const key=element.getAttribute(attr);
+   const key=element.getAttribute(attr)!;
    if(Object.hasOwn(catalog,key))localized.push(()=>element.setAttribute(attr,tr(key)))
   }
  }
@@ -40,7 +41,7 @@ function setupLanguages(){
   finally{select.value=state.look.language;select.disabled=false}
  }
 }
-let renderedLanguage;
+let renderedLanguage:string|undefined;
 function applyLanguage(){
  const current=languageOptions[langIndex()][0];
  if(renderedLanguage===current)return;
@@ -58,7 +59,7 @@ function applyLanguage(){
  nav=['My shelf','Calendar','Archive','Restock'].map(s=>tr(s));
  sortOptions=['Soonest first','Latest expiry','Name A to Z','Recently added','Quantity'].map(s=>tr(s));
 }
-function translatedName(i){
+function translatedName(i:number):string{
  const c=state.categories[i],base=defaults().find(v=>v.id===c.id);
  if(!base||base.id!==c.id||c.name!==base.name)return c.name;
  const translated=tr(c.name);
@@ -69,8 +70,8 @@ function translatedName(i){
 function weekdayLabels(){
  return Array.from({length:7},(_,i)=>pretty('2024-01-0'+(i+1),{weekday:'short'}))
 }
-function dueLabel(n){return n===1?['1 due','1 takda','1 jatuh tempo','1 vence','1 à terme','1 vence'][langIndex()]:tr('{0} due',n)}
-function relativeDays(d){
+function dueLabel(n:number):string{return n===1?['1 due','1 takda','1 jatuh tempo','1 vence','1 à terme','1 vence'][langIndex()]:tr('{0} due',n)}
+function relativeDays(d:number):string{
  if(d===0)return tr('Due today');
  if(d===1)return tr('Tomorrow');
  if(!langIndex())return d===-1?'1 day ago':d<0?(-d)+' days ago':'In '+d+' days';

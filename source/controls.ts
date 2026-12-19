@@ -1,10 +1,10 @@
-const icon=(id,pack=state.look.pack)=>iconSets[pack][id]||'';
-const symbol=i=>icon(iconNames[i][state.look.symbols[i]]);
-const pressed=on=>`aria-pressed="${on}" class="${on?'active':''}"`;
-let sortOptions=[];
-const artFor=(i,size='')=>tile(state.categories[i].art,size);
+const icon=(id:string,pack=state.look.pack)=>iconSets[pack]![id]||'';
+const symbol=(i:number)=>icon(iconNames[i]![state.look.symbols[i]!]!);
+const pressed=(on:boolean)=>`aria-pressed="${on}" class="${on?'active':''}"`;
+let sortOptions:string[]=[];
+const artFor=(i:number,size='')=>tile(state.categories[i]!.art,size);
 const categoryName=translatedName;
-let sortChoice=0,prefTab='style',pickKind,catEditing=-1,artChosen=0;
+let sortChoice=0,prefTab='style',pickKind:string|undefined,catEditing=-1,artChosen=0;
 function useLook(){
  applyLanguage();motionSettings();
  const {theme,mode,shape,layout}=state.look;
@@ -17,7 +17,7 @@ function useLook(){
   el.insertAdjacentHTML('afterbegin',id==='settings'?symbol(4):icon(name))
  }
  for(const b of document.querySelectorAll('.close'))b.innerHTML=icon('x');
- for(const span of document.querySelectorAll('[data-mark]'))span.innerHTML=icon(span.dataset.mark);
+ for(const span of document.querySelectorAll('[data-mark]'))span.innerHTML=icon(span.dataset.mark!);
  $('private').innerHTML=icon('lock-keyhole')+tr('On-device scan');
  $('settings').classList.toggle('active',$('prefs').open);
 }
@@ -30,7 +30,7 @@ function updateButtons(){
  $('switchView').title=state.look.layout?tr('List view'):tr('Card view');
  $('switchView').setAttribute('aria-label',$('switchView').title);
 }
-function picker(kind){
+function picker(kind:string){
  pickKind=kind;
  const sort=kind==='sort',manage=kind==='manage';
  $('pickTitle').textContent=sort?tr('Sort products'):manage?tr('Manage categories'):tr('Filter by category');
@@ -47,9 +47,9 @@ function refreshCategoryUI(){
  $('cats').innerHTML=state.categories.map((c,i)=>`<button type="button" data-category="${i}" title="${esc(categoryName(i))}">${artFor(i)}<span>${esc(categoryName(i))}</span></button>`).join('');
  selectCat(category)
 }
-function chooseArt(i){
+function chooseArt(i:number){
  artChosen=i;$('artName').textContent=tr(stamps[i][0]);
- for(const b of $('artGrid').children){const on=+b.dataset.art===i;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}
+ for(const b of $('artGrid').children as HTMLCollectionOf<HTMLElement>){const on=+(b.dataset.art!)===i;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}
 }
 $('categoryName').oninput=()=>{ $('catError').textContent='' };
 function editCategory(i=-1){
@@ -67,7 +67,7 @@ function editCategory(i=-1){
  $('usage').textContent=real?tr('Sample changes will disappear when you exit the preview.'):used?tr('Changes apply to all products in this category.'):'';
  $('categoryDialog').showModal();$('categoryName').focus()
 }
-async function storeCategories(next,selected){
+async function storeCategories(next:Shelf,selected:number){
  try{
   await commit(next);$('categoryDialog').close();
   if($('editor').open&&selected>=0)category=selected;
@@ -96,7 +96,7 @@ $('categoryForm').onsubmit=async e=>{
  await storeCategories({...state,categories},index)
 };
 $('deleteCat').onclick=()=>askCategoryRemoval(catEditing);
-function showPrefs(key){
+function showPrefs(key:string){
  const from=['style','shelf','legal'].indexOf(prefTab);prefTab=key;
  for(const b of document.querySelectorAll('[data-pref]')){
   const on=b.dataset.pref===key;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
@@ -107,7 +107,7 @@ function showPrefs(key){
 }
 function lookChoices(){
  const l=state.look;
- const options=(key,list)=>list.map((label,i)=>`<button data-look="${key}" data-value="${i}" ${pressed(l[key]===i)}>${label}</button>`).join('');
+ const options=(key:string,list:string[])=>list.map((label,i)=>`<button data-look="${key}" data-value="${i}" ${pressed((l as any)[key]===i)}>${label}</button>`).join('');
  $('modes').innerHTML=options('mode',[icon('sun')+tr('Light'),icon('moon')+tr('Dark')]);
  $('swatches').innerHTML=themeList.map(([name,color,dark,tint],i)=>`<button data-look="theme" data-value="${i}" ${pressed(l.theme===i)}><span style="--dot:${color};--halo:${tint}">${l.theme===i?icon('check'):''}</span>${name}</button>`).join('');
  $('packs').innerHTML=options('pack',[tr('Outline'),tr('Duotone'),tr('Bold'),tr('Solid')].map((name,i)=>`<span>${icon('calendar-days',i)}${icon('archive',i)}${icon('settings',i)}</span>${name}`));
@@ -115,9 +115,9 @@ function lookChoices(){
  $('shapes').innerHTML=options('shape',[tr('Soft'),tr('Pill'),tr('Square')]);
  $('layouts').innerHTML=options('layout',[icon('layout-list')+tr('List'),icon('grid-2x2')+tr('Cards')])
 }
-async function changeLook(key,value,idx){
+async function changeLook(key:string,value?:unknown,idx?:number){
  const symbols=state.look.symbols.slice();
- if(key==='symbol')symbols[idx]=value;
+ if(key==='symbol')symbols[idx!]=value as number;
  const look=key==='reset'?{...normalLook(),language:state.look.language}:{...state.look,symbols,...(key==='symbol'?{}:{[key]:value})};
  try{
   if(real){
@@ -129,7 +129,7 @@ async function changeLook(key,value,idx){
 function settings(){
  updateAlertUI();$('sizeOptions').hidden=!win;
  $('resize').textContent=innerWidth<=630?tr('Desktop layout'):tr('Phone layout');
- $('windowDays').value=state.days;$('daysText').textContent=state.days;
+ $('windowDays').value=state.days;$('daysText').textContent=String(state.days);
  $('importMsg').textContent=real?tr('Sample products can be shared as a PDF only.'):'';
 
  $('prefError').textContent='';lookChoices();$('prefs').showModal();showPrefs('style');
@@ -143,7 +143,7 @@ $('newCat').onclick=$('sidebarAdd').onclick=$('inlineAdd').onclick=()=>editCateg
 $('sortBox').onclick=()=>picker('sort');
 $('catBox').onclick=()=>picker('filter');
 document.addEventListener('click',async e=>{
- const b=e.target.closest('button');if(!b)return;
+ const b=(e.target as Element).closest<Field>('button');if(!b)return;
  const d=b.dataset;
  if(d.pick!=null){
   if(pickKind==='manage')editCategory(+d.pick);
@@ -159,11 +159,11 @@ document.addEventListener('click',async e=>{
  }
  if(d.look){
   const keepFocus=b.matches(':focus-visible'),selector=`[data-look="${d.look}"][data-value="${d.value}"]`+(d.idx!=null?`[data-idx="${d.idx}"]`:'');
-  await changeLook(d.look,+d.value,+d.idx);
+  await changeLook(d.look,+(d.value!),+(d.idx!));
   if(keepFocus)document.querySelector(selector)?.focus({preventScroll:true})
  }
 });
-function adjust(n){$('qty').value=Math.min(9999,Math.max(1,(parseInt($('qty').value,10)||0)+n))}
+function adjust(n:number){$('qty').value=Math.min(9999,Math.max(1,(parseInt($('qty').value,10)||0)+n))}
 $('less').onclick=()=>adjust(-1);$('more').onclick=()=>adjust(1);
 $('repeat').onclick=()=>{
  $('productAlerts').hidden=false;$('archivedFields').hidden=true;$('archivedOn').disabled=$('editOutcome').disabled=true;

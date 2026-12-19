@@ -1,5 +1,5 @@
-const svg=(vb,s)=>'<svg aria-hidden="true" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
-function face(x,y,r=1){
+const svg=(vb:string,s:string):string=>'<svg aria-hidden="true" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+function face(x:number,y:number,r=1){
  return '<g transform="translate('+x+' '+y+') scale('+r+')" fill="#34304c"><ellipse cx="-13" rx="2.7" ry="4.3"/><ellipse cx="13" rx="2.7" ry="4.3"/><path d="M-5 5Q0 12 5 5" stroke="#34304c" stroke-width="2.6" stroke-linecap="round" fill="none"/><g fill="#f98983" opacity=".71"><ellipse cx="-19" cy="6" rx="5" ry="2.7"/><ellipse cx="19" cy="6" rx="5" ry="2.7"/></g></g>'
 }
 function lineup(){

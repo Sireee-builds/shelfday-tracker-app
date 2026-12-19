@@ -1,8 +1,8 @@
 // Web build only (node bundle.js web). Loaded after the shared app code.
 // Label photos are read on this device by a self-hosted copy of Tesseract.js.
 // No image, text or inventory data is sent to any server.
-let ocrWorker=null,ocrLoading=null,ocrIdle=0;
-function loadScript(src){
+let ocrWorker:any=null,ocrLoading:Promise<any>|null=null,ocrIdle=0;
+function loadScript(src:string){
  return new Promise((resolve,reject)=>{
   const s=document.createElement('script');s.src=src;s.onload=resolve;
   s.onerror=()=>reject(Error(tr('Scanning failed. Try another image or type the expiry date.')));
@@ -19,7 +19,7 @@ async function ocrReady(){
  })().finally(()=>{ocrLoading=null});
  return ocrLoading
 }
-async function webOcr(base64){
+async function webOcr(base64:string):Promise<string>{
  clearTimeout(ocrIdle);
  try{
   const w=await ocrReady();
@@ -32,11 +32,11 @@ async function webOcr(base64){
  }
 }
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-let installPrompt=null;
+let installPrompt:any=null;
 function installUI(){
  let box=$('installBox');
  if(!box){
-  box=document.createElement('div');box.id='installBox';
+  box=document.createElement('div') as Field;box.id='installBox';
   box.innerHTML='<p class="hint" id="installHint"></p><button type="button" class="btn" id="installApp" hidden></button>';
   $('storage').after(box);
   $('installApp').onclick=async()=>{
@@ -57,7 +57,7 @@ navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker' in navigator&&window.isSecureContext){
  let reloading=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading&&navigator.serviceWorker.controller&&window.shelfdayUpdate){reloading=true;location.reload()}});
- const offer=w=>{
+ const offer=(w:ServiceWorker|null)=>{
   if(!w||!navigator.serviceWorker.controller)return;
   clearTimeout(flash);$('toast').hidden=false;
   $('toast').innerHTML=icon('info')+'<span>'+esc(tr('A new version is ready.'))+'</span><button>'+esc(tr('Reload'))+'</button>';

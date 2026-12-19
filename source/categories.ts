@@ -1,5 +1,5 @@
 // Display order is the category array. Remap all category references together on save.
-function categorySlot(i,button){
+function categorySlot(i:number,button:string){
  const label=esc(tr('Reorder or edit {0}',categoryName(i)));
  return `<div class="categorySlot" data-slot="${i}">
   <div class="removeCue" aria-hidden="true">${icon('trash-2')}</div>
@@ -7,10 +7,10 @@ function categorySlot(i,button){
  </div>`
 }
 let removingCategory=false,removalId='';
-async function saveCategoryOrder(categories,removedId='',destinationId=''){
- const positions=new Map(categories.map((c,i)=>[c.id,i]));
+async function saveCategoryOrder(categories:Category[],removedId='',destinationId=''){
+ const positions=new Map<string|undefined,number>(categories.map((c,i)=>[c.id,i]));
  const indexes=state.categories.map(c=>positions.get(c.id===removedId?destinationId:c.id));
- const move=p=>({...p,category:indexes[p.category]});
+ const move=<T extends {category:number}>(p:T):T=>({...p,category:indexes[p.category]!});
  const active=state.categories[cat]?.id,selected=state.categories[category]?.id;
  const next={...state,categories,products:state.products.map(move),shopping:state.shopping.map(move)};
  await commit(next);
@@ -18,14 +18,14 @@ async function saveCategoryOrder(categories,removedId='',destinationId=''){
  category=positions.get(selected)??0;
  $('toast').hidden=true;
  if($('editor').open)refreshCategoryUI();
- if($('picker').open)picker(pickKind);
+ if($('picker').open)picker(pickKind!);
  render();
  $('categoryStatus').textContent=removedId?tr('Category deleted'):tr('Category order saved')
 }
-async function moveCategory(from,to,records=state.categories){
+async function moveCategory(from:number,to:number,records=state.categories){
  if(from===to||!within(from,records.length)||!within(to,records.length))return;
  const categories=records.slice();
- categories.splice(to,0,categories.splice(from,1)[0]);
+ categories.splice(to,0,categories.splice(from,1)[0]!);
  await saveCategoryOrder(categories)
 }
 function fallbackCategory(){
@@ -35,10 +35,10 @@ function fallbackCategory(){
  while(existing.has(nameKey(name)))name=label+' '+n++;
  return {id:uid(),name,art:5}
 }
-let fallback;
-function askCategoryRemoval(i){
+let fallback:Category|null;
+function askCategoryRemoval(i:number){
  if(removingCategory||busy||!state.categories[i]||$('categoryRemoval').open)return;
- const target=state.categories[i];
+ const target=state.categories[i]!;
  removalId=target.id;
  const used=state.products.some(p=>p.category===i)||state.shopping.some(p=>p.category===i);
  const occupied=new Set(state.shopping.filter(p=>p.category===i).map(p=>nameKey(p.name)));
@@ -55,7 +55,7 @@ function askCategoryRemoval(i){
  $('destField').hidden=!used||!!fallback;
  const selector=$('categoryDestination');
  selector.replaceChildren(...choices.map(c=>new Option(c.name,c.id)));
- selector.value=choices.find(c=>c.id==='base-5')?.id||choices[0].id;
+ selector.value=choices.find(c=>c.id==='base-5')?.id||choices[0]!.id;
  $('removalError').textContent='';
  $('categoryRemoval').showModal();
  $('cancelRemoval').focus()
@@ -77,18 +77,20 @@ $('confirmRemoval').onclick=async()=>{
  }catch(err){$('removalError').textContent=err.message}
  finally{removingCategory=false;$('cancelRemoval').disabled=$('confirmRemoval').disabled=false}
 };
-let categoryGesture=null,blockCategoryClick=false;
+interface CategoryGesture{root:Field;slot:Field;capture:Field;face:Field;rows:Field[];tops:number[];id:number;from:number;to:number;
+ grip:boolean;scroll:number;x0:number;y0:number;y:number;mode:string;armed:boolean;frame?:number}
+let categoryGesture:CategoryGesture|null=null,blockCategoryClick=false;
 function resetGesture(){
  const g=categoryGesture;if(!g)return;
  categoryGesture=null;
- cancelAnimationFrame(g.frame);
+ cancelAnimationFrame(g.frame!);
  g.slot.classList.remove('isSwiping','isArmed','isLifted');
  g.root.classList.remove('isReordering');
  g.face.style.removeProperty('transform');
  for(const row of g.rows)row.style.removeProperty('transform');
  if(g.capture.hasPointerCapture(g.id))g.capture.releasePointerCapture(g.id)
 }
-async function reorderFromList(root,from,to,keyboard=false){
+async function reorderFromList(root:Field,from:number,to:number,keyboard=false){
  if(to===from||!within(to,state.categories.length))return;
  try{
   await moveCategory(from,to);
@@ -101,25 +103,25 @@ async function reorderFromList(root,from,to,keyboard=false){
   else toast(e.message)
  }
 }
-function animateOrder(g){
+function animateOrder(g:CategoryGesture){
  if(g!==categoryGesture||g.mode!=='move')return;
  if(!g.slot.isConnected){resetGesture();return}
  const box=g.root.getBoundingClientRect(),edge=Math.min(50,box.height/4);
  if(g.y<box.top+edge)g.root.scrollTop-=Math.min(12,Math.ceil((box.top+edge-g.y)/4));
  if(g.y>box.bottom-edge)g.root.scrollTop+=Math.min(12,Math.ceil((g.y-box.bottom+edge)/4));
  const dist=g.y-g.y0+g.root.scrollTop-g.scroll;
- const clamped=Math.min(g.tops.at(-1)-g.tops[g.from],Math.max(g.tops[0]-g.tops[g.from],dist));
- const center=g.tops[g.from]+clamped;
+ const clamped=Math.min(g.tops.at(-1)!-g.tops[g.from]!,Math.max(g.tops[0]!-g.tops[g.from]!,dist));
+ const center=g.tops[g.from]!+clamped;
  let to=g.from;
- while(to<g.rows.length-1&&center>(g.tops[to]+g.tops[to+1])/2)to++;
- while(to>0&&center<(g.tops[to]+g.tops[to-1])/2)to--;
+ while(to<g.rows.length-1&&center>(g.tops[to]!+g.tops[to+1]!)/2)to++;
+ while(to>0&&center<(g.tops[to]!+g.tops[to-1]!)/2)to--;
  g.to=to;
  for(let k=0;k<g.rows.length;k++){
   let shift=0;
   if(k===g.from)shift=clamped;
-  else if(k>g.from&&k<=to)shift=g.tops[k-1]-g.tops[k];
-  else if(k<g.from&&k>=to)shift=g.tops[k+1]-g.tops[k];
-  g.rows[k].style.transform='translateY('+shift+'px)'
+  else if(k>g.from&&k<=to)shift=g.tops[k-1]!-g.tops[k]!;
+  else if(k<g.from&&k>=to)shift=g.tops[k+1]!-g.tops[k]!;
+  g.rows[k]!.style.transform='translateY('+shift+'px)'
  }
  g.frame=requestAnimationFrame(()=>animateOrder(g))
 }
@@ -137,9 +139,9 @@ for(const root of [$('groups'),$('pickBody')]){
   if(categoryGesture?.root===root&&categoryGesture.mode&&e.cancelable)e.preventDefault()
  },{passive:false});
  root.addEventListener('pointerdown',e=>{
-  const slot=e.target.closest('[data-slot]'),capture=e.target.closest('button');
+  const slot=(e.target as Element).closest<Field>('[data-slot]'),capture=(e.target as Element).closest<Field>('button');
   if(!e.isPrimary||e.button!==0||!slot||!capture||busy||categoryGesture)return;
-  const rows=[...root.querySelectorAll('[data-slot]')],from=+slot.dataset.slot;
+  const rows=[...root.querySelectorAll('[data-slot]')],from=+(slot.dataset.slot!);
   categoryGesture={root,slot,capture,from,to:from,rows,id:e.pointerId,grip:capture.classList.contains('categoryGrip'),
    face:slot.querySelector('.categoryFace'),tops:rows.map(r=>r.getBoundingClientRect().top),
    scroll:root.scrollTop,x0:e.clientX,y0:e.clientY,y:e.clientY,mode:'',armed:false};
@@ -170,7 +172,7 @@ for(const root of [$('groups'),$('pickBody')]){
   if(!g||g.id!==e.pointerId||g.root!==root)return;
   if(g.mode==='move'){
    g.y=e.clientY;
-   cancelAnimationFrame(g.frame);animateOrder(g)
+   cancelAnimationFrame(g.frame!);animateOrder(g)
   }
   blockCategoryClick=!!g.mode;
   resetGesture();
@@ -178,15 +180,15 @@ for(const root of [$('groups'),$('pickBody')]){
   if(g.mode==='move')reorderFromList(root,g.from,g.to)
  });
  for(const action of ['pointercancel','lostpointercapture'])root.addEventListener(action,e=>{
-  if(categoryGesture?.id===e.pointerId)resetGesture()
+  if(categoryGesture?.id===(e as PointerEvent).pointerId)resetGesture()
  });
  root.addEventListener('click',e=>{
-  const handle=e.target.closest('.categoryGrip');
-  if(handle)editCategory(+handle.closest('[data-slot]').dataset.slot)
+  const handle=(e.target as Element).closest<Field>('.categoryGrip');
+  if(handle)editCategory(+handle.closest<Field>('[data-slot]')!.dataset.slot!)
  });
  root.addEventListener('keydown',e=>{
-  const slot=e.target.closest('[data-slot]');if(!slot)return;
-  const i=+slot.dataset.slot;
+  const slot=(e.target as Element).closest<Field>('[data-slot]');if(!slot)return;
+  const i=+(slot.dataset.slot!);
   if(e.key==='Delete'){e.preventDefault();askCategoryRemoval(i)}
   if(e.altKey&&['ArrowDown','ArrowUp'].includes(e.key)){
    e.preventDefault();reorderFromList(root,i,i+(e.key==='ArrowDown'?1:-1),true)

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {validDate,dates,after,delta,scanDates}=require('./dates.js');
+const {validDate,dates,after,delta,scanDates}=require('./dates.ts');
 function reads(text,expected){assert.deepEqual(scanDates(text).map(item=>item.iso||item.months),expected,text)}
 reads('MFG 10/03/2026\nEXP 24/09/2028',['2028-09-24','2026-03-10','2026-10-03']);
 assert.ok(scanDates('MFG 10/03/2026')[0].warn);
