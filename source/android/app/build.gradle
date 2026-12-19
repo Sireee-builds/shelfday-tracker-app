@@ -1,10 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
+    // Java package and namespace stay app.shelfday.local; the published ID is applicationId.
     namespace = "app.shelfday.local"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.shelfday.local"
+        applicationId "com.sirebuilds.shelfday"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 6

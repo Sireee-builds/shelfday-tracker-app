@@ -21,11 +21,11 @@
 - Privacy Policy and Terms now cover the public website and native apps instead of a "local preview". They add hosting, browser storage and web OCR disclosures.
 - `build.ps1 -Versioned` names the output from `package.json` instead of a hard-coded version.
 - iOS `Info.plist` declares `ITSAppUsesNonExemptEncryption = NO`.
+- Production app ID and bundle ID set to `com.sirebuilds.shelfday` (Android `applicationId`, iOS bundle ID, Capacitor config). The Android namespace and Java package are unchanged. `npm test` now also checks ID consistency.
 - Android and iOS web copies regenerated from the current shared source.
 
 ### Unchanged on purpose
 - Windows host code (OCR, tray, reminders, sharing), the Android and iOS native bridges (`ShelfStore`, `ShelfController`), storage formats (reads 1–4, writes 4), artwork, themes and branding.
-- Development app ID `app.shelfday.local`. It needs the owner's production ID.
 - Capacitor 8.7.1. Version 9 exists, but upgrading needs native device testing.
 
 ## 1.4.1 (handoff)

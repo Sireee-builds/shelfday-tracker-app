@@ -27,6 +27,6 @@ This folder collects the release documentation, installer configuration and stor
 
 ## Decisions needed from the owner
 
-1. **Production app ID / bundle ID** for Android and iOS. It replaces the development ID `app.shelfday.local` and is permanent once published. The suggested form is `com.sirebuilds.shelfday`.
+1. ~~Production app ID~~: **decided, `com.sirebuilds.shelfday`**, applied to Android and iOS.
 2. **Publisher name** shown in stores, the installer and legal text. The installer currently uses "Sire Builds". Use your legal or registered business name.
 3. **Developer accounts** (Google Play, Apple, Microsoft) and **code-signing** choices. See [DEPLOYMENT.md](Documentation/DEPLOYMENT.md#accounts-and-costs).

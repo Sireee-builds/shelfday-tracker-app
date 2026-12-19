@@ -14,4 +14,9 @@ const code=fs.readFileSync('android/app/build.gradle','utf8').match(/versionCode
 if(new Set([...pbx.matchAll(/MARKETING_VERSION = ([^;]+);/g)].map(m=>m[1])).size!==1)bad.push('iOS MARKETING_VERSION differs between configurations');
 if(builds.size!==1)bad.push('iOS CURRENT_PROJECT_VERSION differs between configurations');
 if(bad.length)throw Error('Version '+version+' is missing in: '+bad.join(', '));
+const appId=JSON.parse(fs.readFileSync('capacitor.config.json','utf8')).appId;
+const idFiles={'android/app/build.gradle':`applicationId "${appId}"`,'android/app/src/main/res/values/strings.xml':`<string name="package_name">${appId}</string>`,'ios/App/App.xcodeproj/project.pbxproj':`PRODUCT_BUNDLE_IDENTIFIER = ${appId};`};
+const wrongId=Object.entries(idFiles).filter(([f,t])=>!fs.readFileSync(f,'utf8').includes(t)).map(([f])=>f);
+if(wrongId.length)throw Error('App ID '+appId+' is missing in: '+wrongId.join(', '));
+console.log(`App ID ${appId} consistent`);
 console.log(`Version ${version} consistent · Android versionCode ${code} · iOS build ${[...builds][0]}`);

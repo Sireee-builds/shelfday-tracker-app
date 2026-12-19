@@ -10,23 +10,18 @@
 | compileSdk / targetSdk / minSdk | 36 / 36 / 24 |
 | Play target API requirement | New apps and updates must target **API 36** from 31 Aug 2026 ([Google](https://support.google.com/googleplay/android-developer/answer/11926878)). ✅ Already met |
 | Gradle wrapper | 8.14.3. Use JDK 21 (Android Studio's bundled JBR) |
-| Application ID | `app.shelfday.local` (**development only, must change before upload**) |
+| Application ID | **`com.sirebuilds.shelfday`** (production, permanent once published). Namespace and Java package remain `app.shelfday.local` |
 | versionCode / versionName | 6 / 1.4.1 |
 | OCR | Google ML Kit Text Recognition (Latin), bundled model `com.google.mlkit:text-recognition:16.0.1` |
 | Permissions | CAMERA (optional hardware). INTERNET and SCHEDULE_EXACT_ALARM are **removed** in the manifest. POST_NOTIFICATIONS is added by the Local Notifications plugin |
 | Storage | App-private file via the custom `ShelfStore` bridge (`android/app/src/main/java/app/shelfday/local/`). `allowBackup="false"`, so use Shelfday's own Full backup |
 | Release signing | Reads `android/keystore.properties` or `SHELFDAY_*` environment variables (added in this preparation). Unsigned if absent |
 
-## 1. Set the production application ID (decision needed)
+## 1. Production application ID (done)
 
-Choose a permanent ID you control, for example `com.sirebuilds.shelfday`. Once published it can never change. Then:
+`com.sirebuilds.shelfday` is set in `capacitor.config.json`, `applicationId`, and `strings.xml` (`package_name` and `custom_url_scheme`). `npm test` fails if these drift apart. The namespace and Java package stay `app.shelfday.local`, which Android allows. The file provider authority uses `${applicationId}` and follows automatically.
 
-1. `source/capacitor.config.json`: set `"appId"`.
-2. `source/android/app/build.gradle`: set `applicationId` only. Leave `namespace = "app.shelfday.local"` and the Java package as they are. Android allows the namespace (code package) to differ from the application ID, which avoids moving `MainActivity` and `ShelfStore`.
-3. `source/android/app/src/main/res/values/strings.xml`: set `package_name` and `custom_url_scheme`.
-4. Run `npm run mobile`.
-
-The file provider authority uses `${applicationId}` and follows automatically.
+An earlier debug install under `app.shelfday.local` is a *different app* to Android. Its data does not carry over, so move it with a Full backup.
 
 ## 2. Build a debug APK
 

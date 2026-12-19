@@ -9,7 +9,7 @@
 | Capacitor | 8.7.1, Swift Package Manager (no CocoaPods) |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`) |
 | Minimum iOS | 15.4. The interface needs WebKit's native `<dialog>`. Apple requires 13 or later from 9 Sept 2026, so this is fine |
-| Bundle ID | `app.shelfday.local` (**development only, must change**) |
+| Bundle ID | **`com.sirebuilds.shelfday`** (production; register it as an explicit App ID in your Apple Developer account) |
 | Version / build | 1.4.1 / 6 |
 | OCR | Apple Vision (on-device) via `ShelfStore.swift` |
 | Custom code to preserve | `ios/App/App/ShelfStore.swift` (in Compile Sources) and `ShelfController` set as the main view controller in `Base.lproj/Main.storyboard` |
@@ -34,7 +34,7 @@
 
 3. In Xcode, select target **App** → *Signing & Capabilities*:
    - Team: your Apple Developer team
-   - Bundle Identifier: your production ID (for example `com.sirebuilds.shelfday`). Also set `appId` in `source/capacitor.config.json` to the same value, then rerun `npm run mobile`
+   - Bundle Identifier: `com.sirebuilds.shelfday` (already set in the project and in `capacitor.config.json`)
    - Automatically manage signing: on
 4. Let Swift Package Manager resolve. Build and run on a simulator, then on a physical iPhone and iPad.
 5. Confirm `ShelfStore.swift` is under *Build Phases → Compile Sources*, and that the storyboard's initial view controller class is `ShelfController`.

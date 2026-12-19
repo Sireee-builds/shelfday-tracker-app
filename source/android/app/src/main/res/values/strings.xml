@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Shelfday</string>
     <string name="title_activity_main">Shelfday</string>
-    <string name="package_name">app.shelfday.local</string>
-    <string name="custom_url_scheme">app.shelfday.local</string>
+    <string name="package_name">com.sirebuilds.shelfday</string>
+    <string name="custom_url_scheme">com.sirebuilds.shelfday</string>
 </resources>

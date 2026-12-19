@@ -107,7 +107,7 @@ For a separate Windows smoke test, run `.\build.ps1 -Check` and launch `.\CheckS
 
 ### Android and iPhone
 
-Run `npm run mobile` after editing the shared interface. This rebuilds the packaged UI and icons and synchronizes the two native projects. The example app ID is `app.shelfday.local`. Choose your own production ID and signing configuration in the account you plan to use before a store release.
+Run `npm run mobile` after editing the shared interface. This rebuilds the packaged UI and icons and synchronizes the two native projects. The production app ID and bundle ID is `com.sirebuilds.shelfday`. It is permanent once published. The Java package stays `app.shelfday.local`.
 
 - **Android** uses Android Studio, Android SDK platform 36 and an appropriate Gradle JDK such as JDK 21. Run `npx cap open android`. For a local debug APK use `android\gradlew.bat -p android assembleDebug` from Windows with your Android SDK configured. The native reader uses bundled ML Kit Latin text recognition. The app manifest removes the Internet permission.
 - **iPhone** needs a Mac with Xcode compatible with Capacitor 8. Run `npm ci` and `npm run mobile` on the Mac, then `npx cap open ios`. Allow Swift Package Manager to resolve dependencies. Select a local signing team for physical device testing. The iPhone reader uses Apple Vision.

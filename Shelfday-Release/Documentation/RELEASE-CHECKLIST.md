@@ -24,7 +24,7 @@
 
 ## One-time before the first store release
 
-- [ ] **Production app ID / bundle ID** decided and applied (see ANDROID- and IOS-DEPLOYMENT)
+- [x] Production app ID / bundle ID: `com.sirebuilds.shelfday` (checked by `npm test`)
 - [ ] Publisher legal name added to the policy, terms, installer and store accounts
 - [ ] Public Privacy Policy and Support pages live
 - [ ] Developer accounts created: Google Play (US$25), Apple (US$99/yr), Microsoft (free individual)

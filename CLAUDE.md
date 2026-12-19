@@ -37,7 +37,7 @@ npm run mobile
 ## Prepare the intended release
 
 - Application version is **1.4.1**. Current Android version code and iOS build number are **6**. Check for already-used build numbers in the owner's store accounts before choosing a release number. Change version fields together in package metadata, Windows assembly and build output, the About panel and native projects.
-- `app.shelfday.local` is a development identifier. Obtain the owner's intended package and bundle IDs. Match any existing released identifiers and signing identity for upgrades. Keep `capacitor.config.json`, Android application ID, resource strings, URL scheme and Xcode bundle settings consistent. If changing the Android namespace, also update Java packages, paths and activity references. Changing an installed app's identity can separate it from its old data.
+- The production app ID and bundle ID is `com.sirebuilds.shelfday`, chosen by the owner. The Java package and Android namespace remain `app.shelfday.local`. Match any existing released identifiers and signing identity for upgrades. Keep `capacitor.config.json`, Android application ID, resource strings, URL scheme and Xcode bundle settings consistent. If changing the Android namespace, also update Java packages, paths and activity references. Changing an installed app's identity can separate it from its old data.
 - The app reads backup formats 1–4 and writes format 4. Category order is significant. Preserve active, archived and restock references in every migration. Archive insights describe the current archive. Privacy mode hides names in new reminders only. The PDF is a readable report. The private JSON backup contains the full shelf and is unencrypted.
 
 ### Android
