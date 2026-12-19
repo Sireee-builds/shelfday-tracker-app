@@ -1,0 +1,1 @@
+{"appId":"app.shelfday.local","appName":"Shelfday","webDir":"www","ios":{"contentInset":"never"},"plugins":{"LocalNotifications":{"smallIcon":"ic_shelfday","iconColor":"#106353","presentationOptions":["alert"]},"CapacitorHttp":{"enabled":false}}}

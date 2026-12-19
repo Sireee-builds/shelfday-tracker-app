@@ -1,0 +1,5 @@
+# Build outputs and binaries are published as release assets, not committed.
+*.exe
+/outputs/
+.vercel/
+node_modules/

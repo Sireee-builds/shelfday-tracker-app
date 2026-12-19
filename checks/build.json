@@ -1,0 +1,52 @@
+{
+  "version": "1.4.1",
+  "windowsExeSHA256": "6bde008958c7fdd92d82f9eddc9ecbf33c561aa2bb44a5706447c7e2c2bf9e72",
+  "webSHA256": "fedc43516254891358ccd4ea040a010b55356f1e9fe3e904f685ddfa34f41c9d",
+  "webCopies": [
+    "android/app/src/main/assets/public/index.html",
+    "ios/App/App/public/index.html",
+    "www/index.html"
+  ],
+  "windows": {
+    "title": "Shelfday",
+    "expiry": "2028-09-24",
+    "phoneWidth": 390,
+    "desktopWidth": 1216,
+    "pdf": "saved",
+    "shareSetup": "ready",
+    "picker": true,
+    "privateOne": "1 product to check",
+    "privateMany": "2 products to check",
+    "reminder": "scheduled",
+    "noDuplicate": "scheduled",
+    "testReminder": "ok",
+    "cancelled": "off",
+    "error": null
+  },
+  "capacitor": [
+    "@capacitor/app",
+    "@capacitor/local-notifications",
+    "@capacitor/share"
+  ],
+  "browserChecks": {
+    "chromium": {
+      "engineVersion": "151.0.7922.34",
+      "layoutStates": 520,
+      "taps": 646,
+      "categoryScenarios": 7,
+      "localizedStates": 480
+    },
+    "webkit": {
+      "engineVersion": "26.5",
+      "layoutStates": 520,
+      "taps": 646,
+      "categoryScenarios": 7,
+      "localizedStates": 480
+    },
+    "firefox": {
+      "engineVersion": "153.0",
+      "layoutStates": 520
+    }
+  },
+  "ossNotices": 16
+}

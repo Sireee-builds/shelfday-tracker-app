@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data: blob:;font-src data:;media-src blob:;base-uri 'none';form-action 'none';">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelfday</title><link rel="icon" href="data:,"><style>/*CSS*/</style></head>
+<body>
+<button id="skipMain">Skip to products</button>
+<div id="shell">
+<aside>
+<div class="brand">MARK_SVG<span>Shelfday</span></div>
+<nav aria-label="Main" id="mainnav"></nav>
+<div class="cut"></div>
+<div class="sidehead">Categories<button aria-label="Add category" title="Add category" id="sidebarAdd"><span data-mark="plus"></span></button></div>
+<nav id="groups" aria-label="Filter shelf by category"></nav>
+<footer><button id="settings" title="Settings" aria-label="Settings"><span>Settings</span></button><div id="local"></div></footer>
+</aside>
+<main tabindex="-1">
+<div id="demo" hidden></div>
+<header>
+<div class="pagetitle"><h1 id="title">My shelf</h1><div id="date"></div></div>
+<div class="actions"><button class="btn primary" id="newBuy" hidden><span data-mark="plus"></span>Add item</button><button id="shareTop" title="Share your shelf" aria-label="Share your shelf" class="btn" data-mark="share-2"></button><button class="btn" id="scan">Scan label</button><button class="btn primary" id="add">Add product</button></div>
+</header>
+<div id="tools">
+<button id="showInsights" class="btn" hidden><span data-mark="chart-column"></span>Monthly insights</button>
+<div id="tabs"></div>
+<div id="filters"><label class="search"><span id="lens"></span><input type="search" id="query" placeholder="Search products" aria-label="Search products" maxlength="140" name="query" autocomplete="off"></label>
+<div class="toolActions"><button class="filterBtn" id="catBox" aria-label="Filter by category"></button>
+<button class="filterBtn" id="sortBox" aria-label="Sort products"></button>
+<button id="switchView" class="changeLayout"></button></div></div>
+</div>
+<div id="locations" role="group" aria-label="Storage location" hidden></div>
+<div id="content"></div>
+</main>
+</div>
+<dialog id="editor" aria-labelledby="edtitle">
+<form id="editForm">
+<div class="dhead"><h2 id="edtitle">Add product</h2><button type="button" class="close" aria-label="Close" data-close></button></div>
+<div class="dbody">
+<label for="pname">Product name</label><input id="pname" name="name" placeholder="e.g. Vanilla perfume" maxlength="100" required autofocus>
+<div id="archivedFields" hidden>
+<div><label for="archivedOn">Archive date</label><input type="date" id="archivedOn" name="archivedOn" min="1000-01-01"></div>
+<div><label for="editOutcome">Archive reason</label><select id="editOutcome" name="editOutcome"><option value="finished">Finished</option><option value="discarded">Discarded</option><option value="">Other</option></select></div>
+</div>
+<div class="flex label"><span id="catLabel">Category</span><button type="button" class="link" id="inlineAdd"><span data-mark="plus"></span>Add category</button></div><div id="cats" role="group" aria-labelledby="catLabel"></div>
+<div class="flex label"><span>Expiry details</span><button class="link" type="button" id="scanInside">Scan label</button></div>
+<div id="mode" role="group" aria-label="Expiry type"><button type="button" data-mode="printed">Printed date</button><button type="button" data-mode="opened">After opening</button><button type="button" data-mode="both">Both</button></div>
+<div id="printFields"><label for="expiry">Expiry date</label><input type="date" id="expiry" min="1000-01-01" max="9999-12-31" name="expiry" autocomplete="off"></div>
+<div id="openFields" hidden><div class="pair"><div><label for="opened">Date opened</label><input type="date" id="opened" min="1000-01-01" name="opened" autocomplete="off"></div>
+<div><label for="months">Months after opening</label><input type="number" id="months" placeholder="e.g. 12" step="1" min="1" max="600" name="months" autocomplete="off"></div></div>
+<p class="hint">For a jar marked 12M, enter 12 months.</p></div>
+<div id="preview" hidden></div>
+<div class="flex amount"><label for="qty">Quantity</label><div class="counter"><button type="button" id="less" aria-label="Decrease quantity" data-mark="minus"></button><input type="number" id="qty" value="1" required min="1" max="9999" step="1" inputmode="numeric" name="qty" autocomplete="off"><button type="button" id="more" aria-label="Increase quantity" data-mark="plus"></button></div></div>
+<label for="location" class="label">Storage location <small>Optional</small></label><input id="location" type="text" maxlength="50" list="places" placeholder="e.g. Bathroom cabinet" name="location" autocomplete="off"><datalist id="places"></datalist>
+<label class="label" for="notes">Notes <small>Optional</small></label><input id="notes" maxlength="240" placeholder="Brand or batch number" name="notes" autocomplete="off">
+<div id="productAlerts"><label class="label" for="remind"><span data-mark="bell"></span>Expiry reminder</label><select id="remind" name="remind"></select><p class="hint" id="productAlertHint"></p></div>
+<div class="productActions"><button type="button" id="alsoBuy" class="link"></button><button id="repeat" class="link" type="button"><span data-mark="copy"></span>Add another batch</button></div><div id="editError" role="alert"></div>
+</div>
+<div class="dfoot">
+<button type="button" class="link red" id="remove" title="Delete permanently" aria-label="Delete permanently"></button><button type="button" class="link secondary" id="archive"></button><div class="spacer"></div>
+<button type="button" class="btn" data-close>Cancel</button><button class="btn primary" id="save">Save product</button></div>
+</form>
+</dialog>
+<dialog id="scanner" aria-labelledby="stitle">
+<div class="dhead"><h2 id="stitle">Scan label</h2><button type="button" class="close" aria-label="Close scanner" data-close></button></div>
+<div class="dbody">
+<p class="sub">Get close to the printed expiry date or opening symbol. Keep the text level and in focus.</p>
+<div id="cameraView" hidden><video id="video" autoplay playsinline muted></video></div>
+<div id="imageView" hidden><canvas id="picture"></canvas></div>
+<div id="drop"><div id="scanicon"></div><strong>Drop a photo here</strong><span>or paste an image with Ctrl + V</span></div>
+<div id="choices"><button class="btn" id="upload">Choose photo</button><button class="btn primary" id="camera">Use camera</button></div>
+<div id="captureBar" hidden><button class="btn" id="back">Back</button><button class="btn primary" id="snap">Capture label</button></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden name="file" autocomplete="off">
+<div id="status" role="status"></div><div id="results"></div>
+</div>
+<div class="dfoot"><span class="fine" id="private"></span><button class="link" id="manual">Type instead</button></div>
+</dialog>
+<dialog id="prefs" aria-labelledby="prefTitle">
+<div class="dhead"><h2 id="prefTitle">Settings</h2><button class="close" aria-label="Close settings" data-close></button></div>
+<div class="prefNav" aria-label="Settings sections"><button data-pref="style">Appearance</button><button data-pref="shelf">My shelf</button><button data-pref="legal">Privacy & terms</button></div>
+<div class="dbody">
+<section id="stylePane">
+<div class="languageRow"><label for="language"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Language</label><select id="language" name="language" autocomplete="off"></select></div>
+<div class="flex modeLine"><h3>Mode</h3><div class="options" id="modes"></div></div>
+<h3>Color theme</h3><div id="swatches"></div>
+<h3>Button icons</h3><div id="packs"></div>
+<details id="navPrefs"><summary>Customize navigation icons</summary><div id="symbols"></div></details>
+<div id="looks"><div><h3>Button shape</h3><div class="options" id="shapes"></div></div><div><h3>Shelf layout</h3><div class="options" id="layouts"></div></div></div>
+<div class="motionRow"><div><h3 id="motionLabel">Smooth transitions</h3><p class="hint" id="motionText"></p></div><button id="animationSetting" role="switch" aria-labelledby="motionLabel" aria-describedby="motionText" aria-checked="true"><span></span></button></div>
+</section>
+<section id="shelfPane" hidden>
+<h3>Categories</h3><p class="hint">Drag the handle to reorder. Swipe left to delete.</p>
+<button class="settingRow" id="manage"><span data-mark="tags"></span>Manage categories<span class="push" data-mark="chevron-right"></span></button>
+<hr><label for="windowDays">Show products as due soon</label>
+<select id="windowDays" name="windowDays" autocomplete="off"></select><p class="hint">Includes today and the next <span id="daysText"></span> days.</p>
+<hr><div class="alertRow"><div><h3 id="alertTitle">Daily reminders</h3><p class="hint">One summary a day through the expiry date.</p></div>
+<button role="switch" aria-checked="false" aria-labelledby="alertTitle" id="alertsSwitch"><span></span></button></div>
+<div id="alertTimeBox" hidden><label for="alertTime">Reminder time</label><input id="alertTime" type="time" required>
+<button type="button" class="link" id="alertTest"><span data-mark="bell"></span>Test reminder</button></div>
+<p class="hint" id="alertHelp"></p>
+<div class="alertRow privateRow"><div><h3 id="privateTitle">Privacy mode</h3><p id="privateHint" class="hint">Show only the product count in new reminders.</p></div>
+<button role="switch" aria-checked="false" aria-labelledby="privateTitle" aria-describedby="privateHint" id="privateSwitch"><span></span></button></div>
+<div class="privatePreview" hidden id="privateExample"></div><p id="alertStatus" role="status"></p>
+<div id="sizeOptions" hidden><hr><h3>Window size</h3><p class="hint">Try the phone layout with your current shelf and Windows scanner.</p><button class="btn" id="resize">Phone layout</button></div>
+<hr><h3>Sharing & backup</h3><p class="hint" id="storage">Your shelf stays on this PC. Share a PDF or save a private backup that you can restore later.</p>
+<button id="openShare" class="settingRow"><span data-mark="share-2"></span>Share &amp; back up<span class="push" data-mark="chevron-right"></span></button>
+<div id="importMsg" role="status"></div>
+</section>
+<section id="legalPane" hidden>
+<div class="brand">MARK_SVG<span>Shelfday</span><small>1.4.1</small></div>
+<p class="hint">Local preview · Updated 19 December 2026</p>
+<p class="hint" id="englishDocuments" hidden>Documents are in English.</p><button class="settingRow" data-policy="privacy"><span data-mark="shield-check"></span>Privacy Policy<span class="push" data-mark="chevron-right"></span></button>
+<button class="settingRow" data-policy="terms"><span data-mark="scroll-text"></span>Terms &amp; Conditions<span class="push" data-mark="chevron-right"></span></button>
+<button class="settingRow" data-policy="licenses"><span data-mark="info"></span>Open-source licenses<span class="push" data-mark="chevron-right"></span></button>
+<p class="hint contact">For privacy or legal questions<br><strong>sire.builds@zohomail.com</strong></p>
+</section>
+<div id="prefError" role="alert"></div>
+</div><div class="dfoot"><button class="link" id="resetLook">Reset appearance</button><div class="spacer"></div><button class="btn primary" data-close>Done</button></div></dialog>
+<dialog id="policy" aria-labelledby="policyTitle"><div class="dhead"><h2 id="policyTitle"></h2><button class="close" data-close aria-label="Close document"></button></div>
+<div class="dbody prose" lang="en">
+<article id="privacy">
+<p>This policy covers Shelfday on the web at shelfday.sirebuilds.com and the Shelfday apps for Windows, Android, iPhone and iPad. Effective 19 December 2026.</p>
+<h3>Information on your device</h3>
+<p>Shelfday saves product names, quantities, storage locations, notes, categories, dates, archive status and preferences so you can reopen your shelf. It requires no account. Shelfday has no advertising, analytics, tracking or cross-device sync, and no Shelfday server receives your shelf.</p>
+<p>Windows uses a plain JSON file at %LOCALAPPDATA%\Shelfday\products.json. The Android, iPhone and iPad apps use app-private storage. The website keeps your shelf in your browser’s storage for this site, on that device only. Clearing the browser’s site data, or removing an app added to the Home Screen, can delete it. On iPhone and iPad, Safari and a Home Screen app keep separate storage. Anyone with access to your device profile or backups may be able to read this information.</p>
+<h3>Camera and label photos</h3>
+<p>The scanner uses the camera when you choose Use camera and grant permission. You can also choose a photo or type a date. Recognition runs locally. Shelfday saves the product details you confirm. The photo and raw scan text are not stored in the product record. Closing the scanner stops the camera. You can change camera access in device or browser settings. On the website, the label reader runs in your browser. Its program and English language files are downloaded from the Shelfday website the first time you scan. The photo is not uploaded.</p>
+<h3>Website hosting</h3>
+<p>The website is hosted by Vercel. When your browser downloads Shelfday’s files, Vercel receives technical request information such as your IP address, browser type, the address requested and the time, and may keep it in logs to operate and secure the service under its own privacy policy. Shelfday does not set cookies and does not add analytics or advertising to the website. After the first visit, the app’s files are kept on your device so Shelfday can open offline. Your products are never sent to the website.</p>
+<h3>Platform services</h3>
+<p>The Windows build uses WebView2 and Windows OCR. The iPhone project uses Apple Vision. The Android project uses Google ML Kit, whose SDK includes usage and diagnostic reporting. The local Android project removes the app’s internet permission. Platform providers may process technical information under their own policies and device settings.</p>
+<h3>Reminders and restocking</h3>
+<p>Privacy mode replaces product names with a count in new reminders. It does not erase previously delivered alerts or change your shelf, reports or backups. Monthly insights use the date and reason saved on each archived entry. Records without an archive date stay separate until you add one.</p>
+<p>Restock entries, archive reasons and reminder preferences stay in local storage and full backups. If you enable reminders, the device may display product names in notifications, including on the lock screen. On Windows, closing the window then keeps Shelfday in the tray until you quit. Mobile devices can keep scheduled alerts until they fire or are canceled. Turn reminders off in Settings to cancel pending alerts.</p>
+<h3>Sharing, access and deletion</h3>
+<p>PDF reports include product names, categories, quantities and expiry information. Notes, storage locations, archived records, restock entries and preferences are excluded. A full backup contains all of them in readable JSON. You choose the destination. A shared file may stay in a mobile cache or at the destination under its own storage rules.</p>
+<p>Records stay on your device until you remove them or clear local data. Edit a product on your shelf. To delete it, archive it, open it in Archive and select the trash button. Delete any copies or backups separately. Removing the Windows executable alone leaves the data folder intact.</p>
+<p>If this policy changes, the effective date above will change. For privacy questions, contact <strong>sire.builds@zohomail.com</strong>. The developer cannot access or restore your local inventory.</p>
+</article>
+<article id="terms">
+<p>These terms cover personal use of Shelfday on the web, Windows, Android, iPhone and iPad. Effective 19 December 2026.</p>
+<h3>Using Shelfday</h3>
+<p>Use Shelfday to organize your own inventory. Only enter information or scan images you have permission to use. You control the device and any files you export.</p>
+<h3>Confirm dates on the label</h3>
+<p>Scans and date calculations can be wrong. Confirm each suggestion against the original packaging. A month-only date uses the last day of that month as a suggestion. An opening period counts calendar months. When both limits are entered, Shelfday tracks the earlier date.</p>
+<p>Shelfday helps organize dates. It cannot determine whether a product is safe or effective. Follow the manufacturer’s instructions. Optional reminders depend on your device, notification settings and schedule. Always check the original label.</p>
+<h3>Your records</h3>
+<p>You retain your own entries. Keep backups before changing devices or updating the app. The developer does not maintain an online copy. Restoring a backup on an empty, uncustomized shelf also restores preferences except the reminder permission and on/off setting. Otherwise it adds missing entries and keeps current preferences and matching records.</p>
+<h3>Availability and licenses</h3>
+<p>Shelfday is free to use. Features may change between versions. Shelfday is provided as available. No statement here limits rights that applicable law protects. Third-party software remains subject to its listed licenses.</p>
+<p>Questions about these terms can be sent to <strong>sire.builds@zohomail.com</strong>.</p>
+</article>
+<div id="license"></div></div><div class="dfoot"><button class="btn primary" data-close>Done</button></div>
+</dialog>
+<dialog id="picker" aria-labelledby="pickTitle">
+<div class="dhead"><h2 id="pickTitle"></h2><button class="close" aria-label="Close choices" data-close></button></div>
+<p class="hint" id="reorderHelp" hidden>Drag the handle to reorder. Swipe left to delete.</p>
+<div class="dbody" id="pickBody"></div><div class="dfoot" id="pickFoot"><button class="btn primary" id="newCat"><span data-mark="plus"></span>Add category</button></div>
+</dialog>
+<dialog id="categoryDialog" aria-labelledby="categoryTitle">
+<form id="categoryForm"><div class="dhead"><h2 id="categoryTitle">Add category</h2><button type="button" class="close" aria-label="Close category" data-close></button></div>
+<div class="dbody"><label for="categoryName">Category name</label><input id="categoryName" required maxlength="36" placeholder="e.g. Pet supplies" autofocus name="categoryName" autocomplete="off">
+<div class="flex label" id="positionField" hidden><label for="categoryPosition">Position</label><select id="categoryPosition" name="categoryPosition" autocomplete="off"></select></div>
+<div class="flex label">Illustration<span id="artName" class="fine"></span></div><div id="artGrid"></div><p id="usage" class="hint"></p><div id="catError" role="alert"></div></div>
+<div class="dfoot"><button type="button" class="link red" id="deleteCat">Delete</button><div class="spacer"></div><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" id="saveCat">Save category</button></div></form>
+</dialog>
+
+<dialog id="categoryRemoval" aria-labelledby="removalTitle" aria-describedby="removalText">
+<div class="dhead"><h2 id="removalTitle"></h2></div>
+<div class="dbody"><p id="removalText"></p>
+<div id="destField"><label for="categoryDestination" class="label">Move items to</label><select id="categoryDestination" name="categoryDestination" autocomplete="off"></select></div>
+<p id="removalError" role="alert"></p></div>
+<div class="dfoot"><button class="btn" id="cancelRemoval" data-close autofocus>No</button><button class="btn danger" id="confirmRemoval">Yes, delete</button></div>
+</dialog>
+<div id="categoryStatus" role="status" class="visuallyHidden"></div>
+<dialog id="sharePanel" aria-labelledby="shareTitle">
+<div class="dhead"><h2 id="shareTitle">Share your shelf</h2><button class="close" aria-label="Close sharing" data-close></button></div>
+<div class="dbody">
+<div class="shareFormats">
+<button id="pdfButton" aria-pressed="true"><span data-mark="file-text"></span><strong>PDF report</strong><small>For reading or printing</small></button>
+<button id="privateBackup" aria-pressed="false"><span data-mark="hard-drive"></span><strong>Full backup</strong><small>For restoring your shelf</small></button>
+</div>
+<div id="reportSettings">
+<label for="scope">Include in your report</label><select id="scope" name="scope" autocomplete="off"></select>
+<div class="reportCover"><div class="reportHead">MARK_SVG<strong>Shelfday</strong></div><h3>Expiry report</h3><p id="reportSum"></p><div class="sampleLine"></div></div>
+<p class="hint">Lists names, categories, quantities and expiry dates. Notes, settings and archived products stay private.</p>
+</div>
+<div id="backupDetails" hidden><h3>Keep this file private</h3>
+<p class="hint">The JSON file includes products, archived items, notes, dates, categories and preferences. Anyone with the file can read them.</p>
+<button id="restoreButton" class="link"><span data-mark="archive-restore"></span>Restore from an existing backup</button>
+</div>
+<input type="file" hidden id="load" accept=".json,application/json" name="load" autocomplete="off">
+<div id="restorePlan" hidden><h3>Restore backup?</h3><p id="restoreText" class="hint"></p><div class="actions"><button class="btn" id="cancelMerge">Cancel</button><button class="btn primary" id="applyMerge">Restore</button></div></div>
+<p class="hint" id="shareHint"></p><div id="shareStatus" role="status" aria-live="polite"></div>
+</div><div class="dfoot"><button class="btn" id="saveFile">Save PDF</button><button class="btn primary" id="sendFile">Share</button></div></dialog>
+<dialog id="jumpPanel" aria-labelledby="jumpTitle"><div class="dhead"><h2 id="jumpTitle">Jump to month</h2><button class="close" data-close aria-label="Close month picker"></button></div>
+<div class="dbody"><div class="yearRow"><button class="iconbtn" id="prevYear" aria-label="Previous year" data-mark="chevron-left"></button><input id="yearPick" aria-label="Year" type="number" min="1000" max="9999" maxlength="4" inputmode="numeric" name="yearPick" autocomplete="off"><button class="iconbtn" id="nextYear" aria-label="Next year" data-mark="chevron-right"></button></div><div id="monthList"></div><button id="nextDue" class="settingRow"></button></div></dialog>
+
+<dialog id="purchase" aria-labelledby="purchaseTitle">
+<form id="purchaseForm"><div class="dhead"><h2 id="purchaseTitle">Add item</h2><button class="close" type="button" data-close aria-label="Close"></button></div>
+<div class="dbody"><label for="buyName">Product name</label><input id="buyName" name="buyName" maxlength="100" required autocomplete="off" autofocus>
+<label class="label" for="buyCategory">Category</label><select id="buyCategory" name="buyCategory"></select>
+<label class="label" for="buyPlace">Storage location <small>Optional</small></label><input id="buyPlace" autocomplete="off" list="buyLocations" maxlength="50"><datalist id="buyLocations"></datalist>
+<div class="flex amount"><label for="buyQty">Quantity</label><div class="counter"><button id="buyMinus" type="button" data-mark="minus" aria-label="Decrease quantity"></button><input id="buyQty" type="number" min="1" max="9999" value="1" required inputmode="numeric"><button id="buyPlus" type="button" data-mark="plus" aria-label="Increase quantity"></button></div></div>
+<p id="buyError" role="alert"></p></div>
+<div class="dfoot"><button type="button" class="link red" id="dropBuy">Delete</button><div class="spacer"></div><button class="btn" type="button" data-close>Cancel</button><button id="saveBuy" class="btn primary">Save changes</button></div></form></dialog>
+<dialog id="archivePlan" aria-labelledby="archiveTitle"><div class="dhead"><h2 id="archiveTitle">Archive product?</h2><button data-close class="close" aria-label="Close"></button></div>
+<div class="dbody"><div id="archiveItem"></div><div class="options" id="outcome"><button data-reason="finished">Finished</button><button data-reason="discarded">Discarded</button><button data-reason="">Other</button></div>
+<label id="buyAgainRow"><input type="checkbox" id="buyAgain">Buy again</label><p class="hint">Add a copy to your restock list.</p><p id="archiveError" role="alert"></p></div>
+<div class="dfoot"><button data-close class="btn">Cancel</button><button id="archiveNow" class="btn primary">Archive item</button></div></dialog>
+<dialog id="insights" aria-labelledby="insightTitle">
+<div class="dhead"><h2 id="insightTitle">Monthly insights</h2><button class="close" data-close aria-label="Close"></button></div>
+<div class="dbody">
+<div class="insightControls">
+<div class="monthControl"><button id="insightPrev" class="iconbtn" aria-label="Previous month" data-mark="chevron-left"></button>
+<select id="insightMonth" name="insightMonth" aria-label="Month"></select>
+<button id="insightNext" class="iconbtn" aria-label="Next month" data-mark="chevron-right"></button></div>
+<div class="options" id="metric"><button data-unit="entries">Entries</button><button data-unit="units">Units</button></div>
+</div>
+<div id="trend"></div>
+<div id="outcomeFilters"></div>
+<div class="insightSub"><div id="insightSummary" aria-live="polite"></div><button id="missingShortcut" class="link" hidden></button></div>
+<p id="insightNotes" class="hint"></p>
+<div id="insightList"></div>
+</div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+<div class="dhead"><h2 id="confirmTitle">Delete product?</h2></div><div class="dbody"><p id="message"></p></div>
+<div class="dfoot"><button class="btn" data-close>Cancel</button><button class="btn danger" id="accept">Delete</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>/*SCRIPT*/</script>
+</body></html>

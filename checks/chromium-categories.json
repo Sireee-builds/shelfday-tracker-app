@@ -1,0 +1,15 @@
+{
+  "engine": "chromium",
+  "version": "151.0.7922.34",
+  "gesture": "touch",
+  "passes": [
+    "Short drag, swipe, duplicate restock protection and cancel",
+    "Auto-scroll first to last, filter and reload",
+    "Position selector round-trip",
+    "Confirmed move preserves active, archived and restock entries",
+    "Restore nine-category backup on a fresh shelf",
+    "Keyboard reorder, delete and Escape",
+    "Last category safely replaced"
+  ],
+  "issues": []
+}

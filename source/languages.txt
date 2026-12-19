@@ -1,0 +1,357 @@
+Language|Wika|Bahasa|Idioma|Langue|Idioma
+Settings|Mga setting|Setelan|Ajustes|Réglages|Ajustes
+Main|Pangunahin|Utama|Principal|Principal|Principal
+Skip to products|Pumunta sa mga produkto|Langsung ke produk|Ir a productos|Aller aux produits|Ir aos produtos
+Categories|Mga kategorya|Kategori|Categorías|Catégories|Categorias
+Add category|Bagong kategorya|Tambah kategori|Añadir categoría|Ajouter une catégorie|Nova categoria
+Filter shelf by category|Salain ayon sa kategorya|Filter rak menurut kategori|Filtrar por categoría|Filtrer par catégorie|Filtrar por categoria
+My shelf|Estante ko|Rak saya|Mi estante|Étagère|Estante
+Calendar|Kalendaryo|Kalender|Calendario|Calendrier|Calendário
+Archive|Archive|Arsip|Archivo|Archives|Arquivo
+Share your shelf|Ibahagi ang estante|Bagikan isi rak|Compartir estante|Partager l’étagère|Compartilhar estante
+Scan label|I-scan|Pindai|Escanear|Scanner|Escanear
+Add product|Magdagdag|Tambah produk|Añadir|Ajouter|Adicionar
+Search products|Maghanap ng produkto|Cari produk|Buscar productos|Rechercher un produit|Buscar produtos
+Filter by category|Salain ayon sa kategorya|Filter kategori|Filtrar por categoría|Filtrer par catégorie|Filtrar por categoria
+Sort products|Ayusin ang mga produkto|Urutkan produk|Ordenar productos|Trier les produits|Ordenar produtos
+Close|Isara|Tutup|Cerrar|Fermer|Fechar
+Product name|Pangalan ng produkto|Nama produk|Nombre del producto|Nom du produit|Nome do produto
+e.g. Vanilla perfume|Hal. Pabangong vanilla|Mis. Parfum vanila|Ej. Perfume de vainilla|Ex. Parfum vanille|Ex. Perfume de baunilha
+Category|Kategorya|Kategori|Categoría|Catégorie|Categoria
+Expiry details|Detalye ng bisa|Info kedaluwarsa|Datos de caducidad|Détails de péremption|Dados de validade
+Expiry type|Uri ng petsa|Jenis batas waktu|Tipo de fecha|Type de date|Tipo de data
+Printed date|Nakalimbag|Di kemasan|Impresa|Imprimée|Impressa
+After opening|Pagkabukas|Sejak dibuka|Tras abrir|Après ouverture|Após abrir
+Both|Pareho|Keduanya|Ambas|Les deux|Ambas
+Expiry date|Huling bisa|Kedaluwarsa|Caducidad|Péremption|Validade
+Date opened|Petsa ng pagbukas|Tanggal dibuka|Fecha de apertura|Date d’ouverture|Data de abertura
+Months after opening|Buwan mula pagbukas|Bulan setelah dibuka|Meses tras abrir|Mois après ouverture|Meses após abrir
+e.g. 12|Hal. 12|Mis. 12|Ej. 12|Ex. 12|Ex. 12
+For a jar marked 12M, enter 12 months.|Kung 12M ang tatak, ilagay ang 12 buwan.|Jika tertera 12M, masukkan 12 bulan.|Si el envase dice 12M, indica 12 meses.|Pour un pot marqué 12M, indiquez 12 mois.|Para um pote marcado 12M, insira 12 meses.
+Quantity|Dami|Jumlah|Cantidad|Quantité|Quantidade
+Decrease quantity|Bawasan|Kurangi jumlah|Reducir cantidad|Diminuer la quantité|Diminuir quantidade
+Increase quantity|Dagdagan|Tambah jumlah|Aumentar cantidad|Augmenter la quantité|Aumentar quantidade
+Storage location|Lalagyan|Lokasi penyimpanan|Ubicación|Emplacement|Local de armazenamento
+Optional|Opsyonal|Opsional|Opcional|Facultatif|Opcional
+e.g. Bathroom cabinet|Hal. Aparador sa banyo|Mis. Lemari kamar mandi|Ej. Armario del baño|Ex. Placard de la salle de bains|Ex. Armário do banheiro
+Notes|Mga tala|Catatan|Notas|Notes|Notas
+Brand or batch number|Tatak o numero ng batch|Merek atau nomor batch|Marca o lote|Marque ou numéro de lot|Marca ou lote
+Add another batch|Magdagdag ng batch|Tambah batch lain|Añadir otro lote|Ajouter un autre lot|Adicionar outro lote
+Delete permanently|Burahin nang tuluyan|Hapus permanen|Eliminar definitivamente|Supprimer définitivement|Excluir para sempre
+Cancel|Kanselahin|Batal|Cancelar|Annuler|Cancelar
+Save product|I-save|Simpan|Guardar|Enregistrer|Salvar
+Save changes|I-save|Simpan|Guardar|Enregistrer|Salvar
+Edit product|I-edit ang produkto|Edit produk|Editar producto|Modifier le produit|Editar produto
+Restore|Ibalik|Pulihkan|Restaurar|Restaurer|Restaurar
+Archive item|I-archive|Arsipkan|Archivar|Archiver|Arquivar
+Close scanner|Isara ang scanner|Tutup pemindai|Cerrar escáner|Fermer le scanner|Fechar leitor
+Get close to the printed expiry date or opening symbol. Keep the text level and in focus.|Ilapit sa petsa ng pag-expire o simbolo ng pagbukas. Ituwid at linawin ang teksto.|Dekatkan ke tanggal kedaluwarsa atau simbol setelah dibuka. Pastikan teks lurus dan jelas.|Acerca la fecha o el símbolo de apertura. Mantén el texto recto y enfocado.|Cadrez la date ou le symbole d’ouverture de près. Gardez le texte droit et net.|Aproxime a data ou o símbolo de abertura. Mantenha o texto reto e em foco.
+Drop a photo here|I-drop ang larawan dito|Taruh foto di sini|Suelta una foto aquí|Déposez une photo ici|Solte uma foto aqui
+or paste an image with Ctrl + V|o i-paste gamit ang Ctrl + V|atau tempel dengan Ctrl + V|o pega una imagen con Ctrl + V|ou collez une image avec Ctrl + V|ou cole uma imagem com Ctrl + V
+Choose photo|Pumili ng larawan|Pilih foto|Elegir foto|Choisir une photo|Escolher foto
+Use camera|Gamitin ang kamera|Buka kamera|Usar cámara|Prendre une photo|Usar câmera
+Back|Bumalik|Kembali|Volver|Retour|Voltar
+Capture label|Kunan ang label|Foto label|Capturar etiqueta|Photographier|Fotografar rótulo
+Type instead|I-type na lang|Ketik manual|Escribir fecha|Saisir à la main|Digitar data
+Choose a label photo|Piliin ang larawan ng label|Pilih foto label|Elige una foto de la etiqueta|Choisissez une photo de l’étiquette|Escolha uma foto do rótulo
+or take one with your camera|o kunan ng litrato|atau gunakan kamera|o haz una foto|ou utilisez l’appareil photo|ou use a câmera
+Close settings|Isara ang mga setting|Tutup setelan|Cerrar ajustes|Fermer les réglages|Fechar ajustes
+Settings sections|Mga seksyon ng setting|Bagian setelan|Secciones de ajustes|Sections des réglages|Seções dos ajustes
+Appearance|Itsura|Tampilan|Aspecto|Apparence|Aparência
+Privacy & terms|Pribasiya at tuntunin|Privasi & ketentuan|Privacidad y uso|Confidentialité|Privacidade e uso
+Mode|Mode|Mode|Modo|Mode|Modo
+Color theme|Kulay ng tema|Tema warna|Tema de color|Thème de couleur|Tema de cor
+Button icons|Mga icon ng pindutan|Ikon tombol|Iconos de botones|Icônes des boutons|Ícones dos botões
+Customize navigation icons|Palitan ang mga icon ng nabigasyon|Atur ikon navigasi|Personalizar iconos de navegación|Personnaliser les icônes de navigation|Personalizar ícones de navegação
+Button shape|Hugis ng pindutan|Bentuk tombol|Forma del botón|Forme des boutons|Forma dos botões
+Shelf layout|Ayos ng estante|Tata letak rak|Vista del estante|Affichage de l’étagère|Layout da estante
+Smooth transitions|Banayad na paglipat|Transisi halus|Transiciones suaves|Transitions fluides|Transições suaves
+Change the names and illustrations on your shelf.|Baguhin ang mga pangalan at larawan sa estante.|Ubah nama dan ilustrasi di rak.|Cambia los nombres y dibujos del estante.|Modifiez les noms et les illustrations de votre étagère.|Altere os nomes e as ilustrações da estante.
+Manage categories|Ayusin ang mga kategorya|Kelola kategori|Gestionar categorías|Gérer les catégories|Gerenciar categorias
+Show products as due soon|Ipakita ang malapit nang mapaso|Tandai yang segera kedaluwarsa|Avisar de fechas cercanas|Signaler les dates proches|Avisar sobre vencimentos
+Includes today and the next|Kasama ngayon at ang susunod na|Termasuk hari ini dan|Incluye hoy y los próximos|Inclut aujourd’hui et les|Inclui hoje e os próximos
+Window size|Laki ng window|Ukuran jendela|Tamaño de ventana|Taille de la fenêtre|Tamanho da janela
+Try the phone layout with your current shelf and Windows scanner.|Subukan ang ayos sa telepono gamit ang iyong estante at Windows scanner.|Coba tampilan ponsel dengan rak ini dan pemindai Windows.|Prueba la vista móvil con tu estante y el escáner de Windows.|Essayez la vue mobile avec votre étagère et le scanner Windows.|Teste a tela de celular com sua estante e o leitor do Windows.
+Phone layout|Ayos sa telepono|Tampilan ponsel|Vista móvil|Vue mobile|Tela de celular
+Desktop layout|Ayos sa computer|Tampilan desktop|Vista de escritorio|Vue ordinateur|Tela de computador
+Sharing & backup|Pagbabahagi at backup|Berbagi dan cadangan|Compartir y respaldar|Partage et sauvegarde|Compartilhamento e backup
+Your shelf stays on this PC. Share a PDF or save a private backup that you can restore later.|Nasa PC na ito ang estante mo. Magbahagi ng PDF o mag-save ng pribadong backup para maibalik ito.|Rak tetap di PC ini. Bagikan PDF atau simpan cadangan pribadi untuk dipulihkan nanti.|El estante se guarda en este PC. Comparte un PDF o guarda una copia privada para restaurarla después.|L’étagère reste sur ce PC. Partagez un PDF ou gardez une sauvegarde privée à restaurer plus tard.|A estante fica neste PC. Compartilhe um PDF ou salve um backup privado para restaurar depois.
+Share & back up|Ibahagi at i-backup|Bagikan & cadangkan|Compartir y respaldar|Partager et sauvegarder|Compartilhar e salvar
+Local preview · Updated 19 December 2026|Lokal na bersyon · 19 Disyembre 2026|Pratinjau lokal · 19 Desember 2026|Versión local · 19 de diciembre de 2026|Aperçu local · 19 décembre 2026|Versão local · 19 de dezembro de 2026
+Privacy Policy|Patakaran sa pribasiya|Kebijakan privasi|Política de privacidad|Politique de confidentialité|Política de privacidade
+Terms & Conditions|Mga tuntunin at kondisyon|Syarat dan ketentuan|Términos y condiciones|Conditions d’utilisation|Termos e condições
+Open-source licenses|Mga lisensiya ng open source|Lisensi sumber terbuka|Licencias de código abierto|Licences open source|Licenças de código aberto
+For privacy or legal questions|Para sa pribasiya o usaping legal|Pertanyaan privasi atau hukum|Consultas legales o de privacidad|Questions juridiques ou de confidentialité|Dúvidas jurídicas ou de privacidade
+Reset appearance|Ibalik ang itsura|Atur ulang tampilan|Restablecer aspecto|Réinitialiser le style|Redefinir aparência
+Done|Tapos|Selesai|Listo|Terminé|Pronto
+Close document|Isara ang dokumento|Tutup dokumen|Cerrar documento|Fermer le document|Fechar documento
+Close choices|Isara ang pagpipilian|Tutup pilihan|Cerrar opciones|Fermer les choix|Fechar opções
+Close category|Isara ang kategorya|Tutup kategori|Cerrar categoría|Fermer la catégorie|Fechar categoria
+Category name|Pangalan ng kategorya|Nama kategori|Nombre de categoría|Nom de la catégorie|Nome da categoria
+e.g. Pet supplies|Hal. Gamit ng alagang hayop|Mis. Perlengkapan hewan|Ej. Mascotas|Ex. Animaux|Ex. Animais
+Illustration|Larawan|Ilustrasi|Ilustración|Illustration|Ilustração
+Delete|Burahin|Hapus|Eliminar|Supprimer|Excluir
+Save category|I-save|Simpan|Guardar|Enregistrer|Salvar
+Delete product?|Burahin ang produkto?|Hapus produk?|¿Eliminar producto?|Supprimer le produit ?|Excluir produto?
+Edit category|I-edit ang kategorya|Edit kategori|Editar categoría|Modifier la catégorie|Editar categoria
+Confirm delete|Ituloy|Konfirmasi|Confirmar|Confirmer|Confirmar
+Documents are in English.|Nasa Ingles ang mga dokumento.|Dokumen tersedia dalam bahasa Inggris.|Los documentos están en inglés.|Documents en anglais.|Os documentos estão em inglês.
+Food & drink|Pagkain at inumin|Makanan & minuman|Comida y bebida|Alimentation|Comida e bebida
+Perfume|Pabango|Parfum|Perfume|Parfum|Perfume
+Cosmetics|Kosmetiko|Kosmetik|Cosméticos|Cosmétiques|Cosméticos
+Health|Kalusugan|Kesehatan|Salud|Santé|Saúde
+Household|Bahay|Rumah tangga|Hogar|Maison|Casa
+Other|Iba pa|Lainnya|Otros|Autres|Outros
+All products|Lahat|Semua|Todos|Tous|Todos
+Due soon|Malapit na|Segera|Próximos|Bientôt|A vencer
+Expired|Paso na|Lewat|Vencidos|Périmés|Vencidos
+Due today|Ngayon|Hari ini|Vence hoy|Aujourd’hui|Vence hoje
+Tomorrow|Bukas|Besok|Mañana|Demain|Amanhã
+Today|Ngayon|Hari ini|Hoy|Aujourd’hui|Hoje
+Product|Produkto|Produk|Producto|Produit|Produto
+Time left|Natitira|Sisa waktu|Tiempo|Délai|Prazo
+No products here yet|Wala pang produkto rito|Belum ada produk|Aún no hay productos|Aucun produit ici|Ainda sem produtos
+View all products|Lahat ng produkto|Lihat semua produk|Ver todos los productos|Voir tous les produits|Ver todos os produtos
+Your shelf is empty|Walang laman ang estante|Rak masih kosong|Tu estante está vacío|Votre étagère est vide|Sua estante está vazia
+Scan the date on a label or enter it by hand.|I-scan ang petsa sa label o i-type ito.|Pindai tanggal pada label atau ketik manual.|Escanea la fecha de la etiqueta o escríbela.|Scannez la date sur l’étiquette ou saisissez-la.|Escaneie a data do rótulo ou digite-a.
+Preview a sample shelf|Tingnan ang halimbawa|Lihat contoh rak|Ver estante de ejemplo|Voir un exemple|Ver estante de exemplo
+No matching products|Walang tugmang produkto|Produk tidak ditemukan|Sin coincidencias|Aucun résultat|Nenhum produto encontrado
+Nothing due soon|Walang malapit nang mapaso|Tidak ada yang segera kedaluwarsa|Nada vence pronto|Aucune date proche|Nada vence em breve
+No expired products|Walang pasong produkto|Tidak ada yang kedaluwarsa|Nada ha caducado|Aucun produit périmé|Nenhum produto vencido
+No products in this category|Walang produkto sa kategorya|Kategori ini kosong|Categoría vacía|Catégorie vide|Categoria vazia
+Try another name, category or note|Subukan ang ibang pangalan, kategorya o tala|Coba nama, kategori, atau catatan lain|Prueba otro nombre, categoría o nota|Essayez un autre nom, une catégorie ou une note|Tente outro nome, categoria ou nota
+Clear filters|Alisin ang mga filter|Hapus filter|Quitar filtros|Effacer les filtres|Limpar filtros
+No archived products|Walang naka-archive|Belum ada produk di arsip|No hay productos archivados|Aucun produit archivé|Nenhum produto arquivado
+Open a product and choose Archive to move it here|Magbukas ng produkto at piliin ang I-archive|Buka produk dan pilih Arsipkan|Abre un producto y elige Archivar|Ouvrez un produit et choisissez Archiver|Abra um produto e escolha Arquivar
+Previous month|Nakaraang buwan|Bulan lalu|Mes anterior|Mois précédent|Mês anterior
+Next month|Susunod na buwan|Bulan depan|Mes siguiente|Mois suivant|Próximo mês
+Due this month|Mapapaso ngayong buwan|Kedaluwarsa bulan ini|Vence este mes|Ce mois-ci|Vence neste mês
+No products due|Walang mapapaso|Tidak ada yang kedaluwarsa|Sin vencimientos|Aucune échéance|Sem vencimentos
+Previous year|Nakaraang taon|Tahun lalu|Año anterior|Année précédente|Ano anterior
+Next year|Susunod na taon|Tahun depan|Año siguiente|Année suivante|Próximo ano
+Year|Taon|Tahun|Año|Année|Ano
+Jump to month|Pumili ng buwan|Pilih bulan|Ir al mes|Aller au mois|Ir para o mês
+Next expiry|Susunod na petsa|Kedaluwarsa berikutnya|Próximo vencimiento|Prochaine échéance|Próximo vencimento
+Close month picker|Isara ang pagpili ng buwan|Tutup pilihan bulan|Cerrar selector de mes|Fermer le choix du mois|Fechar seletor de mês
+Opening limit|Bisa mula pagbukas|Batas setelah dibuka|Límite tras abrir|Limite après ouverture|Limite após abrir
+Tracking|Sinusubaybayan|Dipantau|Fecha registrada|Date suivie|Data registrada
+Choose today or an earlier date.|Piliin ang petsa ngayon o mas maaga.|Pilih hari ini atau tanggal sebelumnya.|Elige hoy o una fecha anterior.|Choisissez aujourd’hui ou une date antérieure.|Escolha hoje ou uma data anterior.
+Enter a product name.|Ilagay ang pangalan ng produkto.|Masukkan nama produk.|Indica el nombre.|Saisissez le nom du produit.|Informe o nome do produto.
+Check the opening date and the number of months.|Suriin ang petsa at bilang ng buwan.|Periksa tanggal dibuka dan jumlah bulan.|Revisa la fecha de apertura y los meses.|Vérifiez la date d’ouverture et le nombre de mois.|Confira a data de abertura e os meses.
+Changes saved|Na-save ang mga pagbabago|Perubahan disimpan|Cambios guardados|Modifications enregistrées|Alterações salvas
+Product added|Naidagdag ang produkto|Produk ditambahkan|Producto añadido|Produit ajouté|Produto adicionado
+Restored to shelf|Naibalik sa estante|Kembali ke rak|Producto restaurado|Produit restauré|Produto restaurado
+Product archived|Naka-archive na|Produk diarsipkan|Producto archivado|Produit archivé|Produto arquivado
+Product deleted|Nabura ang produkto|Produk dihapus|Producto eliminado|Produit supprimé|Produto excluído
+Undo|Bawiin|Urungkan|Deshacer|Annuler|Desfazer
+Preview only|Halimbawa lang|Pratinjau saja|Solo vista previa|Aperçu seul|Só prévia
+Sample shelf · Unsaved|Halimbawa · Di naka-save|Contoh · Tidak disimpan|Ejemplo · Sin guardar|Exemple · Non enregistré|Exemplo · Não salvo
+Exit preview|Lumabas|Keluar|Salir|Quitter|Sair
+Saved on this PC|Nasa PC na ito|Disimpan di PC ini|En este PC|Sur ce PC|Neste PC
+Saved on device|Nasa device na ito|Di perangkat ini|En este dispositivo|Sur cet appareil|Neste dispositivo
+Browser preview|Preview sa browser|Pratinjau browser|Vista en navegador|Aperçu web|Prévia no navegador
+On-device scan|Lokal na scan|Pindai lokal|Escaneo local|Scan local|Leitura local
+Soonest first|Pinakamalapit|Terdekat|Más próximos|Date proche|Mais próximos
+Latest expiry|Pinakahuli|Terakhir|Más lejanos|Date éloignée|Mais distantes
+Name A to Z|Pangalan A–Z|Nama A–Z|Nombre A–Z|Nom A–Z|Nome A–Z
+Recently added|Bagong dagdag|Baru ditambah|Recientes|Ajout récent|Recentes
+List view|Tingnan sa listahan|Tampilan daftar|Vista de lista|Vue liste|Ver lista
+Card view|Tingnan sa card|Tampilan kartu|Vista de tarjetas|Vue cartes|Ver cartões
+All categories|Lahat ng kategorya|Semua kategori|Todas las categorías|Toutes les catégories|Todas as categorias
+Changes apply to all products in this category.|Sakop ang lahat ng produkto sa kategoryang ito.|Perubahan berlaku untuk semua produk di kategori ini.|Afecta a todos los productos de esta categoría.|Les changements concernent tous les produits de cette catégorie.|Afeta todos os produtos desta categoria.
+Move products to another category before deleting this one. Check archived products too.|Ilipat muna ang mga produkto, pati ang nasa archive.|Pindahkan semua produk termasuk yang diarsipkan dahulu.|Primero mueve los productos, incluidos los archivados.|Déplacez d’abord les produits, y compris ceux des archives.|Mova os produtos antes, inclusive os arquivados.
+Sample changes will disappear when you exit the preview.|Mawawala ang pagbabago paglabas mo.|Perubahan hilang saat keluar dari pratinjau.|Los cambios se perderán al salir del ejemplo.|Les changements seront perdus en quittant l’aperçu.|As alterações serão perdidas ao sair do exemplo.
+Category deleted|Nabura ang kategorya|Kategori dihapus|Categoría eliminada|Catégorie supprimée|Categoria excluída
+Category added|Naidagdag ang kategorya|Kategori ditambahkan|Categoría añadida|Catégorie ajoutée|Categoria adicionada
+Category updated|Na-update ang kategorya|Kategori diperbarui|Categoría actualizada|Catégorie modifiée|Categoria atualizada
+Enter a category name.|Maglagay ng pangalan.|Masukkan nama kategori.|Indica un nombre.|Saisissez un nom.|Informe o nome.
+This name is already in use.|Ginagamit na ang pangalan.|Nama sudah dipakai.|Ese nombre ya existe.|Ce nom existe déjà.|Esse nome já existe.
+Light|Maliwanag|Terang|Claro|Clair|Claro
+Dark|Madilim|Gelap|Oscuro|Sombre|Escuro
+Outline|Guhit|Garis|Línea|Contour|Linha
+Duotone|Dalawahan|Dua rona|Dúo|Bicolore|Duplo
+Bold|Makapal|Tebal|Grueso|Gras|Forte
+Solid|Puno|Penuh|Sólido|Plein|Sólido
+Soft|Banayad|Lembut|Suave|Doux|Suave
+Pill|Kapsula|Kapsul|Píldora|Pilule|Pílula
+Square|Parisukat|Kotak|Recto|Carré|Reto
+List|Listahan|Daftar|Lista|Liste|Lista
+Cards|Mga card|Kartu|Tarjetas|Cartes|Cartões
+Reduced motion is on in your device settings.|Naka-on ang bawas-galaw sa device mo.|Pengurangan gerakan aktif di perangkat ini.|El movimiento reducido está activo en el dispositivo.|La réduction des animations est activée sur votre appareil.|Seu aparelho usa movimento reduzido.
+Animate navigation, filters and calendar changes.|Galaw kapag lumilipat ng pahina, filter o petsa.|Animasi saat berpindah menu, filter, dan kalender.|Anima la navegación, los filtros y el calendario.|Anime la navigation, les filtres et le calendrier.|Anima a navegação, os filtros e o calendário.
+Fridge|Refrigerator|Kulkas|Nevera|Réfrigérateur|Geladeira
+Pantry|Paminggalan|Lemari dapur|Despensa|Garde-manger|Despensa
+Bathroom cabinet|Aparador sa banyo|Lemari kamar mandi|Armario del baño|Placard de la salle de bains|Armário do banheiro
+Dressing table|Tokador|Meja rias|Tocador|Coiffeuse|Penteadeira
+Market bag|Bayong|Tas belanja|Bolsa|Cabas|Sacola
+Atomizer|Pabango|Botol semprot|Atomizador|Vaporisateur|Borrifador
+Lipstick & compact|Lipstik at pulbos|Lipstik & bedak|Maquillaje|Maquillage|Maquiagem
+First aid|Paunang lunas|P3K|Botiquín|Secours|Primeiros socorros
+Cleaning kit|Panlinis|Alat kebersihan|Limpieza|Entretien|Limpeza
+Keepsake tin|Lata|Kaleng|Caja|Boîte|Lata
+Pet food|Pagkain ng alaga|Pakan hewan|Mascotas|Croquettes|Ração
+Coffee|Kape|Kopi|Café|Café|Café
+Baby care|Gamit ng sanggol|Bayi|Bebé|Bébé|Bebê
+Plant|Halaman|Tanaman|Planta|Plante|Planta
+Frozen|Nagyelo|Beku|Congelados|Surgelés|Congelados
+Bakery|Tinapay|Roti|Panadería|Boulangerie|Padaria
+Skin care|Pang-alaga sa balat|Perawatan kulit|Cuidado de la piel|Soins|Pele
+Documents|Dokumento|Dokumen|Documentos|Documents|Documentos
+Drinks|Inumin|Minuman|Bebidas|Boissons|Bebidas
+Tools|Kagamitan|Perkakas|Herramientas|Outils|Ferramentas
+Close sharing|Isara ang pagbabahagi|Tutup berbagi|Cerrar panel|Fermer le partage|Fechar painel
+PDF report|Ulat na PDF|Laporan PDF|Informe PDF|Rapport PDF|Relatório PDF
+For reading or printing|Basahin o i-print|Baca atau cetak|Leer o imprimir|Lire ou imprimer|Ler ou imprimir
+Full backup|Buong backup|Cadangan penuh|Copia completa|Sauvegarde|Backup completo
+For restoring your shelf|Para maibalik ang estante|Pulihkan rak|Restaurar el estante|Restaurer l’étagère|Restaurar estante
+Include in your report|Isama sa ulat|Isi laporan|Incluir en el informe|Inclure dans le rapport|Incluir no relatório
+Expiry report|Ulat ng bisa|Laporan kedaluwarsa|Informe de caducidad|Rapport des échéances|Relatório de validade
+Sample expiry report|Halimbawang ulat|Contoh laporan kedaluwarsa|Informe de ejemplo|Exemple de rapport|Relatório de exemplo
+Lists names, categories, quantities and expiry dates. Notes, settings and archived products stay private.|Kasama ang pangalan, kategorya, dami at petsa. Pribado ang mga tala, setting at archive.|Berisi nama, kategori, jumlah, dan tanggal. Catatan, setelan, serta arsip tetap pribadi.|Incluye nombres, categorías, cantidades y fechas. Omite notas, ajustes y archivo.|Inclut noms, catégories, quantités et dates. Les notes, réglages et archives restent privés.|Inclui nomes, categorias, quantidades e datas. Omite notas, ajustes e itens arquivados.
+Keep this file private|Panatilihing pribado ang file|Jaga kerahasiaan file|Guarda la copia en privado|Gardez ce fichier privé|Mantenha este arquivo privado
+The JSON file includes products, archived items, notes, dates, categories and preferences. Anyone with the file can read them.|Kasama sa JSON ang mga produkto, archive, tala, petsa, kategorya at setting. Mababasa ito ng sinumang may file.|File JSON berisi produk, arsip, catatan, tanggal, kategori, dan setelan. Siapa pun yang memiliki file dapat membacanya.|El JSON incluye productos, archivo, notas, fechas, categorías y ajustes. Cualquiera con el archivo puede leerlos.|Le JSON inclut produits, archives, notes, dates, catégories et réglages. Toute personne disposant du fichier peut les lire.|O JSON inclui produtos, itens arquivados, notas, datas, categorias e ajustes. Quem tiver o arquivo poderá ler tudo.
+Restore from an existing backup|Ibalik mula sa backup|Pulihkan dari cadangan|Restaurar desde una copia|Restaurer une sauvegarde|Restaurar um backup
+Restore backup?|Ibalik ang backup?|Pulihkan cadangan?|¿Restaurar copia?|Restaurer la sauvegarde ?|Restaurar backup?
+Save PDF|I-save ang PDF|Simpan PDF|Guardar PDF|Enregistrer le PDF|Salvar PDF
+Save backup|I-save ang backup|Simpan salinan|Guardar copia|Sauvegarder|Salvar backup
+Save & share|I-save at ibahagi|Simpan & bagikan|Guardar y compartir|Sauver et partager|Salvar e compartilhar
+Share|Ibahagi|Bagikan|Compartir|Partager|Compartilhar
+All active products|Lahat ng aktibong produkto|Semua produk aktif|Todos los productos activos|Tous les produits actifs|Todos os produtos ativos
+Expired and due soon|Paso at malapit nang mapaso|Lewat dan segera kedaluwarsa|Vencidos y próximos|Périmés et dates proches|Vencidos e a vencer
+Save & share saves a copy first, then opens the Windows sharing panel.|Magse-save muna ng kopya bago buksan ang pagbabahagi sa Windows.|Salinan disimpan sebelum menu berbagi Windows terbuka.|Primero se guarda una copia y luego se abre el menú de Windows.|Une copie sera enregistrée avant l’ouverture du partage Windows.|Uma cópia é salva antes de abrir o menu de compartilhamento do Windows.
+Choose the destination in your device’s share menu.|Pumili ng patutunguhan sa menu ng pagbabahagi.|Pilih tujuan di menu berbagi perangkat.|Elige un destino en el menú para compartir.|Choisissez la destination dans le menu de partage.|Escolha o destino no menu de compartilhamento.
+Saved files go to your browser’s download folder.|Mapupunta ang file sa folder ng mga download.|File disimpan di folder unduhan browser.|Los archivos van a la carpeta de descargas.|Les fichiers vont dans le dossier des téléchargements.|Os arquivos vão para a pasta de downloads.
+No products in this selection. Choose another group or add a product.|Walang produkto rito. Pumili ng iba o magdagdag.|Tidak ada produk. Pilih grup lain atau tambahkan produk.|Sin productos. Elige otro grupo o añade un producto.|Aucun produit. Choisissez un autre groupe ou ajoutez un produit.|Sem produtos. Escolha outro grupo ou adicione um produto.
+Preparing PDF…|Inihahanda ang PDF…|Menyiapkan PDF…|Preparando PDF…|Préparation du PDF…|Preparando PDF…
+Preparing backup…|Inihahanda ang backup…|Menyiapkan cadangan…|Preparando copia…|Sauvegarde en cours…|Preparando backup…
+Copy saved.|Na-save ang kopya.|Salinan disimpan.|Copia guardada.|Copie enregistrée.|Cópia salva.
+Copy saved. Choose a destination in Windows.|Na-save na. Piliin ang patutunguhan sa Windows.|Tersimpan. Pilih tujuan di Windows.|Copia guardada. Elige un destino en Windows.|Copie enregistrée. Choisissez la destination dans Windows.|Cópia salva. Escolha o destino no Windows.
+Download started.|Nagsimula ang pag-download.|Unduhan dimulai.|Descarga iniciada.|Téléchargement lancé.|Download iniciado.
+File sharing is unavailable in this browser. Save a copy instead.|Hindi makapagbahagi ang browser na ito. Mag-save ng kopya.|Browser ini tidak mendukung berbagi. Simpan salinan.|Este navegador no permite compartir. Guarda una copia.|Partage indisponible dans ce navigateur. Enregistrez une copie.|Compartilhamento indisponível neste navegador. Salve uma cópia.
+Could not create the file. Please try again.|Hindi nagawa ang file. Subukan muli.|Gagal membuat file. Coba lagi.|No se pudo crear el archivo. Inténtalo de nuevo.|Impossible de créer le fichier. Réessayez.|Falha ao criar o arquivo. Tente de novo.
+Sample shelf|Halimbawang estante|Contoh rak|Estante de ejemplo|Exemple|Estante de exemplo
+entry|tala|entri|registro|entrée|registro
+entries|tala|entri|registros|entrées|registros
+unit|piraso|unit|unidad|unité|unidade
+units|piraso|unit|unidades|unités|unidades
+Qty|Dami|Jml|Cant.|Qté|Qtd.
+Expiry|Bisa|Batas|Caducidad|Échéance|Validade
+Page|Pahina|Hal.|Pág.|Page|Pág.
+Check the original label. Dates reflect the limits recorded on this shelf.|Suriin ang orihinal na label. Galing sa estante ang mga petsa.|Cek label asli. Tanggal sesuai catatan di rak ini.|Revisa la etiqueta original. Las fechas proceden del estante.|Vérifiez l’étiquette. Les dates proviennent de votre étagère.|Confira o rótulo. As datas vêm dos dados da estante.
+This backup is too large.|Masyadong malaki ang backup.|Cadangan terlalu besar.|La copia es demasiado grande.|Fichier trop volumineux.|Backup grande demais.
+Add missing items|Idagdag ang kulang|Tambah yang belum ada|Añadir faltantes|Ajouter les manquants|Adicionar ausentes
+Choose a valid Shelfday JSON backup.|Pumili ng wastong JSON na backup ng Shelfday.|Pilih cadangan JSON Shelfday yang valid.|Elige una copia JSON válida de Shelfday.|Choisissez un fichier JSON Shelfday valide.|Escolha um backup JSON válido do Shelfday.
+Restore products, categories and preferences on this empty shelf?|Ibalik ang mga produkto, kategorya at setting sa estanteng ito?|Pulihkan produk, kategori, dan setelan di rak kosong ini?|¿Restaurar productos, categorías y ajustes en este estante vacío?|Restaurer les produits, catégories et réglages sur cette étagère vide ?|Restaurar produtos, categorias e ajustes nesta estante vazia?
+Keep your current products and preferences and add missing records?|Panatilihin ang mga produkto at setting at idagdag ang kulang?|Pertahankan produk dan setelan lalu tambahkan yang belum ada?|¿Mantener productos y ajustes y añadir registros que faltan?|Conserver vos produits et réglages et ajouter les éléments manquants ?|Manter produtos e ajustes e adicionar registros ausentes?
+Backup restored|Naibalik ang backup|Cadangan dipulihkan|Copia restaurada|Sauvegarde restaurée|Backup restaurado
+Sample products can be shared as a PDF only.|PDF lang ang puwede sa halimbawa.|Contoh hanya dapat dibagikan sebagai PDF.|Solo puedes compartir el ejemplo como PDF.|L’exemple se partage uniquement en PDF.|O exemplo só pode ser compartilhado em PDF.
+Share a report or a private backup. Keep a local backup before uninstalling.|Magbahagi ng ulat o pribadong backup. Mag-save ng kopya bago alisin ang app.|Bagikan laporan atau cadangan pribadi. Simpan cadangan sebelum mencopot aplikasi.|Comparte un informe o copia privada. Guarda una copia antes de desinstalar.|Partagez un rapport ou une sauvegarde privée. Gardez une copie avant la désinstallation.|Compartilhe um relatório ou backup privado. Salve uma cópia antes de desinstalar.
+This browser preview has separate storage. Save a PDF or a backup to this device.|Hiwalay ang imbakan ng browser. Mag-save ng PDF o backup.|Penyimpanan browser terpisah. Simpan PDF atau cadangan di perangkat.|El navegador usa almacenamiento separado. Guarda un PDF o una copia.|Le navigateur utilise son propre stockage. Enregistrez un PDF ou une sauvegarde.|O navegador usa espaço separado. Salve um PDF ou backup.
+Waiting for camera access…|Hinihintay ang kamera…|Menunggu izin kamera…|Esperando acceso a la cámara…|Accès à la caméra en attente…|Aguardando acesso à câmera…
+Camera unavailable. Check the camera permission, choose a photo or enter the date by hand.|Walang kamera. Suriin ang pahintulot, pumili ng larawan o mag-type.|Kamera tidak tersedia. Cek izin, pilih foto atau ketik tanggal.|Cámara no disponible. Revisa permisos, elige una foto o escribe la fecha.|Caméra indisponible. Vérifiez l’autorisation, choisissez une photo ou saisissez la date.|Câmera indisponível. Confira a permissão, escolha uma foto ou digite a data.
+Choose a JPG, PNG or WebP photo under 32 MB.|Pumili ng JPG, PNG o WebP sa ilalim ng 32 MB.|Pilih JPG, PNG atau WebP di bawah 32 MB.|Elige JPG, PNG o WebP de menos de 32 MB.|Choisissez une photo JPG, PNG ou WebP de moins de 32 Mo.|Escolha JPG, PNG ou WebP menor que 32 MB.
+Could not open that image. Try a JPG or PNG.|Hindi mabuksan. Subukan ang JPG o PNG.|Gambar gagal dibuka. Coba JPG atau PNG.|No se pudo abrir. Prueba JPG o PNG.|Image illisible. Essayez JPG ou PNG.|Falha ao abrir. Tente JPG ou PNG.
+Reading the label…|Binabasa ang label…|Membaca label…|Leyendo etiqueta…|Lecture de l’étiquette…|Lendo rótulo…
+Check the label and choose the expiry details|Suriin ang label at piliin ang petsa|Periksa label dan pilih tanggal|Comprueba la etiqueta y elige la fecha|Vérifiez l’étiquette et choisissez la date|Confira o rótulo e escolha a data
+No date found. Try a closer photo or type the date.|Walang nakitang petsa. Ilapit o i-type ang petsa.|Tanggal tidak ditemukan. Foto lebih dekat atau ketik tanggal.|Sin fecha. Acerca la cámara o escribe la fecha.|Aucune date. Rapprochez-vous ou saisissez la date.|Sem data. Aproxime a câmera ou digite a data.
+Likely a manufacture date|Posibleng petsa ng paggawa|Mungkin tanggal produksi|Posible fecha de fabricación|Date de fabrication probable|Possível data de fabricação
+Scanning failed. Try another image or type the expiry date.|Nabigo ang scan. Sumubok ng ibang larawan o i-type ang petsa.|Gagal memindai. Coba gambar lain atau ketik tanggal.|Error de lectura. Prueba otra imagen o escribe la fecha.|Échec du scan. Essayez une autre image ou saisissez la date.|Falha na leitura. Tente outra foto ou digite a data.
+Last day of month|Huling araw ng buwan|Hari terakhir bulan|Último día del mes|Dernier jour du mois|Último dia do mês
+Day first|Araw muna|Hari dulu|Día primero|Jour en premier|Dia primeiro
+Month first|Buwan muna|Bulan dulu|Mes primero|Mois en premier|Mês primeiro
+{0} months|{0} buwan|{0} bulan|{0} meses|{0} mois|{0} meses
+{0} days before expiry|{0} araw bago mapaso|{0} hari sebelumnya|{0} días antes de vencer|{0} jours avant l’échéance|{0} dias antes de vencer
+No dates in the next {0} days|Walang petsa sa susunod na {0} araw|Tidak ada tanggal dalam {0} hari ke depan|Sin fechas en los próximos {0} días|Aucune date dans les {0} prochains jours|Sem datas nos próximos {0} dias
+Today through the next {0} days|Ngayon at susunod na {0} araw|Hari ini dan {0} hari ke depan|Hoy y los próximos {0} días|Aujourd’hui et les {0} jours à venir|Hoje e os próximos {0} dias
+{0} due|{0} paso|{0} jatuh tempo|{0} vencen|{0} à terme|{0} vencem
+Add a product to {0}.|Magdagdag sa {0}.|Tambahkan produk ke {0}.|Añade un producto a {0}.|Ajoutez un produit à {0}.|Adicione um produto a {0}.
+Permanently delete “{0}” from the archive?|Burahin nang tuluyan ang “{0}” sa archive?|Hapus “{0}” dari arsip secara permanen?|¿Eliminar “{0}” del archivo para siempre?|Supprimer « {0} » des archives définitivement ?|Excluir “{0}” do arquivo para sempre?
+{0} new entries · {1} new categories|Bagong tala {0} · Bagong kategorya {1}|Entri baru {0} · Kategori baru {1}|Registros nuevos {0} · Categorías nuevas {1}|Nouvelles entrées {0} · Nouvelles catégories {1}|Novos registros {0} · Novas categorias {1}
+{0} expired     /     {1} due within {2} days|Paso {0}     /     Sa loob ng {2} araw {1}|Lewat {0}     /     Dalam {2} hari {1}|Vencidos {0}     /     En {2} días {1}|Périmés {0}     /     Sous {2} jours {1}|Vencidos {0}     /     Em {2} dias {1}
+Saving. Please wait.|Sandali lang. Sine-save pa.|Sedang menyimpan. Tunggu.|Guardando. Espera.|Enregistrement en cours.|Salvando. Aguarde.
+Open the Windows, Android or iPhone app to read label photos.|Buksan ang Windows, Android o iPhone app para mag-scan.|Buka aplikasi Windows, Android atau iPhone untuk memindai.|Usa la app de Windows, Android o iPhone para escanear.|Utilisez l’application Windows, Android ou iPhone pour scanner.|Use o app de Windows, Android ou iPhone para escanear.
+Spices|Pampalasa|Rempah|Especias|Épices|Temperos
+Supplements|Suplemento|Suplemen|Suplementos|Compléments|Suplementos
+Batteries|Baterya|Baterai|Pilas|Piles|Pilhas
+Sun care|Panangga sa araw|Tabir surya|Protección solar|Soins solaires|Proteção solar
+Restock|Bilhin|Belanja|Compras|Achats|Compras
+Add item|Magdagdag|Tambah barang|Añadir artículo|Ajouter un article|Adicionar item
+Edit item|I-edit|Edit barang|Editar artículo|Modifier l’article|Editar item
+To buy|Bibilhin|Perlu dibeli|Por comprar|À acheter|Para comprar
+In cart|Nasa cart|Di keranjang|En el carrito|Au panier|No carrinho
+Add to shelf|Ilagay sa estante|Taruh di rak|Añadir al estante|Mettre en rayon|Pôr na estante
+Your list is empty|Walang laman ang listahan|Daftar masih kosong|Tu lista está vacía|Votre liste est vide|Sua lista está vazia
+Add an item here or choose Buy again when archiving a product.|Magdagdag dito o piliin ang Bilhin muli kapag nag-archive.|Tambahkan di sini atau pilih Beli lagi saat mengarsipkan produk.|Añade algo aquí o elige Volver a comprar al archivar.|Ajoutez un article ici ou choisissez Racheter à l’archivage.|Adicione um item aqui ou escolha Comprar de novo ao arquivar.
+Clear checked items|Alisin ang mga may tsek|Hapus yang dicentang|Quitar marcados|Retirer les articles cochés|Remover marcados
+Already on your list|Nasa listahan na|Sudah ada di daftar|Ya está en tu lista|Déjà dans la liste|Já está na lista
+Added to restock|Nasa listahan na|Masuk daftar belanja|Añadido a compras|Ajouté aux achats|Adicionado às compras
+Removed from list|Inalis sa listahan|Dihapus dari daftar|Fuera de la lista|Retiré de la liste|Removido da lista
+On restock list|Nasa listahan|Di daftar belanja|En la lista|Sur la liste|Na lista
+Add to restock|Idagdag sa bibilhin|Tambah ke belanja|Añadir a compras|Ajouter aux achats|Incluir nas compras
+Archive product?|I-archive ang produkto?|Arsipkan produk?|¿Archivar producto?|Archiver ce produit ?|Arquivar produto?
+Finished|Naubos|Habis|Terminado|Terminé|Acabou
+Discarded|Itinapon|Dibuang|Desechado|Jeté|Descartado
+Buy again|Bilhin muli|Beli lagi|Volver a comprar|Racheter|Comprar de novo
+Add a copy to your restock list.|Idagdag sa listahan ng bibilhin.|Tambah ke daftar belanja.|Añadir a tu lista de compras.|Ajouter à votre liste d’achats.|Incluir na lista de compras.
+Archived and added to restock|Nai-archive at nailista|Diarsipkan dan masuk daftar|Archivado y añadido a compras|Archivé et ajouté aux achats|Arquivado e adicionado à lista
+All locations|Lahat ng lugar|Semua lokasi|Todos los lugares|Tous les lieux|Todos os locais
+days.|araw.|hari ke depan.|días.|jours à venir.|dias.
+Expiry reminder|Paalala sa petsa|Pengingat kedaluwarsa|Aviso de caducidad|Rappel de péremption|Aviso de validade
+Daily reminders|Araw-araw na paalala|Pengingat harian|Avisos diarios|Rappels quotidiens|Lembretes diários
+Reminder time|Oras ng paalala|Waktu pengingat|Hora del aviso|Heure du rappel|Hora do lembrete
+Test reminder|Subukan ang paalala|Uji pengingat|Probar aviso|Tester le rappel|Testar lembrete
+This is a test reminder.|Pagsubok ito ng paalala.|Ini contoh pengingat.|Aviso de prueba.|Ceci est un rappel test.|Este é um lembrete de teste.
+Test reminder requested.|Hiniling ang pagsubok.|Permintaan uji terkirim.|Prueba solicitada.|Test demandé.|Teste solicitado.
+One day before|Isang araw bago|Sehari sebelumnya|Un día antes|Un jour avant|Um dia antes
+On expiry day|Sa araw ng pag-expire|Saat kedaluwarsa|El día de caducidad|Le jour même|No dia do vencimento
+Off|Naka-off|Nonaktif|Desactivado|Désactivé|Desativado
+Shelf default|Default ng estante|Bawaan rak|Predeterminado|Par défaut|Padrão
+Enable daily reminders in Settings → My shelf.|I-on ang mga paalala sa Mga setting → Estante ko.|Aktifkan pengingat di Setelan → Rak saya.|Activa los avisos en Ajustes → Mi estante.|Activez les rappels dans Réglages → Étagère.|Ative em Ajustes → Estante.
+Open Shelfday|Buksan ang Shelfday|Buka Shelfday|Abrir Shelfday|Ouvrir Shelfday|Abrir Shelfday
+Quit Shelfday|Isara ang Shelfday|Keluar dari Shelfday|Salir de Shelfday|Quitter Shelfday|Sair do Shelfday
+Exit the preview to set reminders.|Lumabas sa preview para magtakda ng paalala.|Keluar dari pratinjau untuk mengatur pengingat.|Sal del ejemplo para activar los avisos.|Quittez l’aperçu pour configurer les rappels.|Saia da prévia para definir lembretes.
+When enabled, closing the window keeps Shelfday in the tray. Quit from the tray to stop. Reopen after restarting Windows.|Kapag naka-on, mananatili sa tray ang Shelfday kapag isinara ang window. Lumabas mula sa tray para ihinto. Buksan ulit pagkasimula ng Windows.|Saat aktif, Shelfday tetap berjalan di baki sistem setelah jendela ditutup. Keluar dari baki untuk berhenti. Buka lagi setelah Windows dimulai ulang.|Al cerrar la ventana, Shelfday sigue en la bandeja si los avisos están activos. Sal desde allí para detenerlos. Vuelve a abrir la app tras reiniciar Windows.|Une fois activé, Shelfday reste dans la zone de notification à la fermeture. Quittez depuis cette zone pour arrêter. Relancez après redémarrage de Windows.|Com os avisos ativos, Shelfday fica na bandeja ao fechar a janela. Saia por lá para parar. Abra de novo após reiniciar o Windows.
+Your device schedules the next 60 summaries. Reopen the app to refresh. Delivery times may vary.|Nakatakda ang susunod na 60 buod. Buksan muli para ma-update. Maaaring mag-iba ang oras.|Perangkat menjadwalkan 60 ringkasan berikutnya. Buka lagi untuk memperbarui. Waktu bisa berubah.|Se programan los próximos 60 resúmenes. Abre la app para actualizar. La hora puede variar.|Les 60 prochains résumés sont programmés. Rouvrez l’application pour actualiser. L’heure peut varier.|O dispositivo agenda os próximos 60 resumos. Reabra o app para atualizar. O horário pode variar.
+Browser reminders work only while this preview is open.|May paalala lang kapag bukas ang preview.|Pengingat hanya saat pratinjau terbuka.|Solo se avisa con esta vista abierta.|Rappels uniquement quand cet aperçu est ouvert.|Lembretes apenas com esta prévia aberta.
+Could not update alerts. Check notification permissions.|Hindi na-update ang mga paalala. Suriin ang pahintulot.|Pengingat gagal diperbarui. Cek izin notifikasi.|Error al actualizar los avisos. Comprueba los permisos.|Échec de la mise à jour. Vérifiez les autorisations de notification.|Falha nos lembretes. Confira as permissões de notificação.
+Privacy mode|Pribadong mode|Mode privasi|Modo privado|Mode privé|Modo privado
+Example|Halimbawa|Contoh|Ejemplo|Exemple|Exemplo
+Show only the product count in new reminders.|Bilang lang ng produkto ang ipakita sa mga bagong paalala.|Hanya tampilkan jumlah produk di pengingat baru.|Mostrar solo el número de productos en avisos nuevos.|Afficher uniquement le nombre de produits dans les prochains rappels.|Mostrar apenas a quantidade de produtos nos novos lembretes.
+One summary a day through the expiry date.|Isang buod bawat araw hanggang sa pag-expire.|Satu ringkasan per hari hingga tanggal kedaluwarsa.|Un resumen diario hasta la fecha de caducidad.|Un résumé par jour jusqu’à la date de péremption.|Um resumo diário até a data de validade.
+1 product to check|1 produktong susuriin|1 produk perlu diperiksa|1 producto por revisar|1 produit à vérifier|1 produto para conferir
+{0} products to check|{0} produktong susuriin|{0} produk perlu diperiksa|{0} productos por revisar|{0} produits à vérifier|{0} produtos para conferir
+Monthly insights|Buwanang buod|Ringkasan bulanan|Resumen mensual|Bilan mensuel|Resumo mensal
+Month|Buwan|Bulan|Mes|Mois|Mês
+Entries|Mga tala|Entri|Registros|Entrées|Registros
+Units|Piraso|Unit|Unidades|Unités|Unidades
+Archive date|Petsa ng pag-archive|Tanggal diarsipkan|Fecha de archivo|Date d’archivage|Data de arquivamento
+Archive reason|Dahilan ng pag-archive|Alasan diarsipkan|Motivo de archivo|Motif d’archivage|Motivo do arquivamento
+Undated|Walang petsa|Tanpa tanggal|Sin fecha|Sans date|Sem data
+All|Lahat|Semua|Todos|Tout|Todos
+No entries this month|Walang tala ngayong buwan|Belum ada entri bulan ini|No hay registros este mes|Aucune entrée ce mois-ci|Sem registros neste mês
+No matching entries|Walang katugmang tala|Tidak ada entri yang cocok|Sin registros coincidentes|Aucune entrée correspondante|Nenhum registro encontrado
+Counts use the archive date for all categories and locations.|Batay ang bilang sa petsa ng pag-archive ng lahat ng kategorya at lugar.|Jumlah berdasarkan tanggal arsip di semua kategori dan lokasi.|Se usa la fecha de archivo de todas las categorías y ubicaciones.|Le bilan utilise la date d’archivage pour toutes les catégories et tous les lieux.|A contagem usa a data de arquivamento de todas as categorias e locais.
+Open an entry to add its archive date. Undated entries are excluded from monthly totals.|Buksan ang tala para lagyan ng petsa. Hindi kasama sa buwanang bilang ang walang petsa.|Buka entri untuk menambahkan tanggal arsip. Entri tanpa tanggal tidak dihitung per bulan.|Abre un registro para añadir la fecha de archivo. Los registros sin fecha no se cuentan por mes.|Ouvrez une entrée pour ajouter sa date d’archivage. Les entrées sans date sont exclues du bilan mensuel.|Abra um registro para adicionar a data. Registros sem data ficam fora dos totais mensais.
+Back to month|Balik sa buwan|Kembali ke bulan|Volver al mes|Retour au mois|Voltar ao mês
+Archive a product to see it here.|Mag-archive ng produkto para makita ito rito.|Arsipkan produk agar muncul di sini.|Archiva un producto para verlo aquí.|Archivez un produit pour le voir ici.|Arquive um produto para vê-lo aqui.
+Drag the handle to reorder. Swipe left to delete.|I-drag ang hawakan para ayusin ang pagkakasunod. I-swipe pakaliwa para burahin.|Seret pegangan untuk mengurutkan. Geser ke kiri untuk menghapus.|Arrastra el tirador para reordenar. Desliza a la izquierda para eliminar.|Faites glisser la poignée pour réorganiser. Balayez vers la gauche pour supprimer.|Arraste a alça para reordenar. Deslize para a esquerda para excluir.
+Position|Posisyon|Posisi|Posición|Position|Posição
+Reorder or edit {0}|Ilipat o i-edit ang {0}|Urutkan atau edit {0}|Reordenar o editar {0}|Déplacer ou modifier {0}|Mover ou editar {0}
+Move items to|Ilipat ang mga item sa|Pindahkan item ke|Mover elementos a|Déplacer les éléments vers|Mover itens para
+Category order saved|Na-save ang ayos ng mga kategorya|Urutan kategori disimpan|Orden de categorías guardado|Ordre des catégories enregistré|Ordem das categorias salva
+No|Hindi|Tidak|No|Non|Não
+Yes, delete|Oo, burahin|Ya, hapus|Sí, eliminar|Oui, supprimer|Sim, excluir
+Uncategorized|Walang kategorya|Tanpa kategori|Sin categoría|Sans catégorie|Sem categoria
+Delete “{0}”?|Burahin ang “{0}”?|Hapus “{0}”?|¿Eliminar «{0}»?|Supprimer « {0} » ?|Excluir “{0}”?
+Your items will be kept in a new category called “{0}”.|Mananatili ang mga item mo sa bagong kategoryang “{0}”.|Item Anda akan disimpan di kategori baru “{0}”.|Tus artículos se conservarán en una nueva categoría llamada «{0}».|Vos articles seront conservés dans une nouvelle catégorie nommée « {0} ».|Seus itens ficarão em uma nova categoria chamada “{0}”.
+Keep all products, archived entries and restock items in another category.|Ilipat ang lahat ng produkto, naka-archive at bibilhin sa ibang kategorya.|Simpan semua produk, arsip, dan barang belanja di kategori lain.|Conserva los productos, registros archivados y compras en otra categoría.|Conservez les produits, les archives et les achats dans une autre catégorie.|Mantenha os produtos, os itens arquivados e as compras em outra categoria.
+This category is empty.|Walang laman ang kategoryang ito.|Kategori ini kosong.|Esta categoría está vacía.|Cette catégorie est vide.|Esta categoria está vazia.
+Saved in this browser|Naka-save sa browser na ito|Tersimpan di browser ini|Guardado en este navegador|Enregistré dans ce navigateur|Salvo neste navegador
+Your shelf is saved only in this browser on this device. Clearing site data removes it. Save a full backup regularly.|Sa browser na ito lang sa device na ito naka-save ang estante mo. Mabubura ito kapag nilinis ang data ng site. Regular na mag-save ng buong backup.|Rak Anda hanya tersimpan di browser ini pada perangkat ini. Menghapus data situs akan menghapusnya. Simpan cadangan penuh secara rutin.|Tu estante se guarda solo en este navegador de este dispositivo. Borrar los datos del sitio lo elimina. Guarda una copia completa con regularidad.|Votre étagère est enregistrée uniquement dans ce navigateur, sur cet appareil. Effacer les données du site la supprime. Faites régulièrement une sauvegarde.|Sua estante fica salva apenas neste navegador, neste dispositivo. Limpar os dados do site a apaga. Faça um backup completo regularmente.
+Web reminders appear only while Shelfday is open on this device.|Lalabas lang ang paalala habang bukas ang Shelfday sa device na ito.|Pengingat web hanya muncul saat Shelfday terbuka di perangkat ini.|Los avisos web solo aparecen con Shelfday abierto en este dispositivo.|Les rappels web s’affichent seulement quand Shelfday est ouvert sur cet appareil.|Os lembretes web aparecem apenas com o Shelfday aberto neste dispositivo.
+Install Shelfday|I-install ang Shelfday|Pasang Shelfday|Instalar Shelfday|Installer Shelfday|Instalar o Shelfday
+Install Shelfday before adding products. Open your browser’s Share or menu button and choose Add to Home Screen. On iPhone and iPad, Safari and the Home Screen app keep separate shelves.|I-install muna ang Shelfday bago magdagdag ng produkto. Buksan ang Share o menu ng browser at piliin ang Add to Home Screen. Sa iPhone at iPad, magkahiwalay ang estante sa Safari at sa app sa Home Screen.|Pasang Shelfday sebelum menambah produk. Buka tombol Bagikan atau menu browser, lalu pilih Tambah ke Layar Utama. Di iPhone dan iPad, Safari dan app di Layar Utama memiliki rak terpisah.|Instala Shelfday antes de añadir productos. Abre el botón Compartir o el menú del navegador y elige Añadir a pantalla de inicio. En iPhone y iPad, Safari y la app de la pantalla de inicio tienen estantes separados.|Installez Shelfday avant d’ajouter des produits. Ouvrez le bouton Partager ou le menu du navigateur et choisissez Sur l’écran d’accueil. Sur iPhone et iPad, Safari et l’app de l’écran d’accueil ont des étagères séparées.|Instale o Shelfday antes de adicionar produtos. Abra o botão Compartilhar ou o menu do navegador e escolha Adicionar à Tela de Início. No iPhone e no iPad, o Safari e o app da Tela de Início têm estantes separadas.
+Shelfday is installed on this device.|Naka-install ang Shelfday sa device na ito.|Shelfday terpasang di perangkat ini.|Shelfday está instalado en este dispositivo.|Shelfday est installé sur cet appareil.|O Shelfday está instalado neste dispositivo.
+Preparing the label reader…|Inihahanda ang pambasa ng label…|Menyiapkan pembaca label…|Preparando el lector de etiquetas…|Préparation du lecteur d’étiquettes…|Preparando o leitor de rótulos…
+A new version is ready.|May bagong bersyon na.|Versi baru siap.|Hay una versión nueva.|Une nouvelle version est prête.|Há uma nova versão.
+Reload|I-reload|Muat ulang|Recargar|Recharger|Recarregar

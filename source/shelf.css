@@ -1,0 +1,95 @@
+/* Native single-select behavior, with the popup styled in supporting WebViews. */
+select{border:1px solid var(--edge);border-radius:var(--radius);padding:0 13px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.35;min-height:44px;min-width:0}
+select:hover{border-color:var(--primary)}
+@supports (appearance:base-select) {
+ select,select::picker(select){appearance:base-select}
+ select{display:flex;align-items:center;gap:6px;justify-content:space-between;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ select::picker-icon{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;margin:0 3px 4px 7px}
+ select:open::picker-icon{transform:rotate(225deg);margin:4px 3px 0 7px}
+ select:open{border-color:var(--primary);box-shadow:0 0 0 3px var(--soft)}
+ select::picker(select){background:var(--paper);color:var(--text);border:1px solid var(--edge);border-radius:15px;padding:5px;box-shadow:0 14px 40px #0c241f26,0 2px 5px #122b2010;font:580 14px/1.35 Jakarta,"Segoe UI",sans-serif;max-height:min(335px,48dvh);width:anchor-size(width);max-width:calc(100dvw - 20px);margin-block:6px;scrollbar-width:thin;overscroll-behavior:contain}
+ select option{display:flex;align-items:center;gap:8px;min-height:40px;white-space:normal;overflow-wrap:anywhere;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--text)}
+ select option + option{margin-top:2px}
+ select option:hover,select option:focus-visible{background:var(--hover);outline:none}
+ select option:checked{background:var(--soft);color:var(--primary);font-weight:740}
+ select option:focus-visible{box-shadow:0 0 0 1.5px var(--primary) inset}
+ select option::checkmark{order:2;color:var(--primary);margin-inline-start:auto;font-size:15px}
+}
+#content .empty button .i{color:inherit;width:18px;height:18px;margin:0;align-self:center}
+#emptyAdd,#emptyBuy,#newBuy{display:inline-flex;align-items:center;gap:8px}
+#locations{position:relative;display:flex;flex-shrink:0;align-items:center;gap:7px;padding:12px 1px 10px;overflow:auto;scrollbar-width:thin;max-width:100%}
+#locations button{flex:none;font-size:12px;min-height:35px;font-weight:620;line-height:1.35;color:var(--text);background:var(--paper);border:1px solid var(--edge);border-radius:24px;padding:0 13px;gap:6px;max-width:min(100%,270px)}
+#locations button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#locations .i{width:15px;height:15px}
+#locations button:hover{border-color:var(--primary);color:var(--primary)}
+#locations button.active{color:var(--active);background:var(--soft);border-color:transparent;font-weight:710}
+#locations button:focus-visible{outline-offset:-2px}
+#productAlerts .label,#archiveItem,#buyAgainRow,.productActions,.alertRow,#alertTimeBox,.editBuy,.buyLine,.tickBuy>span{display:flex;align-items:center;gap:10px}
+#productAlerts .label .i{width:16px;height:16px;color:var(--primary)}
+#productAlertHint,#alertHelp,#alertStatus,#archivePlan .hint{font-size:12px;line-height:1.55;margin:7px 0 0}
+.alertRow{justify-content:space-between}
+.alertRow .hint{margin:4px 0 0}
+#alertsSwitch{width:48px;height:28px;border-radius:20px;background:var(--muted);padding:4px;justify-content:flex-start;flex:none}
+#alertsSwitch span{width:20px;height:20px;background:var(--paper);border-radius:50%;transition:transform .18s ease}
+#alertsSwitch[aria-checked=true]{background:var(--primary)}
+#alertsSwitch[aria-checked=true] span{transform:translateX(20px)}
+#alertTimeBox{margin-top:14px;flex-wrap:wrap}#alertTimeBox label{margin:0}#alertTime{max-width:155px}#alertTest{margin-left:auto}
+#alertStatus{font-weight:660;color:var(--primary)}
+.productActions{margin-top:14px;justify-content:space-between;flex-wrap:wrap}
+.productActions .link{margin:0!important;padding:4px 0}
+#alsoBuy:disabled,#alertsSwitch:disabled{cursor:default}
+#archivePlan,#purchase{width:min(460px,96vw)}
+#purchaseForm{min-height:0;display:flex;flex-direction:column}
+#archiveItem{margin-bottom:14px;overflow-wrap:anywhere}
+#archiveItem .thumb{width:45px;height:45px}
+#archiveItem .thumb svg{width:34px;height:34px}
+#buyAgainRow{margin:18px 0 0;cursor:pointer}
+#buyAgain{height:19px;width:19px;accent-color:var(--primary);margin:0}
+#outcome{display:flex;min-height:44px}#outcome button{flex:1}
+#archiveError,#buyError{color:var(--red);font-size:13px}
+#buyQty{width:52px;text-align:center;padding-inline:3px;border:0;appearance:textfield;box-shadow:none;background:transparent}
+#buyQty::-webkit-inner-spin-button{appearance:none}
+.buyGroup h3{display:flex;gap:8px;align-items:center;padding-bottom:14px;font-size:16px;letter-spacing:-.025em;border-bottom:1px solid var(--line)}
+.buyGroup h3 small{background:var(--soft);color:var(--primary);font-size:12px;padding:2px 7px;border-radius:7px}
+.buyGroup+.buyGroup{margin-top:30px}
+.buyLine{border-bottom:1px solid var(--line);gap:12px;padding:10px 0}
+.tickBuy{width:40px;height:44px;flex:none}
+.tickBuy span{border:1.5px solid var(--muted);justify-content:center;width:21px;height:21px;border-radius:7px}
+.bought .tickBuy span{background:var(--primary);border-color:transparent;color:var(--on)}
+.bought strong{text-decoration:line-through;color:var(--muted)}
+.editBuy{min-width:0;padding:5px 8px;flex:1;gap:14px;justify-content:flex-start;text-align:left}
+.editBuy .desc small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550;margin-top:3px}
+.editBuy>.i{color:var(--muted);width:15px;height:15px}
+.intoShelf.btn{color:var(--primary);font-size:13px;min-height:39px;flex:none;padding:0 12px}
+#clearBought{margin:16px 0 0;min-height:40px}
+#newBuy .i{height:18px;width:18px}
+@media(min-width:631px){
+ #groups{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;min-height:70px;align-content:start;scrollbar-width:thin}
+ aside{overflow:hidden}
+ #mainnav,.brand,aside footer,.sidehead,.cut{flex-shrink:0}
+}
+@media(min-width:821px) and (max-height:880px){
+ aside{padding-block:20px 16px}.brand{margin-bottom:18px}#mainnav{gap:3px}#mainnav button,#groups button{height:36px}#groups{gap:2px}.cut{margin:12px 8px}
+}
+@media(max-width:630px){
+ #mainnav button span,#settings span{font-size:clamp(9px,2.7vw,11px);letter-spacing:-.03em;line-height:1.1}
+ #mainnav button span,#settings span{white-space:normal;max-width:100%;overflow-wrap:break-word}
+ #mainnav button,footer #settings{height:56px;min-width:0}
+ #locations{scrollbar-width:none;gap:5px;padding-block:10px 6px}#locations button{min-height:37px;padding-inline:12px}
+ #newBuy{flex:1}
+ .buyLine{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:5px;row-gap:4px;padding:9px 0 13px}
+ .editBuy{padding:0;gap:10px}
+ .editBuy .thumb{width:40px;height:40px}.editBuy .thumb svg{width:31px;height:31px}
+ .editBuy>.i{margin-left:auto}
+ .intoShelf.btn{grid-column:2;justify-self:start;border:none;box-shadow:none;padding:0 0 0 50px;min-height:36px}
+ #alertTest{margin-left:0}
+ #outcome button{padding-inline:4px;font-size:12px}
+ #alertsSwitch{margin-right:3px}
+ #archivePlan,#purchase{width:calc(100% - 20px)}
+ .languageRow select,select{font-size:14px}
+}
+@media(max-width:365px){
+ html[lang=fil] #settings span,html[lang=fil] #mainnav button span{font-size:9px}
+ .productActions{flex-direction:column;align-items:flex-start;gap:3px}
+}
+

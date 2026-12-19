@@ -1,0 +1,89 @@
+#showInsights{align-self:start;background:var(--soft);color:var(--active);border-color:transparent;box-shadow:none;margin-bottom:12px}
+#showInsights:hover{border-color:var(--primary)}
+#showInsights .i{width:19px;height:19px}
+#archivedFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#archivedFields>div{min-width:0}
+#archivedFields input,#archivedFields select{min-height:44px;min-width:0}
+.privateRow{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+#privateSwitch{width:48px;height:28px;border-radius:20px;background:var(--muted);padding:4px;justify-content:flex-start;flex:none}
+#privateSwitch span{height:20px;width:20px;border-radius:50%;background:var(--paper);transition:transform .18s ease}
+#privateSwitch[aria-checked=true]{background:var(--primary)}
+#privateSwitch[aria-checked=true] span{transform:translateX(20px)}
+#privateSwitch:disabled{cursor:default}
+.privatePreview{background:var(--soft);color:var(--active);border-radius:var(--inside);padding:10px 14px;font-size:13px;line-height:1.5;margin-top:12px}
+#insights{width:660px}
+#insights .dbody{padding-top:4px}
+.insightControls,.monthControl,.insightSub,.insightItem,.outcomeTag,#outcomeFilters button span{display:flex;align-items:center}
+.insightControls,.insightSub{gap:10px;justify-content:space-between}
+.monthControl{gap:6px;flex:1;min-width:0;max-width:340px}
+.monthControl .iconbtn{height:44px;width:40px}
+.monthControl .iconbtn:disabled{cursor:default}
+#insightMonth{min-width:0;font-size:14px;font-weight:680}
+#metric{min-width:176px}
+#metric button{min-height:36px}
+#trend{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:18px 0 12px}
+.trendColumn{min-width:0;display:flex;flex-direction:column;gap:7px;padding:8px 1px 9px;border-radius:var(--radius);color:var(--muted);font-size:12px;line-height:1.3}
+.trendColumn b{font-size:14px;font-weight:720;color:var(--text)}
+.trendColumn[aria-pressed=true]{color:var(--active);background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 22%,transparent)}
+.trendColumn[aria-pressed=true] b{color:var(--active)}
+.barSpace{height:92px;display:flex;flex-direction:column;justify-content:flex-end;background:color-mix(in srgb,var(--ink) 6%,transparent);width:min(45%,35px);border-radius:6px}
+.segments{display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:6px}
+.segments>span{min-height:2px}
+.shade-finished{background:#138065}
+.shade-discarded{background:#dc694b}
+.shade-other{background:#8a97a8}
+[data-mode=dark] .shade-finished{background:#63c9a8}
+[data-mode=dark] .shade-discarded{background:#ff9578}
+[data-mode=dark] .shade-other{background:#9faabb}
+#outcomeFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+#outcomeFilters button{padding:10px 12px;align-items:flex-start;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:var(--radius);font-size:12px;color:var(--text)}
+#outcomeFilters button[aria-pressed=true]{border-color:var(--primary);color:var(--active);background:var(--soft)}
+#outcomeFilters strong{font-size:22px;line-height:1.2;font-weight:720}
+#outcomeFilters button span,.outcomeTag{gap:6px;line-height:1.35}
+#outcomeFilters i,.outcomeTag i{width:9px;height:9px;border-radius:3px;flex:none}
+.insightSub{flex-wrap:wrap;gap:0;margin:16px 0 3px}
+#insightSummary{font-weight:720;font-size:16px;letter-spacing:-.025em}
+#missingShortcut{font-size:13px;min-height:36px;gap:5px}
+#insightNotes{margin:0 0 11px;font-size:12px;line-height:1.55}
+.insightItem{width:100%;text-align:left;justify-content:flex-start;gap:12px;border-top:1px solid var(--line);padding:12px 3px;border-radius:0}
+.insightItem .thumb{width:42px;height:42px}
+.insightItem .thumb svg{width:31px;height:31px}
+.insightItem .desc{flex:1}
+.insightItem .desc small{display:block;color:var(--muted);font-size:12px;margin-top:2px;font-weight:520;overflow-wrap:anywhere}
+.insightItem>.i{width:15px;color:var(--muted)}
+.outcomeTag{color:var(--text);font-size:12px}
+.insightEmpty{padding:24px 12px;background:var(--light);text-align:center;color:var(--muted);border-radius:var(--radius)}
+@media(max-width:630px){
+ #showInsights{width:100%;margin:0 0 10px}
+ .insightControls{flex-direction:column;align-items:stretch}
+ .monthControl{max-width:none}
+ #metric button{min-height:34px}
+ #insights .dhead{padding-bottom:12px}
+ #insights .dhead h2{font-size:21px}
+ #insights .dbody{padding-inline:16px}
+ #trend{margin:11px 0;gap:3px}
+ .trendColumn{font-size:11px;gap:4px}
+ .barSpace{height:70px}
+ #outcomeFilters{grid-template-columns:1fr 1fr;margin-top:8px}
+ #outcomeFilters button{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 10px;min-width:0;min-height:44px;font-size:12px}
+ #outcomeFilters strong{font-size:17px}
+ .insightSub{margin-top:12px}
+ .insightItem{display:grid;grid-template-columns:37px minmax(0,1fr) 16px;gap:3px 9px}
+ .insightItem .desc{grid-column:2}
+ .insightItem .thumb,.insightItem>.i{grid-row:1 / span 2}
+ .insightItem .thumb{grid-column:1;width:37px;height:37px}
+ .insightItem>.i{grid-column:3}
+ .insightItem .outcomeTag{grid-column:2}
+ .insightItem .desc strong{font-size:14px}
+ #privateSwitch{margin-right:3px}
+}
+@media(max-width:430px){
+ #archivedFields{grid-template-columns:1fr}
+ #insightMonth{font-size:13px}
+}
+@media(max-width:355px){
+ #outcomeFilters button{padding-inline:6px;font-size:11px}
+ #insights .dbody{padding-inline:12px}
+ #insightSummary{font-size:15px}
+}
+

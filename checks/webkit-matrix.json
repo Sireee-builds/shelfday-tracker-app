@@ -1,0 +1,215 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "results": [
+    {
+      "label": "compact",
+      "width": 320,
+      "height": 568,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "compact-wide",
+      "width": 568,
+      "height": 320,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "small-android",
+      "width": 360,
+      "height": 800,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "small-android-wide",
+      "width": 800,
+      "height": 360,
+      "count": 20,
+      "controls": 268,
+      "errs": []
+    },
+    {
+      "label": "iphone-se",
+      "width": 375,
+      "height": 667,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "iphone-se-wide",
+      "width": 667,
+      "height": 375,
+      "count": 20,
+      "controls": 268,
+      "errs": []
+    },
+    {
+      "label": "iphone",
+      "width": 390,
+      "height": 844,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "iphone-wide",
+      "width": 844,
+      "height": 390,
+      "count": 20,
+      "controls": 268,
+      "errs": []
+    },
+    {
+      "label": "pixel",
+      "width": 412,
+      "height": 915,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "pixel-wide",
+      "width": 915,
+      "height": 412,
+      "count": 20,
+      "controls": 268,
+      "errs": []
+    },
+    {
+      "label": "iphone-max",
+      "width": 430,
+      "height": 932,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "iphone-max-wide",
+      "width": 932,
+      "height": 430,
+      "count": 20,
+      "controls": 268,
+      "errs": []
+    },
+    {
+      "label": "tablet-7",
+      "width": 600,
+      "height": 960,
+      "count": 20,
+      "controls": 267,
+      "errs": []
+    },
+    {
+      "label": "tablet-7-wide",
+      "width": 960,
+      "height": 600,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "fold",
+      "width": 673,
+      "height": 841,
+      "count": 20,
+      "controls": 272,
+      "errs": []
+    },
+    {
+      "label": "fold-wide",
+      "width": 841,
+      "height": 673,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "ipad-mini",
+      "width": 768,
+      "height": 1024,
+      "count": 20,
+      "controls": 272,
+      "errs": []
+    },
+    {
+      "label": "ipad-mini-wide",
+      "width": 1024,
+      "height": 768,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "ipad-air",
+      "width": 820,
+      "height": 1180,
+      "count": 20,
+      "controls": 272,
+      "errs": []
+    },
+    {
+      "label": "ipad-air-wide",
+      "width": 1180,
+      "height": 820,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "ipad-pro-11",
+      "width": 834,
+      "height": 1194,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "ipad-pro-11-wide",
+      "width": 1194,
+      "height": 834,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "android-tab",
+      "width": 800,
+      "height": 1280,
+      "count": 20,
+      "controls": 272,
+      "errs": []
+    },
+    {
+      "label": "android-tab-wide",
+      "width": 1280,
+      "height": 800,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "ipad-pro-13",
+      "width": 1024,
+      "height": 1366,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    },
+    {
+      "label": "ipad-pro-13-wide",
+      "width": 1366,
+      "height": 1024,
+      "count": 20,
+      "controls": 312,
+      "errs": []
+    }
+  ],
+  "issues": []
+}

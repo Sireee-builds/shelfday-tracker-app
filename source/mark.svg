@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Shelfday">
+<rect width="48" height="48" rx="14" fill="#106353"/>
+<path d="M27 10H19C7 10 6 26 18 27l11 1c3 0 3 5 0 5H10c1 5 5 7 10 7h9c13 0 14-17 1-19l-11-1c-3 0-3-4 0-4h3c3 0 5-2 5-6Z" fill="#fffdf2"/>
+<circle cx="34" cy="14.7" r="5.3" fill="#ffbc51"/>
+<path d="M34 9c0-3 3-5 7-5 0 4-3 5-7 5Z" fill="#a8e9aa"/>
+</svg>
