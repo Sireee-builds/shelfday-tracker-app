@@ -2,7 +2,7 @@
   "name": "shelfday",
   "version": "1.4.1",
   "scripts": {
-    "test": "node test-dates.js",
+    "test": "node test-dates.js && node version-check.js",
     "build": "node bundle.js",
     "mobile": "node bundle.js mobile && cap sync",
     "test:devices": "node bundle.js quick && node device-matrix.js chromium && node device-matrix.js webkit && node device-matrix.js firefox && node locale-layout.js chromium && node locale-layout.js webkit && node gestures-test.js chromium && node gestures-test.js webkit && node touch-flow.js chromium && node touch-flow.js webkit",

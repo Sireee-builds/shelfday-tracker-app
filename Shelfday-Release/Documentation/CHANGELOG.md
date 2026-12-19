@@ -1,0 +1,33 @@
+# Changelog
+
+## 1.4.1 · web release and store preparation (19 December 2026)
+
+### Added
+- **Installable website** at shelfday.sirebuilds.com (`npm run build:web`, deployed on Vercel from GitHub `main`).
+  - On-device label scanning in the browser with a self-hosted Tesseract.js 7 (English model). No image upload, and no third-party requests.
+  - Offline start via a service worker, plus an in-app "A new version is ready · Reload" prompt.
+  - Web manifest, icons (any and maskable), iOS Home Screen metadata, and a status-bar colour that follows the theme.
+  - Install guidance in Settings → My shelf, with an Install button where the browser supports it. Explains that Safari and Home Screen storage are separate on iOS.
+  - Asks the browser for persistent storage, so the shelf is less likely to be evicted.
+  - Web-specific storage and reminder text in all six languages (9 new strings).
+  - Security headers and a hash-locked content security policy.
+  - `npm run test:web`: an end-to-end check of the built site with production headers (load, OCR, save, reload, offline, licenses, no external requests).
+- `version-check.js` (part of `npm test`): the version must match in package.json, the Windows assembly, the About label, Android and iOS.
+- Android release signing via a git-ignored `keystore.properties` or environment variables. Template: `android/keystore.properties.example`.
+- Windows Inno Setup installer script (per-user, keeps `%LOCALAPPDATA%\Shelfday`, installs WebView2 only if missing).
+- Release documentation, store listing drafts, store icons and draft screenshots in `Shelfday-Release/`.
+
+### Changed
+- Privacy Policy and Terms now cover the public website and native apps instead of a "local preview". They add hosting, browser storage and web OCR disclosures.
+- `build.ps1 -Versioned` names the output from `package.json` instead of a hard-coded version.
+- iOS `Info.plist` declares `ITSAppUsesNonExemptEncryption = NO`.
+- Android and iOS web copies regenerated from the current shared source.
+
+### Unchanged on purpose
+- Windows host code (OCR, tray, reminders, sharing), the Android and iOS native bridges (`ShelfStore`, `ShelfController`), storage formats (reads 1–4, writes 4), artwork, themes and branding.
+- Development app ID `app.shelfday.local`. It needs the owner's production ID.
+- Capacitor 8.7.1. Version 9 exists, but upgrading needs native device testing.
+
+## 1.4.1 (handoff)
+
+See [source/README.md](../../source/README.md#whats-new-in-141) and [QA.md](../../QA.md): landscape phone navigation rail, tablet Add category icon, swipe and drag fixes, future-date validation, and restore counts.

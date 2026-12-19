@@ -16,7 +16,8 @@ foreach($name in 'Microsoft.Web.WebView2.Core','Microsoft.Web.WebView2.WinForms'
 }
 if($Check){ $refs+='/define:CHECK';$refs+='/out:CheckShelf.exe' }else{
     if(!(Test-Path '../outputs')){New-Item -ItemType Directory '../outputs' | Out-Null}
-    if($Versioned){$refs+='/out:..\outputs\Shelfday-1.4.1.exe'}else{$refs+='/out:..\outputs\Shelfday.exe'}
+    $version=(Get-Content package.json -Raw | ConvertFrom-Json).version
+    if($Versioned){$refs+="/out:..\outputs\Shelfday-$version.exe"}else{$refs+='/out:..\outputs\Shelfday.exe'}
 }
 & "$fw\csc.exe" @refs Shelfday.cs Reader.cs WindowsShare.cs Reminders.cs
 if($LASTEXITCODE){throw 'Build failed'}

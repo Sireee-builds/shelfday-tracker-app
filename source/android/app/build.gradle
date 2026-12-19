@@ -16,8 +16,27 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release signing: values come from android/keystore.properties (git-ignored) or from
+    // SHELFDAY_KEYSTORE, SHELFDAY_KEYSTORE_PASSWORD, SHELFDAY_KEY_ALIAS and SHELFDAY_KEY_PASSWORD.
+    // Without them, release builds are produced unsigned. Never commit the keystore or passwords.
+    def signingProps = new Properties()
+    def signingFile = rootProject.file('keystore.properties')
+    if (signingFile.exists()) signingFile.withInputStream { signingProps.load(it) }
+    def signingValue = { String key, String env -> signingProps.getProperty(key) ?: System.getenv(env) }
+    def releaseStore = signingValue('storeFile', 'SHELFDAY_KEYSTORE')
+    signingConfigs {
+        if (releaseStore) {
+            release {
+                storeFile file(releaseStore)
+                storePassword signingValue('storePassword', 'SHELFDAY_KEYSTORE_PASSWORD')
+                keyAlias signingValue('keyAlias', 'SHELFDAY_KEY_ALIAS')
+                keyPassword signingValue('keyPassword', 'SHELFDAY_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseStore) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
