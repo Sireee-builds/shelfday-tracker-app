@@ -28,6 +28,14 @@ function dates(p:Pick<Product,'opened'|'months'|'printed'>):{opened:string,due:s
 function delta(iso:string,now=today()):number{return (Date.parse(iso)-Date.parse(now))/86400000}
 const pretty=(iso:string,opts:Intl.DateTimeFormatOptions={day:'numeric',month:'short',year:'numeric'}):string=>new Date(iso+'T00:00:00Z').toLocaleDateString(typeof locale==='function'?locale():'en-GB',{...opts,timeZone:'UTC'});
 /** Finds printed dates and opening periods in OCR text. */
+// Letters that OCR commonly reads in place of digits, corrected only inside numbers such as 12/O5/2O27.
+const digitLike:Record<string,string>={O:'0',Q:'0',D:'0',I:'1',L:'1','|':'1','!':'1',S:'5',Z:'2',B:'8',G:'6'};
+function ocrFixes(line:string){
+ for(let k=0;k<2;k++)line=line.replace(/(\d[.\/-]?)([OQDILSZBG|!])(?=[.\/-]?\d)/g,(_,a:string,ch:string)=>a+digitLike[ch]);
+ line=line.replace(/(^|[^A-Z0-9])([OIL|])(?=\d[.\/-]?\d)/g,(_,a:string,ch:string)=>a+digitLike[ch]);
+ // "EXP 05 2027": a month and year separated only by a space, directly after an expiry label.
+ return line.replace(/((?:EXP(?:IRY|IRES)?|BBE?|BEST BEFORE(?: END)?|USE BY)[^0-9]{0,12}?)\b(\d{1,2}) (\d{4}|\d{2})\b(?![ .\/-]?\d)/,'$1$2/$3')
+}
 function scanDates(text:string):ScanCandidate[]{
  const names=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
  const year=(v:string)=>v.length===2?2000+Number(v):Number(v);
@@ -37,7 +45,7 @@ function scanDates(text:string):ScanCandidate[]{
  const matchDate=new RegExp('('+named+'|'+numeric+')(?![0-9])','g');
  const results:ScanCandidate[]=[];
  for(const raw of text.split(/\r?\n/).slice(0,100)){
-  const line=raw.toUpperCase().replace(/[,，]/g,' ').replace(/[‐‑‒–—]/g,'-').replace(/\s*([.\/-])\s*/g,'$1').replace(/\s+/g,' ').trim();
+  const line=ocrFixes(raw.toUpperCase().replace(/[,，]/g,' ').replace(/[‐‑‒–—]/g,'-').replace(/\s*([.\/-])\s*/g,'$1').replace(/\s+/g,' ').trim());
   for(const found of line.matchAll(matchDate)){
    if(found.index && /\d/.test(line[found.index-1]))continue;
    const token=found[0], parts=token.match(/[A-Z]+|\d+/g)!;

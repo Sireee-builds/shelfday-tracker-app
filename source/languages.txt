@@ -52,6 +52,8 @@ Choose photo|Pumili ng larawan|Pilih foto|Elegir foto|Choisir une photo|Escolher
 Use camera|Gamitin ang kamera|Buka kamera|Usar cámara|Prendre une photo|Usar câmera
 Back|Bumalik|Kembali|Volver|Retour|Voltar
 Capture label|Kunan ang label|Foto label|Capturar etiqueta|Photographier|Fotografar rótulo
+Fit the expiry date inside the frame|Ipasok ang petsa ng expiry sa loob ng frame|Posisikan tanggal kedaluwarsa di dalam bingkai|Encuadra la fecha de caducidad dentro del marco|Placez la date de péremption dans le cadre|Enquadre a data de validade dentro da moldura
+Flashlight|Flashlight|Senter|Linterna|Lampe torche|Lanterna
 Type instead|I-type na lang|Ketik manual|Escribir fecha|Saisir à la main|Digitar data
 Choose a label photo|Piliin ang larawan ng label|Pilih foto label|Elige una foto de la etiqueta|Choisissez une photo de l’étiquette|Escolha uma foto do rótulo
 or take one with your camera|o kunan ng litrato|atau gunakan kamera|o haz una foto|ou utilisez l’appareil photo|ou use a câmera

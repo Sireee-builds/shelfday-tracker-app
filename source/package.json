@@ -9,7 +9,8 @@
     "test:ui": "node bundle.js quick && node ui-test.js && node qa.js && node update-test.js && node language-test.js && node features-test.js && node insights-test.js",
     "build:web": "node bundle.js web",
     "test:web": "node bundle.js web && node web-test.js",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
+    "bench:scan": "node bundle.js web && node scan-bench.js"
   },
   "license": "UNLICENSED",
   "description": "Offline product expiry tracker for the web, Windows, Android and iOS",

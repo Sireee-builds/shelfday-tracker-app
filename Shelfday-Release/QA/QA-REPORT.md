@@ -10,7 +10,9 @@ This report covers the work done in this preparation. The earlier 1.4.1 matrix (
 | --- | --- | --- |
 | TypeScript type check (strict, `tsc` 7) | ✅ 0 errors in the app code and the service worker | `npm run typecheck`, part of `npm test` |
 | TypeScript conversion leaves behaviour unchanged | ✅ Built `www/index.html`, `app.html`, `dist/index.html` and `dist/sw.js` compared against the pre-conversion builds after whitespace normalisation. The only differences are erased types, added grouping parentheses and explicit `String()`/`+` conversions where the value was already converted | Manual diff review |
-| Date rules (`test-dates.js`) | ✅ Passed | `npm test` |
+| Date rules (`test-dates.js`) | ✅ Passed, including new OCR-slip and "EXP 05 2027" cases | `npm test` |
+| Label scanner benchmark (new) | ✅ 33 synthetic package photos: camera crop finds 29 (was 17 with the old reader), whole photo 23. Chromium, desktop CPU, synthetic images only | [scan-bench.txt](scan-bench.txt) |
+| Full-screen camera (new) | ✅ Portrait 390×844, landscape 844×390 and desktop 1280×800 with a fake camera: video fills the screen, guide crop maps to the frame, capture returns to the dialog, no page errors | Playwright screenshots |
 | Version consistency (new) | ✅ 1.4.1 everywhere · Android versionCode 6 · iOS build 6 | `npm test` |
 | UI regression: `ui-test`, `qa`, `update-test`, `language-test`, `features-test`, `insights-test` | ✅ All passed after the shared-code changes. Covers migration, backup merge and restore, privacy, 48 buttons, six locales, sharing, reminders and insights | `npm run test:ui`, exit 0, issue lists empty |
 | Website end-to-end (new) | ✅ Passed | [web-test-chromium.txt](web-test-chromium.txt) |

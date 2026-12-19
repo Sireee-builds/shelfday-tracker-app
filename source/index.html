@@ -64,11 +64,11 @@
 <div class="dhead"><h2 id="stitle">Scan label</h2><button type="button" class="close" aria-label="Close scanner" data-close></button></div>
 <div class="dbody">
 <p class="sub">Get close to the printed expiry date or opening symbol. Keep the text level and in focus.</p>
-<div id="cameraView" hidden><video id="video" autoplay playsinline muted></video></div>
+<div id="cameraView" hidden><video id="video" autoplay playsinline muted></video><div id="aim" aria-hidden="true"><span></span></div><p id="aimHint">Fit the expiry date inside the frame</p>
+<div id="captureBar" hidden><button class="btn" id="back">Back</button><button class="btn" id="torch" aria-pressed="false" hidden>Flashlight</button><button class="btn primary" id="snap">Capture label</button></div></div>
 <div id="imageView" hidden><canvas id="picture"></canvas></div>
 <div id="drop"><div id="scanicon"></div><strong>Drop a photo here</strong><span>or paste an image with Ctrl + V</span></div>
 <div id="choices"><button class="btn" id="upload">Choose photo</button><button class="btn primary" id="camera">Use camera</button></div>
-<div id="captureBar" hidden><button class="btn" id="back">Back</button><button class="btn primary" id="snap">Capture label</button></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden name="file" autocomplete="off">
 <div id="status" role="status"></div><div id="results"></div>
 </div>

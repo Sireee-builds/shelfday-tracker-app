@@ -88,6 +88,10 @@ Open `www/index.html` to inspect the shared interface. This browser-only preview
 
 The optional development test `npm run test:ui` requires Playwright and a local Chromium test runtime. If needed, run `npm install --no-save playwright` and `npx playwright install chromium` on your development machine. It exercises the web UI with fake media and a phone bridge stub. It does not use your webcam or inventory.
 
+### Label scanner
+
+**Use camera** opens a full-screen camera with a guide frame. The capture is cropped to the frame. A Flashlight button appears when the camera supports a torch. `scan.ts` straightens the picture and reads up to four cleaned copies, stopping at the first expiry date. `npm run bench:scan` measures the reader on synthetic package photos. See [SCANNER-REPORT.md](../Shelfday-Release/Documentation/SCANNER-REPORT.md).
+
 ### Website (installable web app)
 
 `npm run build:web` writes the website to `dist/`. It is the same interface as the native apps, with:

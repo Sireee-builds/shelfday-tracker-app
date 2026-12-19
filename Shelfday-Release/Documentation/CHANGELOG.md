@@ -3,6 +3,8 @@
 ## 1.4.1 · web release and store preparation (19 December 2026)
 
 ### Added
+- **Full-screen camera scanner.** Use camera now fills the screen in portrait and landscape, with a guide frame, a Flashlight button where the camera has a torch, and continuous autofocus where supported. The capture is cropped to the guide.
+- **Stronger label reading on every platform.** Straightens tilted photos, then reads up to four cleaned-up copies (contrast, local black-and-white threshold for glare, joined dot-matrix print). Fixes common OCR slips inside numbers (O→0, I→1, …), accepts "EXP 05 2027", and ignores impossible years. On the synthetic benchmark (`npm run bench:scan`) the camera path finds 29/33 dates, against 17/33 before. See [SCANNER-REPORT.md](SCANNER-REPORT.md).
 - **Installable website** at shelfday.sirebuilds.com (`npm run build:web`, deployed on Vercel from GitHub `main`).
   - On-device label scanning in the browser with a self-hosted Tesseract.js 7 (English model). No image upload, and no third-party requests.
   - Offline start via a service worker, plus an in-app "A new version is ready · Reload" prompt.

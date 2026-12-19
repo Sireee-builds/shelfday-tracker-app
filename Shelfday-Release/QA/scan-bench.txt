@@ -1,0 +1,88 @@
+# npm run bench:scan · Chromium 158 · 19 December 2026
+# oldFull = previous reader on the whole 1920×1080 frame; newFull = new reader on the whole frame (uploaded photo);
+# newCrop = new reader on the camera guide crop. "found" = the printed expiry date was among the offered dates.
+{
+ "table": {
+  "total": 33,
+  "oldFull": {
+   "found": 17,
+   "avgSeconds": 0.8
+  },
+  "newFull": {
+   "found": 23,
+   "avgSeconds": 3.7
+  },
+  "newCrop": {
+   "found": 29,
+   "avgSeconds": 1.2
+  }
+ },
+ "byStyle": {
+  "clean": {
+   "n": 3,
+   "oldFull": 3,
+   "newFull": 3,
+   "newCrop": 3
+  },
+  "small": {
+   "n": 3,
+   "oldFull": 3,
+   "newFull": 3,
+   "newCrop": 3
+  },
+  "tilt": {
+   "n": 3,
+   "oldFull": 2,
+   "newFull": 3,
+   "newCrop": 3
+  },
+  "blur": {
+   "n": 3,
+   "oldFull": 3,
+   "newFull": 3,
+   "newCrop": 3
+  },
+  "dots": {
+   "n": 3,
+   "oldFull": 0,
+   "newFull": 0,
+   "newCrop": 3
+  },
+  "inverse": {
+   "n": 3,
+   "oldFull": 3,
+   "newFull": 3,
+   "newCrop": 3
+  },
+  "faint": {
+   "n": 3,
+   "oldFull": 0,
+   "newFull": 0,
+   "newCrop": 3
+  },
+  "glare": {
+   "n": 3,
+   "oldFull": 0,
+   "newFull": 0,
+   "newCrop": 2
+  },
+  "lowres": {
+   "n": 3,
+   "oldFull": 3,
+   "newFull": 3,
+   "newCrop": 3
+  },
+  "dots+tilt": {
+   "n": 3,
+   "oldFull": 0,
+   "newFull": 2,
+   "newCrop": 1
+  },
+  "blur+glare": {
+   "n": 3,
+   "oldFull": 0,
+   "newFull": 3,
+   "newCrop": 2
+  }
+ }
+}

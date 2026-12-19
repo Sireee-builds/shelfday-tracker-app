@@ -12,7 +12,7 @@ function useLook(){
  root.dataset.mode=mode?'dark':'light';root.dataset.shape=['soft','round','square'][shape];root.dataset.layout=layout?'cards':'list';
  const [,accent,night,light]=themeList[theme];
  root.style.setProperty('--accent',accent);root.style.setProperty('--night',night);root.style.setProperty('--tint',light);
- for(const [id,name] of Object.entries({settings:'settings',scan:'scan-line',add:'plus',scanInside:'scan-line',upload:'image',camera:'camera',snap:'camera',lens:'search',scanicon:'scan-line',remove:'trash-2'})){
+ for(const [id,name] of Object.entries({settings:'settings',scan:'scan-line',add:'plus',scanInside:'scan-line',upload:'image',camera:'camera',snap:'camera',torch:'flashlight',lens:'search',scanicon:'scan-line',remove:'trash-2'})){
   const el=$(id);el.querySelector('.i')?.remove();
   el.insertAdjacentHTML('afterbegin',id==='settings'?symbol(4):icon(name))
  }

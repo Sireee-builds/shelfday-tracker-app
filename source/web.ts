@@ -24,6 +24,7 @@ async function webOcr(base64:string):Promise<string>{
  try{
   const w=await ocrReady();
   $('status').textContent=tr('Reading the label…');
+  await w.setParameters({tessedit_pageseg_mode:ocrPageMode,user_defined_dpi:'300'});
   const {data}=await w.recognize('data:image/jpeg;base64,'+base64);
   return data.text||''
  }finally{

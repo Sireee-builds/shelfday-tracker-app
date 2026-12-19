@@ -18,7 +18,7 @@ let js=text('node_modules/pdf-lib/dist/pdf-lib.min.js').split('//# sourceMapping
 const check=process.argv[2]==='check';
 if(web)js+='\n;\n'+code('web.ts');
 if(check)js+='\n;const testImage="'+fs.readFileSync('label.png').toString('base64')+'";\n'+text('host-test.js');
-const output=text('index.html').replaceAll('MARK_SVG',()=>stamp).replace('/*CSS*/',()=>text('style.css').replace('FONT_DATA',font)+text('polish.css')+text('refine.css')+text('shelf.css')+text('insights.css')+text('categories.css')+text('responsive.css')).replace('/*SCRIPT*/',()=>js.replace(/<\/script/gi,'<\\/script'));
+const output=text('index.html').replaceAll('MARK_SVG',()=>stamp).replace('/*CSS*/',()=>text('style.css').replace('FONT_DATA',font)+text('polish.css')+text('refine.css')+text('shelf.css')+text('insights.css')+text('categories.css')+text('scanner.css')+text('responsive.css')).replace('/*SCRIPT*/',()=>js.replace(/<\/script/gi,'<\\/script'));
 const png=(source,width)=>new Resvg(source,{fitTo:{mode:'width',value:width}}).render().asPng();
 if(web){require('./web-build')({output,stamp,png,version:require('./package.json').version});return}
 fs.mkdirSync('www',{recursive:true});

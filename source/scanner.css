@@ -1,0 +1,15 @@
+/* Full-screen camera. The dialog fills the screen in any orientation while the camera is live. */
+#scanner.live{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden;animation:none}
+#scanner.live::backdrop{background:#000}
+#scanner.live .dhead,#scanner.live .dfoot,#scanner.live .sub,#scanner.live #status,#scanner.live #results{display:none}
+#scanner.live .dbody{padding:0;height:100%;overflow:hidden;position:relative}
+#scanner.live #cameraView{position:absolute;inset:0;margin:0;border-radius:0;background:#000;display:block}
+#scanner.live #video{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+#aim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#aim span{width:min(86vw,640px,calc(52dvh*2.4));aspect-ratio:2.4;border-radius:18px;border:3px solid #fff;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+#aimHint{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 16px);margin:0;text-align:center;font-weight:650;font-size:15px;text-shadow:0 1px 3px #000a}
+#scanner.live #captureBar{position:absolute;left:0;right:0;bottom:0;margin:0;padding:18px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.65));justify-content:center}
+#scanner.live #captureBar button{flex:0 1 190px;min-height:48px}
+#scanner.live #back,#scanner.live #torch{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
+#scanner.live #torch[aria-pressed=true]{background:#fff;color:#111}
+#imageView canvas{max-height:180px}

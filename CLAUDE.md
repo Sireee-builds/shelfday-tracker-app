@@ -28,7 +28,7 @@ The app code is TypeScript (`*.ts`, strict). `npm test` type-checks it with `tsc
 | Storage, expiry logic and upgrades | `data.ts`, `dates.ts`, `app.ts`, `restore.ts`, `types.d.ts` |
 | Layout, categories, gestures | `index.html`, `controls.ts`, `categories.ts`, `motion.ts`, `categories.css`, `responsive.css` |
 | Artwork, preferences and language | `art.ts`, `drawings.ts`, `packs.js` (icon generator), `language.ts`, `languages.txt` |
-| Scanner, reports, reminders and archive | `scan.ts`, `report.ts`, `alerts.ts`, `restock.ts`, `insights.ts` |
+| Scanner, reports, reminders and archive | `scan.ts`, `scanner.css`, `scan-bench.js`, `report.ts`, `alerts.ts`, `restock.ts`, `insights.ts` |
 | Windows host | `Shelfday.cs`, `Reader.cs`, `WindowsShare.cs`, `Reminders.cs` |
 | Android bridge | `android/app/src/main/java/app/shelfday/local/` |
 | iOS bridge | `ios/App/App/ShelfStore.swift`, `Base.lproj/Main.storyboard` under the same App folder |
