@@ -23,7 +23,10 @@ module.exports=function({output,stamp,png,version}){
  copy(t+'worker.min.js',ocr+'/worker.min.js');
  for(const f of ['tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-relaxedsimd-lstm.wasm.js'])copy(core+f,ocr+'/core/'+f);
  copy('node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz',ocr+'/lang/eng.traineddata.gz');
- const ocrVersion=require('./node_modules/tesseract.js/package.json').version+'-'+require('./node_modules/tesseract.js-core/package.json').version;
+ copy('barcode-worker.js',ocr+'/barcode-worker.js');
+ copy('node_modules/zxing-wasm/dist/iife/reader/index.js',ocr+'/zxing-reader.js');
+ copy('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm',ocr+'/zxing_reader.wasm');
+ const ocrVersion=require('./node_modules/zxing-wasm/package.json').version+'-'+require('./node_modules/tesseract.js/package.json').version+'-'+require('./node_modules/tesseract.js-core/package.json').version;
  // Page: same app as the native builds, with web metadata and a hash-locked script policy.
  const script=output.match(/<script>([\s\S]*)<\/script>/);
  if(!script)throw Error('Inline script not found');
@@ -52,7 +55,7 @@ module.exports=function({output,stamp,png,version}){
  fs.writeFileSync(out+'/manifest.webmanifest',JSON.stringify({
   id:'/',name:'Shelfday',short_name:'Shelfday',
   description:'Private, offline expiry tracker for food, cosmetics, medicine and household products.',
-  lang:'en',dir:'ltr',start_url:'/',scope:'/',display:'standalone',orientation:'any',
+  lang:'en',dir:'ltr',start_url:'/',shortcuts:[{name:'Use first',url:'/#first'},{name:'Shopping list',url:'/#shopping'},{name:'Scan receipt',url:'/#receipt'}],scope:'/',display:'standalone',orientation:'any',
   background_color:'#ffffff',theme_color:'#ffffff',categories:['productivity','lifestyle','utilities'],
   icons:[
    {src:'/icons/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},

@@ -1,3 +1,4 @@
+let savedPhoto:HTMLCanvasElement|null=null;
 let cameraStream:MediaStream|null=null,token=0;
 function stop(){
  token++;
@@ -7,12 +8,13 @@ function stop(){
  $('scanner').classList.remove('live');$('torch').hidden=true;$('torch').setAttribute('aria-pressed',false)
 }
 function resetScan(){
+ savedPhoto=null;cancelCrop();
  stop();$('drop').hidden=false;$('imageView').hidden=true;
  $('results').replaceChildren();$('status').textContent='';$('file').value='';
  $('picture').width=1;$('picture').height=1
 }
 function scanner(){
- resetScan();$('scanner').showModal();$('scanner').querySelector('.dbody').scrollTop=0
+ resetScan();$('scanModes').hidden=$('editor').open;$('scanner').showModal();$('scanner').querySelector('.dbody').scrollTop=0
 }
 $('scanner').onclose=resetScan;
 $('back').onclick=resetScan;
@@ -114,7 +116,7 @@ function binary(c:HTMLCanvasElement,dots:boolean){
 // Straightens a tilted photo. Tries angles up to 10° on a small black-and-white copy and keeps the
 // one where the text rows line up best (the sharpest horizontal projection).
 function straighten(c:HTMLCanvasElement){
- const small=document.createElement('canvas'),k=Math.min(1,600/c.width);small.width=Math.max(1,Math.round(c.width*k));small.height=Math.max(1,Math.round(c.height*k));
+ const small=document.createElement('canvas'),k=Math.min(1,600/Math.max(c.width,c.height));small.width=Math.max(1,Math.round(c.width*k));small.height=Math.max(1,Math.round(c.height*k));
  small.getContext('2d')!.drawImage(c,0,0,small.width,small.height);
  const b=binary(small,false),w=b.width,h=b.height,px=b.getContext('2d')!.getImageData(0,0,w,h).data,xs:number[]=[],ys:number[]=[];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!px[(y*w+x)*4])xs.push(x-w/2),ys.push(y-h/2);
@@ -138,26 +140,33 @@ function plausible(x:ScanCandidate){
  const year=+x.iso.slice(0,4),now=+today().slice(0,4);
  return year>=now-10&&year<=now+20
 }
-// Reads the picture in up to four passes and stops at the first that finds an expiry date.
+// Reads the picture in up to seven passes and stops at the first that finds an expiry date.
 // Later passes use cleaner black-and-white copies, which help with glare, low contrast and dot-matrix print.
 async function labelCandidates(picture:HTMLCanvasElement,current:()=>boolean){
  const c=straighten(picture);
- const passes:[()=>HTMLCanvasElement,string][]=[[()=>c,'3'],[()=>copyCanvas(c,'grayscale(1) contrast(175%)'),'11'],[()=>binary(c,false),'6'],[()=>binary(c,true),'11']];
- const found:ScanCandidate[]=[];let text='';
+ const passes:[()=>HTMLCanvasElement,string][]=[[()=>c,'3'],[()=>copyCanvas(c,'grayscale(1) contrast(175%)'),'11'],[()=>binary(c,false),'6'],[()=>binary(c,true),'11'],[()=>quarterTurn(picture,1),'3'],[()=>quarterTurn(picture,3),'3'],[()=>quarterTurn(c,2),'6']];
+ const portrait=picture.height>picture.width*1.2;
+ if(portrait)passes.unshift(...passes.splice(4,2).reverse());
+ const found:ScanCandidate[]=[];let text='';let attempt=0;
+ const explicit=(x:ScanCandidate)=>!x.warn&&!!x.iso&&/\b(EXP(?:IRY|IRES)?|USE BY|BEST BEFORE|BBE?)\b/i.test(x.source);
  for(const [draw,mode] of passes){
   ocrPageMode=mode;
   const result:string=await request('ocr',draw().toDataURL('image/jpeg',.95).split(',')[1]!)||'';
   if(!current())return null;
   if(!text.trim())text=result;
   for(const x of scanDates(result).filter(plausible))if(!found.some(y=>y.iso===x.iso&&y.months===x.months&&y.kind===x.kind))found.push(x);
-  if(found.some(x=>!x.warn))break
+  attempt++;
+  const confirmed=found.filter(explicit);
+  if(confirmed.length)return {candidates:[...confirmed,...found.filter(x=>x.warn||x.months)],text};
+  if((!portrait||attempt>=3)&&found.some(x=>!x.warn&&(x.iso||x.months)))break
  }
  return {candidates:found,text}
 }
-async function readPicture(image:CanvasImageSource,w:number,h:number,crop={x:0,y:0,w,h}){
+async function readPicture(image:CanvasImageSource,w:number,h:number,crop={x:0,y:0,w,h},retry=false){
  const c=$('picture'),scale=Math.min(2200/Math.max(crop.w,crop.h),2.5);
  c.width=Math.max(1,Math.round(crop.w*scale));c.height=Math.max(1,Math.round(crop.h*scale));
  const ctx=c.getContext('2d')!;ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,crop.x,crop.y,crop.w,crop.h,0,0,c.width,c.height);
+ if(!retry) savedPhoto=copyCanvas(c);
  stop();const n=token;$('drop').hidden=true;$('imageView').hidden=false;
  $('results').replaceChildren();$('status').textContent=tr('Reading the label…');
  try{
@@ -182,5 +191,40 @@ async function readPicture(image:CanvasImageSource,w:number,h:number,crop={x:0,y
   $('status').scrollIntoView({block:'nearest'})
  }catch(e){if(token===n)$('status').textContent=native||win||webApp?tr('Scanning failed. Try another image or type the expiry date.'):e.message}
 }
+function quarterTurn(src:HTMLCanvasElement,n:number){
+ const out=document.createElement('canvas');
+ out.width=n%2?src.height:src.width;out.height=n%2?src.width:src.height;
+ const g=out.getContext('2d')!;
+ g.translate(out.width/2,out.height/2);g.rotate(n*Math.PI/2);
+ g.drawImage(src,-src.width/2,-src.height/2);return out
+}
+let dragDate:{x:number,y:number,id:number}|null=null;
+function cancelCrop(){dragDate=null;$('selection').hidden=true}
+const photoCanvas=$('picture');
+function photoPoint(e:PointerEvent){
+ const r=photoCanvas.getBoundingClientRect();
+ return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}
+}
+photoCanvas.onpointerdown=e=>{
+ if(!savedPhoto||!e.isPrimary)return;
+ photoCanvas.setPointerCapture(e.pointerId);dragDate={...photoPoint(e),id:e.pointerId}
+};
+photoCanvas.onpointermove=e=>{
+ if(!dragDate||e.pointerId!==dragDate.id)return;
+ const p=photoPoint(e),box=$('selection');box.hidden=false;
+ Object.assign(box.style,{left:Math.min(p.x,dragDate.x)*100+'%',top:Math.min(p.y,dragDate.y)*100+'%',width:Math.abs(p.x-dragDate.x)*100+'%',height:Math.abs(p.y-dragDate.y)*100+'%'})
+};
+photoCanvas.onpointercancel=cancelCrop;
+photoCanvas.onpointerup=e=>{
+ if(!dragDate||dragDate.id!==e.pointerId)return;
+ const a=dragDate,b=photoPoint(e);cancelCrop();
+ const src=copyCanvas(photoCanvas),w=Math.abs(a.x-b.x)*src.width,h=Math.abs(a.y-b.y)*src.height;
+ if(w<16||h<12)return;
+ void readPicture(src,src.width,src.height,{x:Math.min(a.x,b.x)*src.width,y:Math.min(a.y,b.y)*src.height,w,h},true)
+};
+$('turnPhoto').onclick=()=>{const c=quarterTurn(photoCanvas,1);void readPicture(c,c.width,c.height,undefined,true)};
+$('fullPhoto').onclick=()=>{if(savedPhoto)void readPicture(savedPhoto,savedPhoto.width,savedPhoto.height,undefined,true)};
 start();
+
+
 

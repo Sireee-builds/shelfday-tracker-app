@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{
    await page.click('#scan');
    const picker=page.waitForEvent('filechooser');await page.click('#upload');await (await picker).setFiles('label.png');
    const t0=Date.now();
-   await page.waitForFunction(()=>document.querySelectorAll('#results button').length||/No date|failed/i.test(document.querySelector('#status').textContent),null,{timeout:120000});
+      await page.waitForSelector("#results button",{timeout:120000});
    const ocrSeconds=((Date.now()-t0)/1000).toFixed(1);
    const found=await page.$$eval('#results button',b=>b.map(x=>x.innerText.split('\n')[0]));
    const status=await page.innerText('#status');

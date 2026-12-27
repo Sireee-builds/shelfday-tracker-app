@@ -29,7 +29,9 @@ function validate(s:any):Shelf{
    (printed!==''&&!validDate(printed))||!((opened===''&&months===0)||after(opened,months))||(!printed&&!opened))throw Error('The backup contains an invalid product. Your shelf has not changed.');
   const archivedOn=archived&&p.archivedOn!==undefined?p.archivedOn:'';
   if(archivedOn!==''&&!validDate(archivedOn))throw Error('Invalid archive date.');
-  ids.add(id);return {id,name,category,printed,opened,months,notes,location,archived,quantity,remind,outcome:archived?outcome:'',archivedOn}
+  const {barcode='',batch='',photo=''}=p;
+  if(typeof barcode!=='string'||!/^(?:\d{8}|\d{12,14})?$/.test(barcode)||typeof batch!=='string'||batch.length>40||typeof photo!=='string'||photo.length>70000||(photo&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(photo)))throw Error('Check the barcode, batch or photo.');
+  ids.add(id);return {barcode,batch,photo,id,name,category,printed,opened,months,notes,location,archived,quantity,remind,outcome:archived?outcome:'',archivedOn}
  });
  if(s.version===2){
   for(const c of defaults().slice(6)){

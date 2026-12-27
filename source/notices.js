@@ -14,6 +14,7 @@ if(!deflate.includes('Jean-loup'))throw Error('Recheck the zlib notice.');
 const bundled=[
  dep('lucide-static','ISC + Feather MIT'),
  dep('@phosphor-icons/core','MIT'),
+ dep('@zxing/library','Apache-2.0'),dep('bootstrap','MIT'),dep('@fontsource-variable/manrope','SIL OFL 1.1'),
  dep('@fontsource-variable/plus-jakarta-sans','SIL OFL 1.1'),
  dep('pdf-lib','MIT','LICENSE.md'),
  dep('@pdf-lib/standard-fonts','MIT','LICENSE.md'),
@@ -28,7 +29,7 @@ if(fragment.includes('base64-arraybuffer')){
  bundled.push({name:'base64-arraybuffer & PDFKit',version:'pdf-lib excerpts',kind:'MIT',body:'base64-arraybuffer\nCopyright (c) 2012 Niklas von Hertzen\n\nPDFKit\nCopyright (c) 2014 Devon Govett\n\n'+bundled[3].body.slice(bundled[3].body.indexOf('Permission is hereby granted'))})
 }
 // Components shipped only with the website build (node bundle.js web).
-bundled.web=[
+bundled.web=[dep('zxing-wasm','MIT'),
  dep('tesseract.js','Apache-2.0','LICENSE.md'),
  dep('tesseract.js-core','Apache-2.0'),
  dep('wasm-feature-detect','Apache-2.0'),

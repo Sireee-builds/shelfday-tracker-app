@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#10473D" android:padding="14dp" android:orientation="vertical" android:gravity="center_vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Shelfday" android:textStyle="bold" android:textSize="18sp" android:textColor="#FFCB73"/>
+<TextView android:id="@+id/next_due" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:textSize="15sp" android:textColor="#FFFFFF"/>
+<TextView android:id="@+id/to_buy" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#CAEEDB"/>
+</LinearLayout>

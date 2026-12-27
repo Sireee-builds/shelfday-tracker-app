@@ -168,7 +168,7 @@ $('less').onclick=()=>adjust(-1);$('more').onclick=()=>adjust(1);
 $('repeat').onclick=()=>{
  $('productAlerts').hidden=false;$('archivedFields').hidden=true;$('archivedOn').disabled=$('editOutcome').disabled=true;
  $('alsoBuy').hidden=true;
- editing=null;$('edtitle').textContent=tr('Add another batch');$('archive').hidden=$('remove').hidden=$('repeat').hidden=true;
+ $('lot').value='';$('batchDetails').open=true;editing=null;$('edtitle').textContent=tr('Add another batch');$('archive').hidden=$('remove').hidden=$('repeat').hidden=true;
  $('save').textContent=tr('Save product');$('expiry').value='';$('opened').value='';$('qty').value=1;preview();
  (mode==='opened'?$('opened'):$('expiry')).focus()
 };

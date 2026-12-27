@@ -30,7 +30,7 @@
     "alerts.ts",
     "insights.ts",
     "categories.ts",
-    "scan.ts",
+    "pantry.ts", "scan.ts",
     "web.ts"
   ]
 }

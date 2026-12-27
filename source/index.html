@@ -18,13 +18,13 @@
 <div id="demo" hidden></div>
 <header>
 <div class="pagetitle"><h1 id="title">My shelf</h1><div id="date"></div></div>
-<div class="actions"><button class="btn primary" id="newBuy" hidden><span data-mark="plus"></span>Add item</button><button id="shareTop" title="Share your shelf" aria-label="Share your shelf" class="btn" data-mark="share-2"></button><button class="btn" id="scan">Scan label</button><button class="btn primary" id="add">Add product</button></div>
+<div class="actions align-items-center"><button class="btn primary" id="newBuy" hidden><span data-mark="plus"></span>Add item</button><button id="shareTop" title="Share your shelf" aria-label="Share your shelf" class="btn" data-mark="share-2"></button><button class="btn" id="scan">Scan</button><button class="btn primary" id="add">Add product</button></div>
 </header>
 <div id="tools">
 <button id="showInsights" class="btn" hidden><span data-mark="chart-column"></span>Monthly insights</button>
-<div id="tabs"></div>
+<div class="shelfSegments"><div id="tabs"></div><div id="quickShelf"></div></div>
 <div id="filters"><label class="search"><span id="lens"></span><input type="search" id="query" placeholder="Search products" aria-label="Search products" maxlength="140" name="query" autocomplete="off"></label>
-<div class="toolActions"><button class="filterBtn" id="catBox" aria-label="Filter by category"></button>
+<button id="revealFilters" aria-expanded="false" aria-label="Filters and sorting" data-mark="list-filter"></button><div class="toolActions"><button class="filterBtn" id="catBox" aria-label="Filter by category"></button>
 <button class="filterBtn" id="sortBox" aria-label="Sort products"></button>
 <button id="switchView" class="changeLayout"></button></div></div>
 </div>
@@ -37,6 +37,8 @@
 <div class="dhead"><h2 id="edtitle">Add product</h2><button type="button" class="close" aria-label="Close" data-close></button></div>
 <div class="dbody">
 <label for="pname">Product name</label><input id="pname" name="name" placeholder="e.g. Vanilla perfume" maxlength="100" required autofocus>
+<div class="photoTools"><img alt="Product" id="productThumb" hidden><button type="button" id="pickPhoto" class="link">Add photo</button><input hidden type="file" accept="image/*" id="productFile"><button type="button" class="link" id="clearPhoto" hidden>Remove photo</button></div>
+<details id="batchDetails"><summary>Barcode &amp; batches</summary><div class="pair"><label>Barcode<input id="productCode" inputmode="numeric" maxlength="14" pattern="(?:[0-9]{8}|[0-9]{12,14})"></label><label>Batch ID<input id="lot" maxlength="40" placeholder="Optional"></label></div><div id="batchList"></div></details>
 <div id="archivedFields" hidden>
 <div><label for="archivedOn">Archive date</label><input type="date" id="archivedOn" name="archivedOn" min="1000-01-01"></div>
 <div><label for="editOutcome">Archive reason</label><select id="editOutcome" name="editOutcome"><option value="finished">Finished</option><option value="discarded">Discarded</option><option value="">Other</option></select></div>
@@ -60,15 +62,22 @@
 <button type="button" class="btn" data-close>Cancel</button><button class="btn primary" id="save">Save product</button></div>
 </form>
 </dialog>
+<dialog id="pantry" aria-labelledby="pantryTitle"><div class="dhead"><h2 id="pantryTitle"></h2><button class="close" aria-label="Close" id="closePantry"></button></div><div class="dbody"><div id="pantryBody"></div><p role="status" id="pantryMsg"></p></div></dialog>
 <dialog id="scanner" aria-labelledby="stitle">
 <div class="dhead"><h2 id="stitle">Scan label</h2><button type="button" class="close" aria-label="Close scanner" data-close></button></div>
 <div class="dbody">
-<p class="sub">Get close to the printed expiry date or opening symbol. Keep the text level and in focus.</p>
+<div id="scanModes"><button class="chosen" aria-pressed="true">Expiry</button><button id="barcodeBtn">Barcode</button><button id="receiptBtn">Receipt</button><button id="nameBtn">Product</button></div><p class="sub">Get close to the printed expiry date or opening symbol. Keep the text level and in focus.</p>
 <div id="cameraView" hidden><video id="video" autoplay playsinline muted></video><div id="aim" aria-hidden="true"><span></span></div><p id="aimHint">Fit the expiry date inside the frame</p>
 <div id="captureBar" hidden><button class="btn" id="back">Back</button><button class="btn" id="torch" aria-pressed="false" hidden>Flashlight</button><button class="btn primary" id="snap">Capture label</button></div></div>
-<div id="imageView" hidden><canvas id="picture"></canvas></div>
-<div id="drop"><div id="scanicon"></div><strong>Drop a photo here</strong><span>or paste an image with Ctrl + V</span></div>
-<div id="choices"><button class="btn" id="upload">Choose photo</button><button class="btn primary" id="camera">Use camera</button></div>
+<div id="imageView" hidden><div id="cropStage"><canvas id="picture"></canvas><div id="selection" hidden></div></div><div class="d-flex justify-content-center align-items-center gap-2 flex-wrap py-2"><button class="btn" id="turnPhoto">Rotate</button><button class="btn" id="fullPhoto">Reset photo</button></div><p id="cropHelp" class="hint">Drag across the date to scan just that area.</p></div>
+<div id="drop"><div id="scanicon" hidden></div><svg class="stamp" viewBox="0 0 260 108" aria-hidden="true">
+<rect x="21" y="15" width="218" height="80" rx="13" fill="#ffc482"/>
+<rect x="31" y="22" width="198" height="64" rx="8" fill="#fffbee"/>
+<path stroke="#203f39" stroke-width="18" stroke-dasharray="2 4 3 1 5 2 1 3" d="M52 42H208"/>
+<text x="130" y="73" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#173d36">EXP 24 SEP 2028</text>
+<path d="M23 5H7V23M237 5H253V23M7 85V103H23M237 103H253V85" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<path d="M18 56H242" stroke="#ed674a" stroke-width="2"/></svg><strong>Drop a photo here</strong><span>or paste an image with Ctrl + V</span></div>
+<div id="choices" class="align-items-center gap-2"><button class="btn" id="upload">Choose photo</button><button class="btn primary" id="camera">Use camera</button></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden name="file" autocomplete="off">
 <div id="status" role="status"></div><div id="results"></div>
 </div>
@@ -87,7 +96,7 @@
 <div id="looks"><div><h3>Button shape</h3><div class="options" id="shapes"></div></div><div><h3>Shelf layout</h3><div class="options" id="layouts"></div></div></div>
 <div class="motionRow"><div><h3 id="motionLabel">Smooth transitions</h3><p class="hint" id="motionText"></p></div><button id="animationSetting" role="switch" aria-labelledby="motionLabel" aria-describedby="motionText" aria-checked="true"><span></span></button></div>
 </section>
-<section id="shelfPane" hidden>
+<section id="shelfPane" hidden><button id="widgetsBtn" class="btn">Home screen &amp; widgets</button>
 <h3>Categories</h3><p class="hint">Drag the handle to reorder. Swipe left to delete.</p>
 <button class="settingRow" id="manage"><span data-mark="tags"></span>Manage categories<span class="push" data-mark="chevron-right"></span></button>
 <hr><label for="windowDays">Show products as due soon</label>
@@ -122,7 +131,7 @@
 <h3>Information on your device</h3>
 <p>Shelfday saves product names, quantities, storage locations, notes, categories, dates, archive status and preferences so you can reopen your shelf. It requires no account. Shelfday has no advertising, analytics, tracking or cross-device sync, and no Shelfday server receives your shelf.</p>
 <p>Windows uses a plain JSON file at %LOCALAPPDATA%\Shelfday\products.json. The Android, iPhone and iPad apps use app-private storage. The website keeps your shelf in your browser’s storage for this site, on that device only. Clearing the browser’s site data, or removing an app added to the Home Screen, can delete it. On iPhone and iPad, Safari and a Home Screen app keep separate storage. Anyone with access to your device profile or backups may be able to read this information.</p>
-<h3>Camera and label photos</h3>
+<h3>Camera and label photos</h3><p>Product photos are saved as small images with your inventory and included in full backups. Barcode matching uses your saved products. Receipt photos are read locally. Widgets can display product names unless privacy mode is enabled.</p>
 <p>The scanner uses the camera when you choose Use camera and grant permission. You can also choose a photo or type a date. Recognition runs locally. Shelfday saves the product details you confirm. The photo and raw scan text are not stored in the product record. Closing the scanner stops the camera. You can change camera access in device or browser settings. On the website, the label reader runs in your browser. Its program and English language files are downloaded from the Shelfday website the first time you scan. The photo is not uploaded.</p>
 <h3>Website hosting</h3>
 <p>The website is hosted by Vercel. When your browser downloads Shelfday’s files, Vercel receives technical request information such as your IP address, browser type, the address requested and the time, and may keep it in logs to operate and secure the service under its own privacy policy. Shelfday does not set cookies and does not add analytics or advertising to the website. After the first visit, the app’s files are kept on your device so Shelfday can open offline. Your products are never sent to the website.</p>

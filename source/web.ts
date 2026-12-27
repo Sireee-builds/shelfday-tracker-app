@@ -19,12 +19,18 @@ async function ocrReady(){
  })().finally(()=>{ocrLoading=null});
  return ocrLoading
 }
-async function webOcr(base64:string):Promise<string>{
+let readerQueue=Promise.resolve('');
+function webOcr(base64:string):Promise<string>{
+ const mode=ocrPageMode, job=token;
+ readerQueue=readerQueue.catch(()=>'').then(()=>job===token?recognizeLabel(base64,mode):'');
+ return readerQueue
+}
+async function recognizeLabel(base64:string,mode:string):Promise<string>{
  clearTimeout(ocrIdle);
  try{
   const w=await ocrReady();
   $('status').textContent=tr('Reading the label…');
-  await w.setParameters({tessedit_pageseg_mode:ocrPageMode,user_defined_dpi:'300'});
+  await w.setParameters({tessedit_pageseg_mode:mode,user_defined_dpi:'300'});
   const {data}=await w.recognize('data:image/jpeg;base64,'+base64);
   return data.text||''
  }finally{

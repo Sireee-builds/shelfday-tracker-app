@@ -9,6 +9,7 @@ My shelf|Estante ko|Rak saya|Mi estante|Étagère|Estante
 Calendar|Kalendaryo|Kalender|Calendario|Calendrier|Calendário
 Archive|Archive|Arsip|Archivo|Archives|Arquivo
 Share your shelf|Ibahagi ang estante|Bagikan isi rak|Compartir estante|Partager l’étagère|Compartilhar estante
+Scan|I-scan|Pindai|Escanear|Scanner|Escanear
 Scan label|I-scan|Pindai|Escanear|Scanner|Escanear
 Add product|Magdagdag|Tambah produk|Añadir|Ajouter|Adicionar
 Search products|Maghanap ng produkto|Cari produk|Buscar productos|Rechercher un produit|Buscar produtos
@@ -357,3 +358,6 @@ Shelfday is installed on this device.|Naka-install ang Shelfday sa device na ito
 Preparing the label reader…|Inihahanda ang pambasa ng label…|Menyiapkan pembaca label…|Preparando el lector de etiquetas…|Préparation du lecteur d’étiquettes…|Preparando o leitor de rótulos…
 A new version is ready.|May bagong bersyon na.|Versi baru siap.|Hay una versión nueva.|Une nouvelle version est prête.|Há uma nova versão.
 Reload|I-reload|Muat ulang|Recargar|Recharger|Recarregar
+Rotate|Paikutin|Putar|Girar|Pivoter|Girar
+Reset photo|Ibalik ang larawan|Atur ulang foto|Restablecer foto|Réinitialiser la photo|Redefinir foto
+Drag across the date to scan just that area.|I-drag sa petsa para iyon lang ang ma-scan.|Seret di atas tanggal untuk memindai area itu saja.|Arrastra sobre la fecha para escanear solo esa zona.|Faites glisser sur la date pour scanner cette zone uniquement.|Arraste sobre a data para ler apenas essa área.

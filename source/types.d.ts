@@ -18,6 +18,7 @@ interface Field extends HTMLInputElement,HTMLDialogElement,HTMLCanvasElement,HTM
 type Outcome=''|'finished'|'discarded';
 interface Category{name:string;id:string;art:number}
 interface Product{
+ barcode?:string;batch?:string;photo?:string;
  id:string;name:string;
  /** Index into Shelf.categories. */
  category:number;

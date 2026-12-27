@@ -71,7 +71,7 @@ function render(){
  $('newBuy').hidden=view!==3;
  $('showInsights').hidden=view!==2;
  if($('insights').open)drawInsights();
- showLocations();$('tabs').hidden=view===2;
+ drawQuickShelf();showLocations();$('tabs').hidden=view===2;
  if(view===1)calendar();else if(view===3)restockView();else list();
 }
 function level(p:Product){
@@ -82,15 +82,15 @@ function countdown(d:number){return relativeDays(d)}
 function row(p:Product){
  const {opened,due}=dates(p);
  const detail=opened&&opened===due?tr('After opening'):tr('Printed date');
- return `<button class="row" data-edit="${p.id}" title="${esc(p.name)}">
- <span class="item">${artFor(p.category,"thumb")}
- <span class="desc"><strong>${esc(p.name)}${p.quantity>1?'<em>×'+p.quantity+'</em>':''}</strong><small>${esc(categoryName(p.category))}${p.archived?' · '+(p.archivedOn?pretty(p.archivedOn):tr('Undated')):''}${p.archived&&p.outcome?' · '+tr(p.outcome==='finished'?'Finished':'Discarded'):''}${p.location?' · '+esc(p.location):''}${p.notes?' · '+esc(p.notes):''}</small></span></span>
+ return `<button class="row position-relative" data-edit="${p.id}" title="${esc(p.name)}">
+ <span class="item">${p.photo?'<img class="productImage" alt="" src="'+p.photo+'">':artFor(p.category,"thumb")}
+ <span class="desc"><strong>${esc(p.name)}${p.quantity>1?'<em>×'+p.quantity+'</em>':''}</strong><small>${esc(categoryName(p.category))}${p.batch?' · #'+esc(p.batch):''}${p.archived?' · '+(p.archivedOn?pretty(p.archivedOn):tr('Undated')):''}${p.archived&&p.outcome?' · '+tr(p.outcome==='finished'?'Finished':'Discarded'):''}${p.location?' · '+esc(p.location):''}${p.notes?' · '+esc(p.notes):''}</small></span></span>
  <span class="due">${pretty(due)}<small>${detail}</small></span>
  <span class="badge ${level(p)}">${countdown(delta(due,now))}</span>${icon('chevron-right')}</button>`
 }
 function list(){
  const q=$('query').value.toLowerCase().trim();
- const base=state.products.filter(p=>p.archived===(view===2)&&(!placeFilter||placeKey(p)===placeFilter)&&(cat<0||cat===p.category)&&[p.name,p.location||'',p.notes,categoryName(p.category)].join(' ').toLowerCase().includes(q));
+ const base=state.products.filter(p=>p.archived===(view===2)&&(!placeFilter||placeKey(p)===placeFilter)&&(cat<0||cat===p.category)&&[p.name,p.batch||"",p.barcode||"",p.location||'',p.notes,categoryName(p.category)].join(' ').toLowerCase().includes(q));
  const count=(f:string)=>base.filter(p=>f==='all'||level(p)===f).length;
  $('tabs').innerHTML=[['all',tr('All products')],['soon',tr('Due soon')],['expired',tr('Expired')]].map(([f,n])=>`<button data-filter="${f}" aria-pressed="${filter===f}" class="${filter===f?'active':''}" title="${f==='soon'?tr('Today through the next {0} days',state.days):n}">${n}<b>${count(f)}</b></button>`).join('');
  const visible=base.filter(p=>filter==='all'||level(p)===filter);
@@ -114,7 +114,7 @@ function list(){
  }else if(view===2){
   caption=tr('No archived products');desc=tr('Open a product and choose Archive to move it here');action='';art=icon('archive')
  }
- $('content').innerHTML=`<div class="empty">${art}<h2>${caption}</h2><p>${desc}</p>${action}</div>`;
+ $('content').innerHTML=`<div class="empty d-flex flex-column align-items-center justify-content-center">${art}<h2>${caption}</h2><p>${desc}</p>${action}</div>`;
  if($('sample'))$('sample').onclick=demo;
  if($('clear'))$('clear').onclick=()=>go(view)
 }
@@ -196,7 +196,7 @@ function editor(p:Product|null=null){
  $('archivedOn').max=today();$('archivedOn').value=p?.archivedOn||'';
  $('editOutcome').value=p?.outcome||'';
  setMode(p?.opened?(p.printed?'both':'opened'):'printed');
- $('editor').showModal();$('editor').querySelector('.dbody').scrollTop=0
+ loadExtras(p);$('editor').showModal();$('editor').querySelector('.dbody').scrollTop=0
 }
 $('editForm').oninput=preview;
 $('editForm').onsubmit=async e=>{
@@ -205,7 +205,7 @@ $('editForm').onsubmit=async e=>{
  const invalidDate=invalidPastDate();
  if(invalidDate){preview();invalidDate.focus();return}
  if(!name){$('editError').textContent=tr('Enter a product name.');$('pname').focus();return}
- const p={...fields(),quantity:+$('qty').value,id:editing?.id||uid(),name,category,location:$('location').value.trim(),notes:$('notes').value.trim(),remind:+$('remind').value,outcome:editing?.archived?$('editOutcome').value:'',archivedOn:editing?.archived?$('archivedOn').value:'',archived:editing?.archived||false};
+ const p={...fields(),barcode:$('productCode').value.trim(),batch:$('lot').value.trim(),photo:draftImage,quantity:+$('qty').value,id:editing?.id||uid(),name,category,location:$('location').value.trim(),notes:$('notes').value.trim(),remind:+$('remind').value,outcome:editing?.archived?$('editOutcome').value:'',archivedOn:editing?.archived?$('archivedOn').value:'',archived:editing?.archived||false};
  if(mode!=='printed'&&!dates(p).opened){$('editError').textContent=tr('Check the opening date and the number of months.');return}
  $('save').disabled=true;
  try{
@@ -265,7 +265,7 @@ async function start(){
  }catch(e){
   $('shell').innerHTML='<div class="empty"><h2>Unable to open your shelf</h2><p>'+esc(e.message)+'</p><p>The original data has been left untouched. Check the product file and reopen Shelfday.</p></div>';return
  }
- setupLanguages();useLook();go();startAlerts();setInterval(refresh,30000);window.addEventListener('focus',refresh);
+ setupLanguages();useLook();if(webApp&&location.hash==='#widget'){compactShelf();return}go();openShortcut();startAlerts();setInterval(refresh,30000);window.addEventListener('focus',refresh);
  document.addEventListener('visibilitychange',refresh)
 }
 

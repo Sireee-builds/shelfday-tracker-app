@@ -48,6 +48,7 @@ public class ShelfStore extends Plugin {
             stream = out.startWrite();
             stream.write(value.getBytes(StandardCharsets.UTF_8));
             out.finishWrite(stream);
+            ShelfWidget.refresh(getContext());
             call.resolve(reply(""));
         } catch (Exception e) {
             if (stream != null) out.failWrite(stream);
@@ -87,3 +88,4 @@ public class ShelfStore extends Plugin {
         }
     }
 }
+

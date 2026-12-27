@@ -34,7 +34,7 @@ function restockView(){
  ${bought.length?'<button class="link" id="clearBought">'+tr('Clear checked items')+'</button>':''}</div>`:
  `<div class="empty categoryEmpty">${tile(0)}<h2>${tr('Your list is empty')}</h2><p>${tr('Add an item here or choose Buy again when archiving a product.')}</p>
  <button id="emptyBuy" class="btn primary">${icon('plus')}${tr('Add item')}</button></div>`;
- if($('emptyBuy'))$('emptyBuy').onclick=()=>buyEditor();
+ showSuggestions();if($('emptyBuy'))$('emptyBuy').onclick=()=>buyEditor();
  if($('clearBought'))$('clearBought').onclick=()=>deleteBuys(bought)
 }
 function buyEditor(row:Purchase|null=null){

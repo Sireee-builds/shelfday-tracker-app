@@ -22,14 +22,18 @@
     "@capacitor/ios": "^8.7.1",
     "@capacitor/local-notifications": "8.3.2",
     "@capacitor/share": "^8.0.3",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@phosphor-icons/core": "^2.1.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tesseract.js-data/eng": "^1.0.0",
+    "@zxing/library": "^0.21.3",
+    "bootstrap": "^5.3.8",
     "lucide-static": "^1.94.0",
     "pdf-lib": "^1.17.1",
     "png-to-ico": "^2.1.8",
-    "tesseract.js": "^7.0.0"
+    "tesseract.js": "^7.0.0",
+    "zxing-wasm": "^3.1.9"
   },
   "private": true,
   "engines": {
