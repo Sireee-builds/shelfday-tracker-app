@@ -3,12 +3,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)),report={};
 try{
  for(let i=0;i<100&&!$('sample')&&state.products.length===0;i++)await wait(70);
  report.title=document.title;report.start=state.products.length;
- report.ocr=await request('ocr',testImage);
- $('scan').click();
- const binary=Uint8Array.from(atob(testImage),c=>c.charCodeAt(0));
- await photo(new File([binary],'test.png',{type:'image/png'}));
- report.results=$('results').textContent;
- $('results').querySelector('button').click();
+ editor();$('expiry').value='2028-09-24';$('generateCode').click();
  report.expiry=$('expiry').value;
  $('pname').value='Vanilla perfume';selectCat(1);$('save').click();
  await wait(400);report.saved=JSON.parse(await request('read')).products.at(-1);

@@ -18,7 +18,7 @@
 <div id="demo" hidden></div>
 <header>
 <div class="pagetitle"><h1 id="title">My shelf</h1><div id="date"></div></div>
-<div class="actions align-items-center"><button class="btn primary" id="newBuy" hidden><span data-mark="plus"></span>Add item</button><button id="shareTop" title="Share your shelf" aria-label="Share your shelf" class="btn" data-mark="share-2"></button><button class="btn" id="scan">Scan</button><button class="btn primary" id="add">Add product</button></div>
+<div class="actions align-items-center"><button class="btn primary" id="newBuy" hidden><span data-mark="plus"></span>Add item</button><button id="shareTop" title="Share your shelf" aria-label="Share your shelf" class="btn" data-mark="share-2"></button><button class="btn primary" id="add">Add product</button></div>
 </header>
 <div id="tools">
 <button id="showInsights" class="btn" hidden><span data-mark="chart-column"></span>Monthly insights</button>
@@ -38,19 +38,26 @@
 <div class="dbody">
 <label for="pname">Product name</label><input id="pname" name="name" placeholder="e.g. Vanilla perfume" maxlength="100" required autofocus>
 <div class="photoTools"><img alt="Product" id="productThumb" hidden><button type="button" id="pickPhoto" class="link">Add photo</button><input hidden type="file" accept="image/*" id="productFile"><button type="button" class="link" id="clearPhoto" hidden>Remove photo</button></div>
-<details id="batchDetails"><summary>Barcode &amp; batches</summary><div class="pair"><label>Barcode<input id="productCode" inputmode="numeric" maxlength="14" pattern="(?:[0-9]{8}|[0-9]{12,14})"></label><label>Batch ID<input id="lot" maxlength="40" placeholder="Optional"></label></div><div id="batchList"></div></details>
 <div id="archivedFields" hidden>
 <div><label for="archivedOn">Archive date</label><input type="date" id="archivedOn" name="archivedOn" min="1000-01-01"></div>
 <div><label for="editOutcome">Archive reason</label><select id="editOutcome" name="editOutcome"><option value="finished">Finished</option><option value="discarded">Discarded</option><option value="">Other</option></select></div>
 </div>
 <div class="flex label"><span id="catLabel">Category</span><button type="button" class="link" id="inlineAdd"><span data-mark="plus"></span>Add category</button></div><div id="cats" role="group" aria-labelledby="catLabel"></div>
-<div class="flex label"><span>Expiry details</span><button class="link" type="button" id="scanInside">Scan label</button></div>
+<div class="flex label"><span>Expiry details</span></div>
 <div id="mode" role="group" aria-label="Expiry type"><button type="button" data-mode="printed">Printed date</button><button type="button" data-mode="opened">After opening</button><button type="button" data-mode="both">Both</button></div>
 <div id="printFields"><label for="expiry">Expiry date</label><input type="date" id="expiry" min="1000-01-01" max="9999-12-31" name="expiry" autocomplete="off"></div>
 <div id="openFields" hidden><div class="pair"><div><label for="opened">Date opened</label><input type="date" id="opened" min="1000-01-01" name="opened" autocomplete="off"></div>
 <div><label for="months">Months after opening</label><input type="number" id="months" placeholder="e.g. 12" step="1" min="1" max="600" name="months" autocomplete="off"></div></div>
 <p class="hint">For a jar marked 12M, enter 12 months.</p></div>
 <div id="preview" hidden></div>
+<section id="manualCode">
+<div class="codeHead"><label for="productCode">Barcode <small>Optional</small></label><button type="button" id="generateCode" class="link">Generate code</button></div>
+<input id="productCode" inputmode="numeric" maxlength="14" pattern="(?:[0-9]{8}|[0-9]{12,14})" placeholder="8, 12, 13 or 14 digits" aria-describedby="codeHint">
+<label for="presetCode" id="presetLabel">Saved barcodes</label><select id="presetCode"></select>
+<p class="hint" id="codeHint" aria-live="polite"></p>
+<svg id="codeDrawing" role="img" aria-label="Barcode preview" style="display:none"></svg>
+</section>
+<details id="batchDetails"><summary>Batch details</summary><label for="lot">Batch ID</label><input id="lot" maxlength="40" placeholder="Optional"><div id="batchList"></div></details>
 <div class="flex amount"><label for="qty">Quantity</label><div class="counter"><button type="button" id="less" aria-label="Decrease quantity" data-mark="minus"></button><input type="number" id="qty" value="1" required min="1" max="9999" step="1" inputmode="numeric" name="qty" autocomplete="off"><button type="button" id="more" aria-label="Increase quantity" data-mark="plus"></button></div></div>
 <label for="location" class="label">Storage location <small>Optional</small></label><input id="location" type="text" maxlength="50" list="places" placeholder="e.g. Bathroom cabinet" name="location" autocomplete="off"><datalist id="places"></datalist>
 <label class="label" for="notes">Notes <small>Optional</small></label><input id="notes" maxlength="240" placeholder="Brand or batch number" name="notes" autocomplete="off">
@@ -63,26 +70,6 @@
 </form>
 </dialog>
 <dialog id="pantry" aria-labelledby="pantryTitle"><div class="dhead"><h2 id="pantryTitle"></h2><button class="close" aria-label="Close" id="closePantry"></button></div><div class="dbody"><div id="pantryBody"></div><p role="status" id="pantryMsg"></p></div></dialog>
-<dialog id="scanner" aria-labelledby="stitle">
-<div class="dhead"><h2 id="stitle">Scan label</h2><button type="button" class="close" aria-label="Close scanner" data-close></button></div>
-<div class="dbody">
-<div id="scanModes"><button class="chosen" aria-pressed="true">Expiry</button><button id="barcodeBtn">Barcode</button><button id="receiptBtn">Receipt</button><button id="nameBtn">Product</button></div><p class="sub">Get close to the printed expiry date or opening symbol. Keep the text level and in focus.</p>
-<div id="cameraView" hidden><video id="video" autoplay playsinline muted></video><div id="aim" aria-hidden="true"><span></span></div><p id="aimHint">Fit the expiry date inside the frame</p>
-<div id="captureBar" hidden><button class="btn" id="back">Back</button><button class="btn" id="torch" aria-pressed="false" hidden>Flashlight</button><button class="btn primary" id="snap">Capture label</button></div></div>
-<div id="imageView" hidden><div id="cropStage"><canvas id="picture"></canvas><div id="selection" hidden></div></div><div class="d-flex justify-content-center align-items-center gap-2 flex-wrap py-2"><button class="btn" id="turnPhoto">Rotate</button><button class="btn" id="fullPhoto">Reset photo</button></div><p id="cropHelp" class="hint">Drag across the date to scan just that area.</p></div>
-<div id="drop"><div id="scanicon" hidden></div><svg class="stamp" viewBox="0 0 260 108" aria-hidden="true">
-<rect x="21" y="15" width="218" height="80" rx="13" fill="#ffc482"/>
-<rect x="31" y="22" width="198" height="64" rx="8" fill="#fffbee"/>
-<path stroke="#203f39" stroke-width="18" stroke-dasharray="2 4 3 1 5 2 1 3" d="M52 42H208"/>
-<text x="130" y="73" text-anchor="middle" font-family="monospace" font-size="17" font-weight="bold" fill="#173d36">EXP 24 SEP 2028</text>
-<path d="M23 5H7V23M237 5H253V23M7 85V103H23M237 103H253V85" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-<path d="M18 56H242" stroke="#ed674a" stroke-width="2"/></svg><strong>Drop a photo here</strong><span>or paste an image with Ctrl + V</span></div>
-<div id="choices" class="align-items-center gap-2"><button class="btn" id="upload">Choose photo</button><button class="btn primary" id="camera">Use camera</button></div>
-<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden name="file" autocomplete="off">
-<div id="status" role="status"></div><div id="results"></div>
-</div>
-<div class="dfoot"><span class="fine" id="private"></span><button class="link" id="manual">Type instead</button></div>
-</dialog>
 <dialog id="prefs" aria-labelledby="prefTitle">
 <div class="dhead"><h2 id="prefTitle">Settings</h2><button class="close" aria-label="Close settings" data-close></button></div>
 <div class="prefNav" aria-label="Settings sections"><button data-pref="style">Appearance</button><button data-pref="shelf">My shelf</button><button data-pref="legal">Privacy & terms</button></div>
@@ -109,7 +96,7 @@
 <div class="alertRow privateRow"><div><h3 id="privateTitle">Privacy mode</h3><p id="privateHint" class="hint">Show only the product count in new reminders.</p></div>
 <button role="switch" aria-checked="false" aria-labelledby="privateTitle" aria-describedby="privateHint" id="privateSwitch"><span></span></button></div>
 <div class="privatePreview" hidden id="privateExample"></div><p id="alertStatus" role="status"></p>
-<div id="sizeOptions" hidden><hr><h3>Window size</h3><p class="hint">Try the phone layout with your current shelf and Windows scanner.</p><button class="btn" id="resize">Phone layout</button></div>
+<div id="sizeOptions" hidden><hr><h3>Window size</h3><p class="hint">Try the phone layout with your current shelf.</p><button class="btn" id="resize">Phone layout</button></div>
 <hr><h3>Sharing & backup</h3><p class="hint" id="storage">Your shelf stays on this PC. Share a PDF or save a private backup that you can restore later.</p>
 <button id="openShare" class="settingRow"><span data-mark="share-2"></span>Share &amp; back up<span class="push" data-mark="chevron-right"></span></button>
 <div id="importMsg" role="status"></div>
@@ -131,12 +118,11 @@
 <h3>Information on your device</h3>
 <p>Shelfday saves product names, quantities, storage locations, notes, categories, dates, archive status and preferences so you can reopen your shelf. It requires no account. Shelfday has no advertising, analytics, tracking or cross-device sync, and no Shelfday server receives your shelf.</p>
 <p>Windows uses a plain JSON file at %LOCALAPPDATA%\Shelfday\products.json. The Android, iPhone and iPad apps use app-private storage. The website keeps your shelf in your browser’s storage for this site, on that device only. Clearing the browser’s site data, or removing an app added to the Home Screen, can delete it. On iPhone and iPad, Safari and a Home Screen app keep separate storage. Anyone with access to your device profile or backups may be able to read this information.</p>
-<h3>Camera and label photos</h3><p>Product photos are saved as small images with your inventory and included in full backups. Barcode matching uses your saved products. Receipt photos are read locally. Widgets can display product names unless privacy mode is enabled.</p>
-<p>The scanner uses the camera when you choose Use camera and grant permission. You can also choose a photo or type a date. Recognition runs locally. Shelfday saves the product details you confirm. The photo and raw scan text are not stored in the product record. Closing the scanner stops the camera. You can change camera access in device or browser settings. On the website, the label reader runs in your browser. Its program and English language files are downloaded from the Shelfday website the first time you scan. The photo is not uploaded.</p>
+<h3>Photos and barcodes</h3><p>Optional product photos and barcode numbers stay with your inventory and are included in full backups. Generated numbers are for your own shelf. Widgets can show product names unless privacy mode is enabled.</p>
 <h3>Website hosting</h3>
 <p>The website is hosted by Vercel. When your browser downloads Shelfday’s files, Vercel receives technical request information such as your IP address, browser type, the address requested and the time, and may keep it in logs to operate and secure the service under its own privacy policy. Shelfday does not set cookies and does not add analytics or advertising to the website. After the first visit, the app’s files are kept on your device so Shelfday can open offline. Your products are never sent to the website.</p>
 <h3>Platform services</h3>
-<p>The Windows build uses WebView2 and Windows OCR. The iPhone project uses Apple Vision. The Android project uses Google ML Kit, whose SDK includes usage and diagnostic reporting. The local Android project removes the app’s internet permission. Platform providers may process technical information under their own policies and device settings.</p>
+<p>The Windows build uses WebView2. The local Android project removes the internet permission.</p>
 <h3>Reminders and restocking</h3>
 <p>Privacy mode replaces product names with a count in new reminders. It does not erase previously delivered alerts or change your shelf, reports or backups. Monthly insights use the date and reason saved on each archived entry. Records without an archive date stay separate until you add one.</p>
 <p>Restock entries, archive reasons and reminder preferences stay in local storage and full backups. If you enable reminders, the device may display product names in notifications, including on the lock screen. On Windows, closing the window then keeps Shelfday in the tray until you quit. Mobile devices can keep scheduled alerts until they fire or are canceled. Turn reminders off in Settings to cancel pending alerts.</p>
@@ -148,9 +134,9 @@
 <article id="terms">
 <p>These terms cover personal use of Shelfday on the web, Windows, Android, iPhone and iPad. Effective 19 December 2026.</p>
 <h3>Using Shelfday</h3>
-<p>Use Shelfday to organize your own inventory. Only enter information or scan images you have permission to use. You control the device and any files you export.</p>
+<p>Use Shelfday to organize your own inventory. Only enter information or add images you have permission to use. You control the device and any files you export.</p>
 <h3>Confirm dates on the label</h3>
-<p>Scans and date calculations can be wrong. Confirm each suggestion against the original packaging. A month-only date uses the last day of that month as a suggestion. An opening period counts calendar months. When both limits are entered, Shelfday tracks the earlier date.</p>
+<p>Check the date against the original package. An opening period counts calendar months. When both limits are entered, Shelfday tracks the earlier date.</p>
 <p>Shelfday helps organize dates. It cannot determine whether a product is safe or effective. Follow the manufacturer’s instructions. Optional reminders depend on your device, notification settings and schedule. Always check the original label.</p>
 <h3>Your records</h3>
 <p>You retain your own entries. Keep backups before changing devices or updating the app. The developer does not maintain an online copy. Restoring a backup on an empty, uncustomized shelf also restores preferences except the reminder permission and on/off setting. Otherwise it adds missing entries and keeps current preferences and matching records.</p>

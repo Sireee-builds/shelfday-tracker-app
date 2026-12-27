@@ -5,9 +5,8 @@ declare const iconSets:Record<string,Record<string,string>>;
 declare const licenses:{name:string,version:string,kind:string,body:string}[];
 declare const webBuild:number|undefined;
 declare const PDFLib:any;
-declare const Tesseract:any;
 declare var module:any;
-interface Window{Capacitor?:any;chrome?:{webview?:any};Tesseract?:any;PDFLib?:any;shelfdayUpdate?:boolean}
+interface Window{Capacitor?:any;chrome?:{webview?:any};PDFLib?:any;shelfdayUpdate?:boolean}
 interface Navigator{standalone?:boolean}
 // Every id passed to $() exists in index.html (the UI tests open every screen), so $ returns a
 // non-null element typed as the union of the form, media and dialog controls the app uses.

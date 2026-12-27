@@ -11,7 +11,7 @@ const url=pathToFileURL(require('path').resolve('www/index.html')).href;
  const click=s=>p.click(s),fill=(s,v)=>p.fill('#'+s,v),has=async(s,t)=>assert.match(await p.innerText(s),t);
  if(width<=400)await p.addInitScript(()=>{
   window.Capacitor={Plugins:{},nativePromise:async(plugin,op,data)=>{
-   if(op==='ocr')return {result:'MFG 10/03/2026\nEXP 24/09/2028'};
+
    if(op==='save')localStorage.setItem('local',data.value);
    if(op==='read')return {result:localStorage.getItem('local')||''};return {result:''}
   }};
@@ -35,16 +35,12 @@ const url=pathToFileURL(require('path').resolve('www/index.html')).href;
  await click('[data-go="3"]');await click('.editBuy');await click('#dropBuy');await p.waitForSelector('#emptyBuy');await click('#toast button');await p.waitForSelector('.buyLine');
  await click('[data-go="0"]');await click('#settings');await click('[data-pref=shelf]');await p.selectOption('#windowDays','30');await p.waitForFunction(()=>document.querySelector('#daysText').textContent==='30');await fit('settings');
  await click('#prefs .dfoot .primary');
- await click('#scan');await fit('scan');
+ await click('#add');await fit('editor');
  if(width<=400){
-  const picker=p.waitForEvent('filechooser');await click('#upload');await (await picker).setFiles('label.png');await p.waitForSelector('#results button');await fit('photo');
-  await p.locator('#results button').first().click();assert.equal(await p.inputValue('#expiry'),'2028-09-24');
+  await fill('expiry','2028-09-24');await click('#generateCode');
   await fill('pname','Hand soap');await click('#save');await has('#content',/Hand soap/);
-  await click('#scan');await click('#camera');await p.waitForFunction(()=>document.querySelector('#video').videoWidth>0);
-  await click('#back');await p.waitForFunction(()=>!document.querySelector('#video').srcObject);await click('#camera');await p.waitForFunction(()=>document.querySelector('#video').videoWidth>0);
-  await click('#snap');await p.waitForSelector('#results button');await click('#manual');await click('#editor .close');
  }else{
-  await click('#manual');await click('#editor .close');
+  await click('#editor .close');
   await click('#settings');
   await click('[data-pref=shelf]');await click('#openShare');await click('#privateBackup');const done=p.waitForEvent('download');await click('#saveFile');const download=await done;await click('#sharePanel .close');
   await click('#prefs .dfoot .primary');await click('button.row');await click('#archive');if(await p.locator('#archivePlan').isVisible())await click('#archiveNow');await click('[data-go="2"]');await click('button.row');await click('#remove');await click('#accept');await has('#content',/No archived/);

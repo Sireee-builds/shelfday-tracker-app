@@ -4,10 +4,9 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 module.exports=function({output,stamp,png,version}){
  // HTML parsing turns CR and CRLF into LF, so hash the text the browser will see.
  output=output.replace(/\r\n?/g,'\n');
- const out='dist',ocr=out+'/ocr';
+ const out='dist';
  fs.rmSync(out,{recursive:true,force:true});
- for(const d of [out+'/icons',ocr+'/core',ocr+'/lang'])fs.mkdirSync(d,{recursive:true});
- const copy=(from,to)=>fs.copyFileSync(from,to);
+ for(const d of [out+'/icons'])fs.mkdirSync(d,{recursive:true});
  const bg='#106353',inner=stamp.slice(stamp.indexOf('>')+1).split('</svg>')[0];
  const canvas=(color,ratio)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${color}"/><g transform="translate(${(100-ratio)/2} ${(100-ratio)/2}) scale(${ratio/48})">${inner}</g></svg>`;
  // Icons: full-bleed for launchers and iOS, extra padding for Android's maskable shapes.
@@ -17,16 +16,6 @@ module.exports=function({output,stamp,png,version}){
  fs.writeFileSync(out+'/icons/apple-touch-icon.png',png(canvas(bg,96),180));
  fs.writeFileSync(out+'/icons/favicon-32.png',png(stamp,32));
  fs.writeFileSync(out+'/icons/favicon.svg',stamp);
- // On-device label reader, served from this site only.
- const t='node_modules/tesseract.js/dist/',core='node_modules/tesseract.js-core/';
- copy(t+'tesseract.min.js',ocr+'/tesseract.min.js');
- copy(t+'worker.min.js',ocr+'/worker.min.js');
- for(const f of ['tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-relaxedsimd-lstm.wasm.js'])copy(core+f,ocr+'/core/'+f);
- copy('node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz',ocr+'/lang/eng.traineddata.gz');
- copy('barcode-worker.js',ocr+'/barcode-worker.js');
- copy('node_modules/zxing-wasm/dist/iife/reader/index.js',ocr+'/zxing-reader.js');
- copy('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm',ocr+'/zxing_reader.wasm');
- const ocrVersion=require('./node_modules/zxing-wasm/package.json').version+'-'+require('./node_modules/tesseract.js/package.json').version+'-'+require('./node_modules/tesseract.js-core/package.json').version;
  // Page: same app as the native builds, with web metadata and a hash-locked script policy.
  const script=output.match(/<script>([\s\S]*)<\/script>/);
  if(!script)throw Error('Inline script not found');
@@ -51,11 +40,11 @@ module.exports=function({output,stamp,png,version}){
  if(!html.includes('rel="manifest"'))throw Error('Web head was not applied');
  fs.writeFileSync(out+'/index.html',html);
  const build=crypto.createHash('sha256').update(html).digest('hex').slice(0,10);
- fs.writeFileSync(out+'/sw.js',require('./strip-types')(fs.readFileSync('sw.ts','utf8')).replace('__VERSION__',version+'-'+build).replace('__OCR__',ocrVersion));
+ fs.writeFileSync(out+'/sw.js',require('./strip-types')(fs.readFileSync('sw.ts','utf8')).replace('__VERSION__',version+'-'+build));
  fs.writeFileSync(out+'/manifest.webmanifest',JSON.stringify({
   id:'/',name:'Shelfday',short_name:'Shelfday',
   description:'Private, offline expiry tracker for food, cosmetics, medicine and household products.',
-  lang:'en',dir:'ltr',start_url:'/',shortcuts:[{name:'Use first',url:'/#first'},{name:'Shopping list',url:'/#shopping'},{name:'Scan receipt',url:'/#receipt'}],scope:'/',display:'standalone',orientation:'any',
+  lang:'en',dir:'ltr',start_url:'/',shortcuts:[{name:'Use first',url:'/#first'},{name:'Shopping list',url:'/#shopping'},{name:'Add product',url:'/#add'}],scope:'/',display:'standalone',orientation:'any',
   background_color:'#ffffff',theme_color:'#ffffff',categories:['productivity','lifestyle','utilities'],
   icons:[
    {src:'/icons/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},

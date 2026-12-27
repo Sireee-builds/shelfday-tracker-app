@@ -9,7 +9,6 @@ My shelf|Estante ko|Rak saya|Mi estante|Étagère|Estante
 Calendar|Kalendaryo|Kalender|Calendario|Calendrier|Calendário
 Archive|Archive|Arsip|Archivo|Archives|Arquivo
 Share your shelf|Ibahagi ang estante|Bagikan isi rak|Compartir estante|Partager l’étagère|Compartilhar estante
-Scan|I-scan|Pindai|Escanear|Scanner|Escanear
 Scan label|I-scan|Pindai|Escanear|Scanner|Escanear
 Add product|Magdagdag|Tambah produk|Añadir|Ajouter|Adicionar
 Search products|Maghanap ng produkto|Cari produk|Buscar productos|Rechercher un produit|Buscar produtos
@@ -361,3 +360,11 @@ Reload|I-reload|Muat ulang|Recargar|Recharger|Recarregar
 Rotate|Paikutin|Putar|Girar|Pivoter|Girar
 Reset photo|Ibalik ang larawan|Atur ulang foto|Restablecer foto|Réinitialiser la photo|Redefinir foto
 Drag across the date to scan just that area.|I-drag sa petsa para iyon lang ang ma-scan.|Seret di atas tanggal untuk memindai area itu saja.|Arrastra sobre la fecha para escanear solo esa zona.|Faites glisser sur la date pour scanner cette zone uniquement.|Arraste sobre a data para ler apenas essa área.
+Add a product and enter its expiry date.|Magdagdag ng produkto at ilagay ang petsa ng pag-expire.|Tambahkan produk dan tanggal kedaluwarsanya.|Añade un producto e indica su fecha de caducidad.|Ajoutez un produit et sa date de péremption.|Adicione um produto e informe a validade.
+Generate code|Gumawa ng code|Buat kode|Generar código|Générer un code|Gerar código
+Saved barcodes|Mga naka-save na barcode|Kode batang tersimpan|Códigos guardados|Codes-barres enregistrés|Códigos salvos
+Choose a saved barcode|Pumili ng naka-save na barcode|Pilih kode tersimpan|Elige un código guardado|Choisir un code enregistré|Escolha um código salvo
+Enter 8, 12, 13 or 14 digits.|Maglagay ng 8, 12, 13 o 14 na digit.|Masukkan 8, 12, 13 atau 14 digit.|Introduce 8, 12, 13 o 14 dígitos.|Saisissez 8, 12, 13 ou 14 chiffres.|Digite 8, 12, 13 ou 14 dígitos.
+Enter a package number or generate a private shelf code.|Ilagay ang numero sa pakete o gumawa ng sariling code.|Masukkan nomor kemasan atau buat kode pribadi.|Escribe el número del envase o genera un código privado.|Saisissez le numéro de l’emballage ou créez un code privé.|Digite o número da embalagem ou gere um código privado.
+Private shelf code. Save the product to reuse it.|I-save ang produkto para magamit muli ang code.|Simpan produk untuk memakai kembali kode pribadi ini.|Guarda el producto para reutilizar el código privado.|Enregistrez le produit pour réutiliser ce code privé.|Salve o produto para reutilizar o código privado.
+Code 128 preview|Preview ng Code 128|Pratinjau Code 128|Vista previa Code 128|Aperçu Code 128|Prévia Code 128

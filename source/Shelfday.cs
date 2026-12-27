@@ -121,7 +121,6 @@ class ShelfForm : Form {
             if(writing){e.Cancel=true;return;}
             if(!quitting && e.CloseReason==CloseReason.UserClosing && tray.Active){
                 e.Cancel=true;
-                view.CoreWebView2.ExecuteScriptAsync("if(typeof stop==='function' && document.getElementById('scanner').open)document.getElementById('scanner').close()");
                 Hide();
             }
         };
@@ -145,9 +144,7 @@ class ShelfForm : Form {
             core.NewWindowRequested+=(obj,ev)=>ev.Handled=true;
             core.NavigationStarting+=(obj,ev)=>{ev.Cancel=ev.Uri!=origin;};
             core.PermissionRequested+=(obj,ev)=>{
-                if(ev.Uri!=origin || ev.PermissionKind!=CoreWebView2PermissionKind.Camera)
-                    ev.State=CoreWebView2PermissionState.Deny;
-                else ev.SavesInProfile=false;
+                ev.State=CoreWebView2PermissionState.Deny;
             };
             core.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
             core.WebResourceRequested+=(obj,ev)=>{
@@ -203,9 +200,6 @@ class ShelfForm : Form {
                         if(File.Exists(file))File.Replace(file+".new",file,null);
                         else File.Move(file+".new",file);
                     }finally{writing=false;}
-                    break;
-                case "ocr":
-                    result=await Task.Run(()=>LabelReader.Read(Convert.FromBase64String(msg.value)));
                     break;
                 case "savePDF":
                 case "sharePDF":

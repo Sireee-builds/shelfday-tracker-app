@@ -9,8 +9,7 @@
     "test:ui": "node bundle.js quick && node ui-test.js && node qa.js && node update-test.js && node language-test.js && node features-test.js && node insights-test.js",
     "build:web": "node bundle.js web",
     "test:web": "node bundle.js web && node web-test.js",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
-    "bench:scan": "node bundle.js web && node scan-bench.js"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json"
   },
   "license": "UNLICENSED",
   "description": "Offline product expiry tracker for the web, Windows, Android and iOS",
@@ -26,14 +25,11 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@phosphor-icons/core": "^2.1.1",
     "@resvg/resvg-js": "^2.6.2",
-    "@tesseract.js-data/eng": "^1.0.0",
-    "@zxing/library": "^0.21.3",
     "bootstrap": "^5.3.8",
+    "jsbarcode": "^3.12.3",
     "lucide-static": "^1.94.0",
     "pdf-lib": "^1.17.1",
-    "png-to-ico": "^2.1.8",
-    "tesseract.js": "^7.0.0",
-    "zxing-wasm": "^3.1.9"
+    "png-to-ico": "^2.1.8"
   },
   "private": true,
   "engines": {

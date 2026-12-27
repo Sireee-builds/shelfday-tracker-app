@@ -47,6 +47,6 @@ for(const [id,step] of [['prevYear',-1],['nextYear',1]] as const)$(id).onclick=(
 };
 $('monthList').onclick=e=>{const b=(e.target as Element).closest<Field>('[data-month]');if(b&&!b.disabled)chooseMonth(b.dataset.month!)};
 function renderNotices(){
- $('license').innerHTML='<p class="hint">Notices from the packages used by Shelfday. Expand a component to read its license.</p>'+licenses.map((l,i)=>`<details><summary><strong>${esc(l.name)}</strong> <small>${esc(l.version)}</small><span>${esc(l.kind)}</span></summary><pre>${esc(l.body)}</pre></details>`).join('')+'<p class="hint">The Android project also references the bundled Google ML Kit text recognition model. It is a separate Google SDK, subject to Google’s ML Kit terms. Windows OCR and Apple Vision are system services.</p>'
+ $('license').innerHTML='<p class="hint">Notices from the packages used by Shelfday. Expand a component to read its license.</p>'+licenses.map((l,i)=>`<details><summary><strong>${esc(l.name)}</strong> <small>${esc(l.version)}</small><span>${esc(l.kind)}</span></summary><pre>${esc(l.body)}</pre></details>`).join('')
 }
 

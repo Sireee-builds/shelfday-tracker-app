@@ -1,7 +1,5 @@
 package app.shelfday.local;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.util.AtomicFile;
 import android.util.Base64;
 import com.getcapacitor.JSObject;
@@ -9,10 +7,6 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
-import com.google.mlkit.vision.common.InputImage;
-import com.google.mlkit.vision.text.TextRecognition;
-import com.google.mlkit.vision.text.TextRecognizer;
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -72,20 +66,4 @@ public class ShelfStore extends Plugin {
             call.reject("Could not prepare the file.", e);
         }
     }
-    @PluginMethod
-    public void ocr(PluginCall call) {
-        try {
-            byte[] bytes = Base64.decode(call.getString("value"), Base64.DEFAULT);
-            Bitmap image = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
-            if (image == null) throw new IllegalArgumentException();
-            TextRecognizer reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-            reader.process(InputImage.fromBitmap(image, 0))
-                .addOnSuccessListener(result -> call.resolve(reply(result.getText())))
-                .addOnFailureListener(error -> call.reject("Could not read label.", error))
-                .addOnCompleteListener(task -> { reader.close(); image.recycle(); });
-        } catch (Exception e) {
-            call.reject("Image could not be opened.", e);
-        }
-    }
 }
-

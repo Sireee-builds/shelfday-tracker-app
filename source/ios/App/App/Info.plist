@@ -6,10 +6,8 @@
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSCameraUsageDescription</key>
-    <string>Scan printed expiry dates on product labels.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Read the date on a product photo you choose.</string>
+    <string>Attach a photo you choose to a product.</string>
     <key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

@@ -18,8 +18,7 @@ async function request(op:string,value:string=''):Promise<any>{
  }
  if(op==='save')return localStorage.setItem('shelfday.v1',value);
  if(op==='read')return localStorage.getItem('shelfday.v1')||'';
- if(op==='ocr'&&webApp)return webOcr(value);
- throw Error(tr('Open the Windows, Android or iPhone app to read label photos.'))
+ throw Error('Unsupported operation')
 }
 const uid=()=>crypto.randomUUID?.()||[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
 let state:Shelf=empty(),real:Shelf|null=null,view=0,cat=-1,filter='all',month='',chosen='',now=today(),busy=false,flash:ReturnType<typeof setTimeout>|undefined;
@@ -67,7 +66,7 @@ function render(){
  }).join('');
  $('catBox').hidden=view!==0;
  $('tools').hidden=view===1||view===3;
- $('scan').hidden=$('add').hidden=$('shareTop').hidden=view===3;
+ $('add').hidden=$('shareTop').hidden=view===3;
  $('newBuy').hidden=view!==3;
  $('showInsights').hidden=view!==2;
  if($('insights').open)drawInsights();
@@ -106,7 +105,7 @@ function list(){
   $('emptyAdd').onclick=()=>editor();$('clear').onclick=()=>go();return
  }
  const blank=cat===-1&&!q&&!placeFilter&&filter==='all';
- let caption=tr('Your shelf is empty'),desc=tr('Scan the date on a label or enter it by hand.'),action=real?'':'<button id="sample" class="link">'+tr('Preview a sample shelf')+'</button>',art='<div class="art">'+lineup()+'</div>';
+ let caption=tr('Your shelf is empty'),desc=tr('Add a product and enter its expiry date.'),action=real?'':'<button id="sample" class="link">'+tr('Preview a sample shelf')+'</button>',art='<div class="art">'+lineup()+'</div>';
  if(!blank){
   caption=q?tr('No matching products'):filter==='soon'?tr('Nothing due soon'):filter==='expired'?tr('No expired products'):tr('No products in this category');
   desc=q?tr('Try another name, category or note'):filter==='soon'?tr('No dates in the next {0} days',state.days):'';
@@ -247,15 +246,13 @@ function refresh(){
 }
 async function start(){
  $('query').oninput=list;$('settings').onclick=settings;
- $('add').onclick=()=>editor();$('scan').onclick=()=>scanner();$('scanInside').onclick=()=>scanner();
+ $('add').onclick=()=>editor();
  renderNotices();
  $('skipMain').onclick=()=>document.querySelector('main').focus();
  if(!win)$('storage').textContent=native?tr('Share a report or a private backup. Keep a local backup before uninstalling.'):webApp?tr('Your shelf is saved only in this browser on this device. Clearing site data removes it. Save a full backup regularly.'):tr('This browser preview has separate storage. Save a PDF or a backup to this device.');
  if(native){
-  $('drop').querySelector('strong').textContent=tr('Choose a label photo');
-  $('drop').querySelector('span').textContent=tr('or take one with your camera');
   cap.Plugins.App?.addListener('backButton',()=>{
-   if(makingFile||removingCategory)return;const opened=['categoryRemoval','archivePlan','purchase','sharePanel','jumpPanel','confirm','scanner','categoryDialog','picker','policy','editor','insights','prefs'].find(id=>$(id).open);
+   if(makingFile||removingCategory)return;const opened=['categoryRemoval','archivePlan','purchase','sharePanel','jumpPanel','confirm','pantry','categoryDialog','picker','policy','editor','insights','prefs'].find(id=>$(id).open);
    if(opened)$(opened).close();else if(view||cat>=0||filter!=='all')go();else if(real)endDemo();else cap.Plugins.App.minimizeApp()
   })
  }

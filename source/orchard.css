@@ -340,3 +340,17 @@ dialog :is(input,select,textarea){border-radius:var(--inside)}
  #shell .purchaseList:has(.buyGroup+.buyGroup) .buyGroup:first-child{grid-row:1/3}
  #shell .purchaseList:has(.buyGroup+.buyGroup) #clearBought{justify-self:end;margin:0}
 }
+#manualCode{margin:18px 0 12px;padding:14px 16px;background:var(--light);border:1px solid var(--line);border-radius:var(--inside)}
+#manualCode .codeHead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+#manualCode .codeHead label{margin:0}
+#manualCode .codeHead small{font-size:11px;color:var(--muted);font-weight:500}
+#manualCode #generateCode{padding:4px 0;font-size:13px}
+#manualCode input,#manualCode select{width:100%;min-width:0;background-color:var(--paper)}
+#manualCode #productCode{letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#manualCode #productCode::placeholder{letter-spacing:0}
+#manualCode #presetLabel{margin:10px 0 5px}
+#manualCode #codeHint{margin:7px 0 0}
+#manualCode #codeDrawing{margin:10px auto 0;max-width:100%;height:auto;border-radius:8px}
+#manualCode [hidden]{display:none!important}
+#shell #add{min-width:150px}
+@media(max-width:630px){#shell #add{width:100%}#manualCode{padding:12px}}

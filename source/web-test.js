@@ -37,16 +37,9 @@ const server=http.createServer((req,res)=>{
    // Manifest and icons resolve.
    const icons=await page.evaluate(async()=>{const m=await (await fetch('/manifest.webmanifest')).json();return Promise.all(m.icons.map(async i=>[i.src,(await fetch(i.src)).status]))});
    for(const [src,status] of icons)assert.equal(status,200,src);
-   // Scan the supplied label with the on-device reader, then save the product.
-   await page.click('#scan');
-   const picker=page.waitForEvent('filechooser');await page.click('#upload');await (await picker).setFiles('label.png');
-   const t0=Date.now();
-      await page.waitForSelector("#results button",{timeout:120000});
-   const ocrSeconds=((Date.now()-t0)/1000).toFixed(1);
-   const found=await page.$$eval('#results button',b=>b.map(x=>x.innerText.split('\n')[0]));
-   const status=await page.innerText('#status');
-   assert.ok(found.some(s=>/2028/.test(s)),'OCR result: '+JSON.stringify({found,status}));
-   await page.locator('#results button',{hasText:'2028'}).first().click();
+   assert.equal(await page.locator('#scan,#scanInside,#scanner').count(),0);
+   await page.click('#add');await page.fill('#expiry','2028-09-24');await page.click('#generateCode');
+   assert.match(await page.inputValue('#productCode'),/^20[0-9]{11}$/);
    await page.fill('#pname','Test cream');await page.click('[data-category="2"]');await page.click('#save');
    await page.waitForSelector('button.row');assert.match(await page.innerText('#content'),/Test cream/);
    // Persistence across reloads, then offline start from the service worker cache.
@@ -59,14 +52,14 @@ const server=http.createServer((req,res)=>{
     offline='passed';
     await ctx.setOffline(false)
    }
-   // Settings shows the install guidance and the web OCR licenses.
+   // Settings shows the install guidance and the barcode license.
    await page.click('#settings');await page.click('[data-pref=shelf]');
    assert.ok(await page.locator('#installHint').isVisible());
    const legal=await page.evaluate(()=>licenses.map(l=>l.name));
-   assert.ok(legal.includes('tesseract.js')&&legal.includes('tesseract.js-core'));
+   assert.ok(legal.includes('jsbarcode')&&!legal.includes('tesseract.js'));
    const realIssues=issues.filter(s=>!/Failed to load resource.*(net::ERR_INTERNET_DISCONNECTED|net::ERR_FAILED)/.test(s));
    assert.deepEqual(realIssues,[]);
-   results.push({engine,version:browser.version(),ocrSeconds,dates:found,serviceWorker:sw,offline});
+   results.push({engine,version:browser.version(),serviceWorker:sw,offline});
    await browser.close()
   }
   console.log(JSON.stringify(results,null,1));console.log('Website checks passed.')

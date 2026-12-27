@@ -4,11 +4,11 @@ A local expiry tracker for groceries, perfume, cosmetics, health products, house
 
 ## Try the Windows app
 
-1. Exit any earlier Shelfday instance, including its tray icon, and open `Shelfday-1.4.1.exe` from the handoff folder. It uses the WebView2 runtime and the installed Windows OCR language.
+1. Exit any earlier Shelfday instance, including its tray icon, and open `Shelfday-1.4.1.exe` from the handoff folder. It uses the WebView2 runtime.
 2. Try **Preview a sample shelf** while your shelf is empty. Sample changes disappear as soon as you leave the preview. Open any row to edit it. Exit the preview before adding your own products.
-3. Choose **Scan label** and **Choose photo**. Select `label.png` in this source folder or use a well-lit photo of the printed date. The example has two dates. Choose **24 Sept 2028**, type a name, select a category and save. You can also use a camera or paste an image.
-4. To enter a date yourself, select **Add product**. For a cream marked 12M choose **After opening**, then enter the opening date and 12 months. **Both** compares the opening limit with the printed date and tracks the earlier one.
-5. Open **Settings → My shelf** and choose **Phone layout** to try the narrow screen. Use **Desktop layout** to switch back. The same inventory and Windows camera are used in either size.
+3. Choose **Add product** and enter the expiry date. Type a package barcode, choose one from saved products or generate a private code. The barcode is optional.
+4. To track an opening period, select **Add product**. For a cream marked 12M choose **After opening**, then enter the opening date and 12 months. **Both** compares the opening limit with the printed date and tracks the earlier one.
+5. Open **Settings → My shelf** and choose **Phone layout** to try the narrow screen. Use **Desktop layout** to switch back. The same inventory are used in either size.
 
 ## What's new in 1.4.1
 
@@ -31,7 +31,7 @@ See [QA results](../QA.md) for the checks performed on this version and [the rel
 
 ## Other controls
 
-- In **Settings → Appearance → Language**, choose English, Filipino, Bahasa Indonesia, Español, Français or Português (Brasil). English is the default. The selection persists locally, including after resetting appearance. Your own text, theme names, legal documents, platform dialogs and the scanner language are separate. Before release, have native speakers review the interface and reports.
+- In **Settings → Appearance → Language**, choose English, Filipino, Bahasa Indonesia, Español, Français or Português (Brasil). English is the default. The selection persists locally, including after resetting appearance. Your own text, theme names, legal documents, platform dialogs and barcode numbers are separate. Before release, have native speakers review the interface and reports.
 - Translation strings are in `languages.txt` in that order, one line per English key. The build checks for missing translations and duplicate keys. Use `language.ts` for date formatting, dynamic text and the list of supported locales.
 - Switch categories, tabs, calendar months and settings with short, interruptible transitions. Change **Settings → Appearance → Smooth transitions** to disable them. The device’s reduced-motion preference takes priority.
 - Add a **Storage location** such as "Bathroom cabinet" to a product. The search box can find it again. Additional batches start with that same location.

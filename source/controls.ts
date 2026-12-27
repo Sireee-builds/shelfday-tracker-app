@@ -12,13 +12,12 @@ function useLook(){
  root.dataset.mode=mode?'dark':'light';root.dataset.shape=['soft','round','square'][shape];root.dataset.layout=layout?'cards':'list';
  const [,accent,night,light]=themeList[theme];
  root.style.setProperty('--accent',accent);root.style.setProperty('--night',night);root.style.setProperty('--tint',light);
- for(const [id,name] of Object.entries({settings:'settings',scan:'scan-line',add:'plus',scanInside:'scan-line',upload:'image',camera:'camera',snap:'camera',torch:'flashlight',lens:'search',scanicon:'scan-line',remove:'trash-2'})){
+ for(const [id,name] of Object.entries({settings:'settings',add:'plus',lens:'search',remove:'trash-2'})){
   const el=$(id);el.querySelector('.i')?.remove();
   el.insertAdjacentHTML('afterbegin',id==='settings'?symbol(4):icon(name))
  }
  for(const b of document.querySelectorAll('.close'))b.innerHTML=icon('x');
  for(const span of document.querySelectorAll('[data-mark]'))span.innerHTML=icon(span.dataset.mark!);
- $('private').innerHTML=icon('lock-keyhole')+tr('On-device scan');
  $('settings').classList.toggle('active',$('prefs').open);
 }
 function updateButtons(){

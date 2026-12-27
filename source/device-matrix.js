@@ -52,7 +52,7 @@ session(engine,async(browser,url)=>{
    tap('#deleteCat');inspect('delete',id('categoryRemoval'));tap('#cancelRemoval');shut('categoryDialog');shut('picker');
    tap('[data-pref="legal"]');inspect('legal',id('prefs'));tap('[data-policy="licenses"]');inspect('license',id('policy'));shut('policy');shut('prefs');
    tap('#shareTop');inspect('report',id('sharePanel'));shut('sharePanel');
-   tap('#add');tap('[data-mode="both"]');inspect('add',id('editor'));tap('#scanInside');inspect('scanner',id('scanner'));shut('scanner');shut('editor');
+   tap('#add');tap('[data-mode="both"]');inspect('add',id('editor'));tap('#generateCode');inspect('barcode',id('editor'));shut('editor');
    tap('button.row');inspect('edit',id('editor'));tap('#archive');inspect('archivePlan',id('archivePlan'));shut('archivePlan');shut('editor');
    tap('[data-go="1"]');inspect('calendar',id('shell'));tap('#monthJump');inspect('jump',id('jumpPanel'));shut('jumpPanel');
    tap('[data-go="2"]');inspect('archive',id('shell'));tap('#showInsights');inspect('insights',id('insights'));shut('insights');

@@ -1,6 +1,5 @@
 import UIKit
 import Capacitor
-import Vision
 
 class ShelfController: CAPBridgeViewController {
     override func capacitorDidLoad() {
@@ -15,8 +14,7 @@ public class ShelfStore: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "read", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "save", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "prepareShare", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "ocr", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "prepareShare", returnType: CAPPluginReturnPromise)
     ]
 
     private func fileURL() throws -> URL {
@@ -65,24 +63,5 @@ public class ShelfStore: CAPPlugin, CAPBridgedPlugin {
             try bytes.write(to: destination, options: [.atomic, .completeFileProtection])
             call.resolve(["result": destination.absoluteString])
         } catch { call.reject("Could not prepare the file.") }
-    }
-
-    @objc func ocr(_ call: CAPPluginCall) {
-        guard let source = call.getString("value"), let data = Data(base64Encoded: source) else {
-            call.reject("Image could not be opened.")
-            return
-        }
-        DispatchQueue.global(qos: .userInitiated).async {
-            let request = VNRecognizeTextRequest()
-            request.recognitionLevel = .accurate
-            request.usesLanguageCorrection = false
-            do {
-                try VNImageRequestHandler(data: data, options: [:]).perform([request])
-                let result = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
-                call.resolve(["result": result.joined(separator: "\n")])
-            } catch {
-                call.reject("Could not read label.")
-            }
-        }
     }
 }

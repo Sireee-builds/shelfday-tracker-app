@@ -32,7 +32,7 @@ try{
  await resize(390,844);assert.equal(await p.locator('.resultsList .row:visible').count(),7);await save('darkphone');await click('#catBox');await save('mobilefilter');await click('[data-pick="0"]');
  assert.equal(await p.locator('button.row').count(),2);await click('#sortBox');await click('[data-sort="4"]');await has('button.row:first-of-type','Oat milk');
  await click('[data-go="0"]');await click('#sortBox');await click('[data-sort="0"]');
- await click('#scan');await fit('scanner');await save('darkscan');await click('#manual');await fit('editor');await click('#editor .close');
+ await click('#add');await click('#generateCode');await fit('editor');await save('darkcode');await click('#editor .close');
  await prefs();await click('[data-pref="legal"]');await save('legal');
  for(const type of ['privacy','terms','licenses']){
   await click('[data-policy="'+type+'"]');if(type!=='licenses')await has('#policy','sire.builds@zohomail.com');await fit(type);await click('#policy .close')

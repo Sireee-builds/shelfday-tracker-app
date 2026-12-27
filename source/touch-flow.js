@@ -22,7 +22,7 @@ session(engine,async(browser,url)=>{
    assert.equal(await p.locator('button.row').count(),2);
    await tap('#sortBox');await tap('[data-sort="4"]');assert.match(await p.locator('button.row').first().innerText(),/Oat milk/);
    await go(0);await fill('query','citrus');await tap('#clear');await tap('#end');
-   await tap('#scan');await tap('#manual');await fill('pname','Night gel');await tap('[data-category="2"]');await tap('[data-mode="both"]');
+   await tap('#add');await fill('pname','Night gel');await tap('[data-category="2"]');await tap('[data-mode="both"]');
    await fill('expiry','2031-01-01');await fill('opened','2099-01-31');await fill('months','1');await tap('#save');
    assert.equal(await p.isVisible('#editor'),true);assert.match(await p.innerText('#editError'),/earlier date/);
    await fill('opened','2024-01-31');await fill('months','49');await tap('#more');await tap('#more');await tap('#less');
